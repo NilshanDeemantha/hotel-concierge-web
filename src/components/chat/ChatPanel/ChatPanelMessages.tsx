@@ -1,3 +1,4 @@
+import { FileCard } from "@/components/chat/FileCard";
 import { PayButton } from "@/components/chat/PayButton";
 import { Photo } from "@/components/ui/Photo";
 import { CHAT_TEXT } from "@/content/chat";
@@ -14,7 +15,7 @@ export function ChatPanelMessages({ firstName, messages, typing }: ChatPanelMess
         {firstName ? ` ${firstName}` : ""}
         {CHAT_TEXT.greetingBody}
       </p>
-      {messages.map(({ role, text, images, payment }, index) => (
+      {messages.map(({ role, text, images, payment, document }, index) => (
         <div
           key={index}
           className={
@@ -25,6 +26,7 @@ export function ChatPanelMessages({ firstName, messages, typing }: ChatPanelMess
         >
           {text}
           {payment && <PayButton payment={payment} />}
+          {document && <FileCard document={document} />}
           {images.length > 0 && (
             <ul className={`grid gap-1.5 ${images.length === 1 ? "grid-cols-1" : "grid-cols-2"}`}>
               {images.map((src, i) => (
