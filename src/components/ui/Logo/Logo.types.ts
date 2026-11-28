@@ -1,6 +1,6 @@
 export type LogoProps = {
-  /** Width and height in pixels: the logo is square. */
-  size: number;
+  /** Height in pixels: the width follows from the shape of the logo. */
+  height: number;
   alt: string;
   className?: string;
 };
