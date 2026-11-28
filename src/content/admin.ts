@@ -13,7 +13,7 @@ export const ADMIN_TEXT = {
   loadFailed: "Could not load this data. Check your connection and try again.",
   navLabel: "Admin sections",
   menu: "Menu",
-  sections: { conversations: "Conversations", rooms: "Rooms" },
+  sections: { conversations: "Conversations", bookings: "Bookings", dining: "Dining", rooms: "Rooms" },
 } as const;
 
 export const CONVERSATIONS_TEXT = {
@@ -27,6 +27,11 @@ export const CONVERSATIONS_TEXT = {
   placeholder: "Reply as staff…",
   send: "Send",
   sendFailed: "Could not send. Try again.",
+  needsReply: "Needs a reply",
+  needsReplyCount: (count: number) => `${count} ${count === 1 ? "conversation needs" : "conversations need"} a reply`,
+  waitingBanner: "Xenia could not answer this and is waiting for you. Reply to the guest, and she takes the conversation back.",
+  handBack: "Hand back to Xenia",
+  handBackFailed: "Could not hand it back. Try again.",
   roles: { user: "Guest", assistant: "Xenia", staff: "Staff" } as Record<string, string>,
 } as const;
 
@@ -147,4 +152,42 @@ export const AVAILABILITY_TEXT = {
   applying: "Saving…",
   done: { blocked: "Removed from availability.", booked: "Marked as booked.", free: "Available again." } as Record<string, string>,
   failed: "Could not change availability. Try again.",
+} as const;
+
+export const BOOKINGS_TEXT = {
+  empty: "No bookings yet.",
+  emptyFilter: "No bookings with this status.",
+  filterLabel: "Filter by status",
+  all: "All",
+  statuses: { payment_pending: "Awaiting payment", confirmed: "Confirmed", cancelled: "Cancelled" } as Record<string, string>,
+  room: (number: string, name: string) => `Room ${number}${name ? ` · ${name}` : ""}`,
+  stay: (checkIn: string, checkOut: string, nights: number) => `${checkIn} → ${checkOut} · ${nights} ${nights === 1 ? "night" : "nights"}`,
+  total: (n: number) => `${MODEL_CONFIG.currency} ${n.toLocaleString(MODEL_CONFIG.locale)}`,
+  payUntil: (when: string) => `Pay by ${when}`,
+  paidOn: (when: string) => `Paid ${when}`,
+  refund: (amount: string, percent: number) => `Refund ${amount} (${percent}%)`,
+  refundFailed: "Refund failed: refund by hand in Stripe",
+  reasons: {
+    payment_link_expired: "Payment time ran out",
+    payment_failed: "Payment failed",
+    guest_request: "Cancelled by the guest",
+  } as Record<string, string>,
+  booked: (when: string) => `Booked ${when}`,
+} as const;
+
+export const DINING_TEXT = {
+  empty: "No dining requests yet.",
+  emptyFilter: "No dining requests with this status.",
+  filterLabel: "Filter by status",
+  all: "All",
+  statuses: { requested: "New", served: "Served", cancelled: "Cancelled" } as Record<string, string>,
+  meals: { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" } as Record<string, string>,
+  courses: { starter: "Starter", main: "Main course", side: "Side", dessert: "Dessert", drink: "Drink" } as Record<string, string>,
+  placed: (when: string) => `Placed ${when}`,
+  room: (number: string) => `To room ${number}`,
+  restaurant: "At the restaurant",
+  forRoom: (number: string) => `Room ${number}`,
+  specialRequest: "Special request",
+  total: (n: number) => `${MODEL_CONFIG.currency} ${n.toLocaleString(MODEL_CONFIG.locale)}`,
+  booking: (reference: string) => `Booking ${reference}`,
 } as const;

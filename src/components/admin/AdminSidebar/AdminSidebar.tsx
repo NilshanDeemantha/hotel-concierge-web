@@ -7,7 +7,8 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import { Icon } from "@/components/ui/Icon";
 import { ADMIN_PATHS, ROUTES } from "@/constants";
-import { ADMIN_TEXT } from "@/content/admin";
+import { ADMIN_TEXT, CONVERSATIONS_TEXT } from "@/content/admin";
+import { useNeedsAdminCount } from "@/hooks/admin/useAdminData";
 import { useAuthUser } from "@/hooks/useAuthUser";
 import { auth } from "@/lib/firebase";
 import { smallButtonClass } from "@/styles/classes";
@@ -16,6 +17,7 @@ import type { AdminSidebarProps, Section } from "./AdminSidebar.types";
 /** Admin navigation: a left column on wide screens, a strip across the top on narrow ones. */
 export function AdminSidebar({ section }: AdminSidebarProps) {
   const user = useAuthUser();
+  const waiting = useNeedsAdminCount(true); // the sidebar only exists for a confirmed admin
   const router = useRouter();
   const [open, setOpen] = useState(false); // narrow screens only: wide screens always show the sidebar
 
@@ -68,6 +70,15 @@ export function AdminSidebar({ section }: AdminSidebarProps) {
               onClick={() => setOpen(false)} // collapse the menu on narrow screens
             >
               {ADMIN_TEXT.sections[key]}
+              {key === "conversations" && waiting > 0 && (
+                <span
+                  title={CONVERSATIONS_TEXT.needsReplyCount(waiting)}
+                  aria-label={CONVERSATIONS_TEXT.needsReplyCount(waiting)}
+                  className="ml-auto grid min-w-6 place-items-center rounded-full bg-red-600 px-2 text-sm font-semibold text-white"
+                >
+                  {waiting}
+                </span>
+              )}
             </Link>
           ))}
         </nav>
