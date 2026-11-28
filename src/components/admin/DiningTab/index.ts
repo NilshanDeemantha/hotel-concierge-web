@@ -1,0 +1,1 @@
+export { DiningTab } from "./DiningTab";

@@ -4,6 +4,7 @@ import { CONVERSATIONS_TEXT } from "@/content/admin";
 import { db } from "@/lib/firebase";
 import { Availability } from "@/models/Availability";
 import { Booking } from "@/models/Booking";
+import { DiningRequest } from "@/models/DiningRequest";
 import { Conversation } from "@/models/Conversation";
 import { Message } from "@/models/Message";
 import { Room } from "@/models/Room";
@@ -66,3 +67,7 @@ export function useGuestNames(uids: string[]) {
 const bookingsQuery = () => Booking.listQuery();
 const toBookings = (s: QuerySnapshot) => s.docs.map((d) => Booking.fromSnapshot(d)).sort(Booking.soonestFirst);
 export const useBookings = () => useLiveQuery("all", bookingsQuery, toBookings);
+
+const diningQuery = () => DiningRequest.listQuery();
+const toDining = (s: QuerySnapshot) => s.docs.map((d) => DiningRequest.fromSnapshot(d)).sort(DiningRequest.newestFirst);
+export const useDiningRequests = () => useLiveQuery("all", diningQuery, toDining);

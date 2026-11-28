@@ -13,7 +13,7 @@ export const ADMIN_TEXT = {
   loadFailed: "Could not load this data. Check your connection and try again.",
   navLabel: "Admin sections",
   menu: "Menu",
-  sections: { conversations: "Conversations", bookings: "Bookings", rooms: "Rooms" },
+  sections: { conversations: "Conversations", bookings: "Bookings", dining: "Dining", rooms: "Rooms" },
 } as const;
 
 export const CONVERSATIONS_TEXT = {
@@ -168,4 +168,21 @@ export const BOOKINGS_TEXT = {
     guest_request: "Cancelled by the guest",
   } as Record<string, string>,
   booked: (when: string) => `Booked ${when}`,
+} as const;
+
+export const DINING_TEXT = {
+  empty: "No dining requests yet.",
+  emptyFilter: "No dining requests with this status.",
+  filterLabel: "Filter by status",
+  all: "All",
+  statuses: { requested: "New", served: "Served", cancelled: "Cancelled" } as Record<string, string>,
+  meals: { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" } as Record<string, string>,
+  courses: { starter: "Starter", main: "Main course", side: "Side", dessert: "Dessert", drink: "Drink" } as Record<string, string>,
+  placed: (when: string) => `Placed ${when}`,
+  room: (number: string) => `To room ${number}`,
+  restaurant: "At the restaurant",
+  forRoom: (number: string) => `Room ${number}`,
+  specialRequest: "Special request",
+  total: (n: number) => `${MODEL_CONFIG.currency} ${n.toLocaleString(MODEL_CONFIG.locale)}`,
+  booking: (reference: string) => `Booking ${reference}`,
 } as const;
