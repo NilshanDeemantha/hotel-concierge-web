@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { toast } from "react-toastify";
 import { LoadError } from "@/components/admin/LoadError";
+import { FileCard } from "@/components/chat/FileCard";
 import { PayButton } from "@/components/chat/PayButton";
 import { Photo } from "@/components/ui/Photo";
 import { ADMIN_TEXT, CONVERSATIONS_TEXT } from "@/content/admin";
@@ -96,6 +97,7 @@ export function ConversationsTab() {
                 >
                   {m.content}
                   {m.payment && <PayButton payment={m.payment} readOnly />}
+                  {m.document && <FileCard document={m.document} />}
                   {m.images.length > 0 && (
                     <ul className={`grid gap-1.5 ${m.images.length === 1 ? "grid-cols-1" : "grid-cols-2"}`}>
                       {m.images.map((src, i) => (

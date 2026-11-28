@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import { sendMessage } from "@/lib/api";
 import { db } from "@/lib/firebase";
 import { errorMessage } from "@/utils/auth-errors";
-import { paymentOf, photosOf } from "@/utils/chat-media";
+import { documentOf, paymentOf, photosOf } from "@/utils/chat-media";
 import type { ChatMessage } from "./ChatPanel.types";
 
 const HISTORY_LIMIT = 50;
@@ -27,7 +27,7 @@ export function useChatMessages(user: User) {
       (snapshot) =>
         setMessages(
           snapshot.docs
-            .map((d) => ({ role: d.get("role") as ChatMessage["role"], text: d.get("content") as string, images: photosOf(d.get("images")), payment: paymentOf(d.get("payment")) }))
+            .map((d) => ({ role: d.get("role") as ChatMessage["role"], text: d.get("content") as string, images: photosOf(d.get("images")), payment: paymentOf(d.get("payment")), document: documentOf(d.get("document")) }))
             .reverse(),
         ),
       onError,
