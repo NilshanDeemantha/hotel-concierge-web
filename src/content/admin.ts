@@ -38,12 +38,13 @@ export const CONVERSATIONS_TEXT = {
 // Must match ROOM_TYPES and AMENITIES in firestore.rules of the server repository.
 export const ROOM_TYPES = ["Garden Room", "Sea View Deluxe", "Family Suite"] as const;
 export const AMENITIES = [
+  "King bed", "Queen bed", "2 single beds", "1 single bed",
   "Air conditioning", "Ceiling fan", "Wardrobe", "Wi-Fi", "TV", "Hot water",
   "Mini fridge", "Tea and coffee", "Safe", "Desk", "Balcony", "Sea view",
   "Bathtub", "Hair dryer", "Iron", "Garden view", "Pool view", "Private bathroom",
   "Free toiletries", "Towels", "Slippers", "Mosquito net", "Seating area", "Telephone",
   "Satellite channels", "Daily housekeeping", "Room service", "Laundry service (paid)", "Free parking", "Breakfast included",
-  "Extra bed on request", "Pets allowed", "Non-smoking", "Smoking allowed",
+  "Extra bed on request (paid)", "Pets allowed", "Non-smoking", "Smoking allowed",
 ] as const;
 // Ticked when a new room is started; staff untick what the room does not have.
 export const DEFAULT_AMENITIES: readonly (typeof AMENITIES)[number][] = [
