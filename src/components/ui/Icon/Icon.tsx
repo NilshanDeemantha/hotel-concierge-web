@@ -1,7 +1,9 @@
+import { ICON_PATHS } from "@/constants/icons";
 import type { IconProps } from "./Icon.types";
 
-/** A 24x24 line icon: pass the paths as children. */
+/** A 24x24 stroke icon. Pass a registered `name` from ICON_PATHS or custom SVG children. */
 export function Icon({
+  name,
   size = 20,
   strokeWidth = 2,
   stroke = "currentColor",
@@ -22,7 +24,7 @@ export function Icon({
       strokeLinejoin={roundJoin ? "round" : undefined}
       className={className}
     >
-      {children}
+      {name ? ICON_PATHS[name].map((d) => <path key={d} d={d} />) : children}
     </svg>
   );
 }

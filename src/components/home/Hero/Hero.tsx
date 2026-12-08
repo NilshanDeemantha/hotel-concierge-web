@@ -1,33 +1,34 @@
-import { ChatCta } from "@/components/chat/ChatCta";
 import { Icon } from "@/components/ui/Icon";
-import { Photo } from "@/components/ui/Photo";
 import { HERO_IMAGE, SECTION_IDS } from "@/constants";
 import { HERO } from "@/content/home";
 import { SITE } from "@/content/site";
-import { ctaOutlineClass, ctaPrimaryClass } from "@/styles/classes";
-import { badgeClass, photoClass, titleClass } from "./Hero.styles";
+import {
+  HeroActions,
+  HeroBadge,
+  HeroChatButton,
+  HeroIntro,
+  HeroPhoto,
+  HeroRoomsLink,
+  HeroSection,
+  HeroTitle,
+} from "./Hero.styles";
 
 export function Hero() {
   return (
-    <section className="grid items-center gap-8 pt-4 @xl:pt-8 @4xl:grid-cols-2 @4xl:gap-14">
+    <HeroSection>
       <div>
-        <p className={badgeClass}>
-          <Icon size={14} strokeWidth={2.2}>
-            <path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z" />
-            <circle cx="12" cy="9.5" r="2.5" />
-          </Icon>
+        <HeroBadge>
+          <Icon name="pin" size={14} strokeWidth={2.2} />
           {SITE.location}
-        </p>
-        <h1 className={titleClass}>{HERO.title}</h1>
-        <p className="mt-5 max-w-[46ch] text-lg text-muted">{HERO.intro}</p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <ChatCta className={ctaPrimaryClass}>{HERO.chatCta}</ChatCta>
-          <a href={`#${SECTION_IDS.rooms}`} className={ctaOutlineClass}>
-            {HERO.roomsCta}
-          </a>
-        </div>
+        </HeroBadge>
+        <HeroTitle>{HERO.title}</HeroTitle>
+        <HeroIntro>{HERO.intro}</HeroIntro>
+        <HeroActions>
+          <HeroChatButton>{HERO.chatCta}</HeroChatButton>
+          <HeroRoomsLink href={`#${SECTION_IDS.rooms}`}>{HERO.roomsCta}</HeroRoomsLink>
+        </HeroActions>
       </div>
-      <Photo {...HERO_IMAGE} priority sizes="(min-width: 1024px) 50vw, 100vw" className={photoClass} />
-    </section>
+      <HeroPhoto {...HERO_IMAGE} priority sizes="(min-width: 1024px) 50vw, 100vw" />
+    </HeroSection>
   );
 }

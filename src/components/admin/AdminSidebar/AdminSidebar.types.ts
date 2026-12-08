@@ -1,7 +1,4 @@
-import type { ADMIN_TEXT } from "@/content/admin";
+import type { AdminSection } from "@/types/admin";
 
-export type Section = keyof typeof ADMIN_TEXT.sections;
-
-export type AdminSidebarProps = {
-  section: Section;
-};
+export type Section = AdminSection;
+export type AdminSidebarProps = { section: AdminSection };

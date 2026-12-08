@@ -1,55 +1,77 @@
-import { ADMIN_TEXT, DINING_TEXT } from "@/content/admin";
-import type { DiningRequestData } from "@/models/DiningRequest";
+import { Badge } from "@/components/ui/Badge";
+import { DINING_TEXT } from "@/content/admin/dining";
+import type { DiningRequestData } from "@/types/admin";
+import { formatShortDateTime } from "@/utils/format";
+import {
+  DiningCardFrame,
+  DiningDishCourse,
+  DiningDishItem,
+  DiningDishList,
+  DiningDishName,
+  DiningDishPrice,
+  DiningDishRow,
+  DiningGuestLine,
+  DiningHeaderRow,
+  DiningIdentity,
+  DiningPlacedAt,
+  DiningReference,
+  DiningRoomNote,
+  DiningStatusBadge,
+  DiningTagsRow,
+  DiningTotal,
+  SpecialRequestBox,
+  SpecialRequestLabel,
+} from "./DiningTab.styles";
+import { DINING_STATUS_BADGE } from "./dining.utils";
 
-const STATUS_STYLE: Record<string, string> = {
-  requested: "bg-brand-soft text-brand",
-  served: "bg-line text-ink",
-  cancelled: "bg-line text-muted",
-};
-const when = (d: Date | null) => (d ? d.toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ADMIN_TEXT.noDate);
-
-/** One dining request: when it was placed, where the food goes, who it is for, each dish with its special request, the total. */
-export function DiningCard({ request: r }: { request: DiningRequestData }) {
+/** Displays a single guest dining request with delivery info, dishes, special requests, and total. */
+export function DiningCard({ request }: { request: DiningRequestData }) {
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="font-semibold">{r.reference}</p>
-          <p className="text-sm text-muted">{DINING_TEXT.placed(when(r.createdAt))}</p>
-        </div>
-        <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${STATUS_STYLE[r.status] ?? "bg-line text-muted"}`}>
-          {DINING_TEXT.statuses[r.status] ?? r.status}
-        </span>
-      </div>
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span className="rounded-full bg-brand-soft px-3 py-1 font-semibold text-brand">{DINING_TEXT.meals[r.meal] ?? r.meal}</span>
-        <span className="rounded-full bg-line px-3 py-1 font-semibold">
-          {r.service === "room" ? DINING_TEXT.room(r.roomNumber) : DINING_TEXT.restaurant}
-        </span>
-        {r.service !== "room" && r.roomNumber && <span className="text-muted">{DINING_TEXT.forRoom(r.roomNumber)}</span>}
-      </div>
-      <p className="truncate text-sm text-muted">
-        {r.guestName}
-        {r.bookingReference && ` · ${DINING_TEXT.booking(r.bookingReference)}`}
-      </p>
-      <ul className="flex flex-col divide-y divide-line">
-        {r.items.map((item) => (
-          <li key={item.name} className="flex flex-col gap-1 py-2">
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="font-semibold">{item.name}</span>
-              <span className="shrink-0 text-sm">{DINING_TEXT.total(item.priceLKR)}</span>
-            </div>
-            <span className="text-[13px] text-muted">{DINING_TEXT.courses[item.course] ?? item.course}</span>
-            {item.specialRequest && (
-              <p className="rounded-lg bg-accent/10 px-2.5 py-1.5 text-sm text-ink">
-                <span className="font-semibold text-accent">{DINING_TEXT.specialRequest}: </span>
+    <DiningCardFrame>
+      <DiningHeaderRow>
+        <DiningIdentity>
+          <DiningReference>{request.reference}</DiningReference>
+          <DiningPlacedAt>{DINING_TEXT.placed(formatShortDateTime(request.createdAt))}</DiningPlacedAt>
+        </DiningIdentity>
+        <DiningStatusBadge variant={DINING_STATUS_BADGE[request.status] ?? "muted"}>
+          {DINING_TEXT.statuses[request.status] ?? request.status}
+        </DiningStatusBadge>
+      </DiningHeaderRow>
+
+      <DiningTagsRow>
+        <Badge variant="brand">{DINING_TEXT.meals[request.meal] ?? request.meal}</Badge>
+        <Badge variant="neutral">
+          {request.service === "room" ? DINING_TEXT.room(request.roomNumber) : DINING_TEXT.restaurant}
+        </Badge>
+        {request.service !== "room" && request.roomNumber ? (
+          <DiningRoomNote>{DINING_TEXT.forRoom(request.roomNumber)}</DiningRoomNote>
+        ) : null}
+      </DiningTagsRow>
+
+      <DiningGuestLine>
+        {request.guestName}
+        {request.bookingReference ? ` · ${DINING_TEXT.booking(request.bookingReference)}` : null}
+      </DiningGuestLine>
+
+      <DiningDishList>
+        {request.items.map((item) => (
+          <DiningDishItem key={item.name}>
+            <DiningDishRow>
+              <DiningDishName>{item.name}</DiningDishName>
+              <DiningDishPrice>{DINING_TEXT.total(item.priceLKR)}</DiningDishPrice>
+            </DiningDishRow>
+            <DiningDishCourse>{DINING_TEXT.courses[item.course] ?? item.course}</DiningDishCourse>
+            {item.specialRequest ? (
+              <SpecialRequestBox>
+                <SpecialRequestLabel>{DINING_TEXT.specialRequest}: </SpecialRequestLabel>
                 {item.specialRequest}
-              </p>
-            )}
-          </li>
+              </SpecialRequestBox>
+            ) : null}
+          </DiningDishItem>
         ))}
-      </ul>
-      <p className="text-right font-semibold">{DINING_TEXT.total(r.totalLKR)}</p>
-    </div>
+      </DiningDishList>
+
+      <DiningTotal>{DINING_TEXT.total(request.totalLKR)}</DiningTotal>
+    </DiningCardFrame>
   );
 }

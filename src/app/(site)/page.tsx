@@ -5,10 +5,11 @@ import { GallerySection } from "@/components/home/GallerySection";
 import { Hero } from "@/components/home/Hero";
 import { RoomsSection } from "@/components/home/RoomsSection";
 import { SiteFooter } from "@/components/home/SiteFooter";
+import { SiteMain } from "@/styles/elements";
 
 export default function Home() {
   return (
-    <main className="flex-1 px-4 @xl:px-8 @4xl:px-12">
+    <SiteMain>
       <Hero />
       <GallerySection />
       <RoomsSection />
@@ -16,6 +17,6 @@ export default function Home() {
       <ExperiencesSection />
       <ContactSection />
       <SiteFooter />
-    </main>
+    </SiteMain>
   );
 }

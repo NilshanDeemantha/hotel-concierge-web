@@ -1,40 +1,51 @@
 "use client";
 
 import { useState } from "react";
-import { Photo } from "@/components/ui/Photo";
-import { ROOMS_TEXT } from "@/content/admin";
+import { ROOMS_TEXT } from "@/content/admin/rooms";
+import {
+  GalleryHeroPhoto,
+  GalleryThumbButton,
+  GalleryThumbItem,
+  GalleryThumbList,
+  GalleryThumbPhoto,
+  GalleryWrapper,
+} from "./RoomGallery.styles";
+import type { RoomGalleryProps } from "./RoomGallery.types";
 
-/** One large photo with a strip of small ones under it. Choosing a small one shows it large. */
-export function RoomGallery({ photos }: { photos: string[] }) {
-  const [chosen, setChosen] = useState(0);
+/** Main room photo paired with an interactive thumbnail strip underneath. */
+export function RoomGallery({ photos }: RoomGalleryProps) {
+  const [selectedIndex, setSelectedIndex] = useState(0);
   if (photos.length === 0) return null;
-  const current = Math.min(chosen, photos.length - 1);
+
+  const currentIndex = Math.min(selectedIndex, photos.length - 1);
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <Photo
-        src={photos[current]}
-        alt={ROOMS_TEXT.photoAlt(current + 1)}
+    <GalleryWrapper>
+      <GalleryHeroPhoto
+        src={photos[currentIndex]}
+        alt={ROOMS_TEXT.photoAlt(currentIndex + 1)}
         sizes="(min-width: 768px) 400px, 100vw"
-        className="relative aspect-[16/9] overflow-hidden rounded-lg bg-line"
       />
-      {photos.length > 1 && (
-        <ul aria-label={ROOMS_TEXT.photosLabel} className="flex gap-1 overflow-x-auto pb-1">
-          {photos.map((url, i) => (
-            <li key={url} className="shrink-0">
-              <button
-                type="button"
-                aria-label={ROOMS_TEXT.showPhoto(i + 1)}
-                aria-current={i === current}
-                className={`relative block size-9 overflow-hidden rounded-md ring-2 ${i === current ? "ring-brand" : "opacity-70 ring-transparent hover:opacity-100"}`}
-                onClick={() => setChosen(i)}
-              >
-                <Photo src={url} alt="" sizes="36px" className="absolute inset-0" />
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+      {photos.length > 1 ? (
+        <GalleryThumbList aria-label={ROOMS_TEXT.photosLabel}>
+          {photos.map((url, index) => {
+            const isCurrent = index === currentIndex;
+            return (
+              <GalleryThumbItem key={url}>
+                <GalleryThumbButton
+                  type="button"
+                  aria-label={ROOMS_TEXT.showPhoto(index + 1)}
+                  aria-current={isCurrent}
+                  $active={isCurrent}
+                  onClick={() => setSelectedIndex(index)}
+                >
+                  <GalleryThumbPhoto src={url} alt="" sizes="36px" />
+                </GalleryThumbButton>
+              </GalleryThumbItem>
+            );
+          })}
+        </GalleryThumbList>
+      ) : null}
+    </GalleryWrapper>
   );
 }

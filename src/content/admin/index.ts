@@ -1,0 +1,6 @@
+export { ADMIN_TEXT } from "./common";
+export { CONVERSATIONS_TEXT } from "./conversations";
+export { ROOMS_TEXT, ROOM_PHOTO_MESSAGES, ROOM_VALIDATION_MESSAGES } from "./rooms";
+export { AVAILABILITY_RANGE_MESSAGES, AVAILABILITY_TEXT } from "./availability";
+export { BOOKINGS_TEXT } from "./bookings";
+export { DINING_TEXT } from "./dining";

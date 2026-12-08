@@ -1,5 +1,8 @@
-export type Mode = "login" | "signup";
-export type AuthFormProps = { mode: Mode };
+import type { AuthMode } from "@/types/auth";
+
+export type Mode = AuthMode;
+export type AuthFormProps = { mode: AuthMode };
+
 export type ProfileFieldsProps = {
   name: string;
   phone: string;

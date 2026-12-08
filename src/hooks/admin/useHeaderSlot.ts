@@ -1,10 +1,11 @@
 import { useSyncExternalStore } from "react";
+import { ADMIN_HEADER_SLOT_ID } from "@/constants/domain";
 
-export const HEADER_SLOT_ID = "admin-header-slot";
+const noopSubscribe = () => () => {};
+const getSlotElement = () => document.getElementById(ADMIN_HEADER_SLOT_ID);
+const getServerSnapshot = () => null;
 
-const noSubscription = () => () => {};
-
-/** The spot at the right of the page title, for a section's own buttons (render into it with createPortal). */
-export function useHeaderSlot() {
-  return useSyncExternalStore(noSubscription, () => document.getElementById(HEADER_SLOT_ID), () => null);
+/** Returns the portal target element beside the admin page title for section-level action buttons. */
+export function useHeaderSlot(): HTMLElement | null {
+  return useSyncExternalStore(noopSubscribe, getSlotElement, getServerSnapshot);
 }

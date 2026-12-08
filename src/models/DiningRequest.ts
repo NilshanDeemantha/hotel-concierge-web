@@ -1,27 +1,25 @@
-import { type QueryDocumentSnapshot } from "firebase/firestore";
-import { MODEL_CONFIG } from "./config";
+import type { QueryDocumentSnapshot } from "firebase/firestore";
+import { COLLECTION_LIMITS } from "@/constants/domain";
+import type { DiningItem, DiningRequestData } from "@/types/admin";
 import { Model } from "./Model";
 
-export type DiningItem = { name: string; course: string; priceLKR: number; specialRequest: string };
+const asString = (value: unknown): string => (typeof value === "string" ? value : "");
+const asNumber = (value: unknown): number => (typeof value === "number" ? value : 0);
 
-export type DiningRequestData = {
-  id: string;
-  reference: string;
-  status: string;
-  guestName: string;
-  roomNumber: string;
-  bookingReference: string;
-  meal: string;
-  service: string;
-  items: DiningItem[];
-  totalLKR: number;
-  createdAt: Date | null;
-};
+function parseDiningItem(raw: unknown): DiningItem {
+  const item = (raw ?? {}) as Record<string, unknown>;
+  return {
+    name: asString(item.name),
+    course: asString(item.course),
+    priceLKR: asNumber(item.priceLKR),
+    specialRequest: asString(item.specialRequest),
+  };
+}
 
-/** One dining request a guest placed through Xenia. The server writes it; staff can only read it. */
+/** One dining request placed through Xenia. Server-managed; staff have read-only access. */
 export class DiningRequest extends Model<DiningRequestData> {
   static collection = "diningRequests";
-  static limit: number = MODEL_CONFIG.limits.diningRequests;
+  static limit: number = COLLECTION_LIMITS.diningRequests;
 
   readonly data: DiningRequestData;
 
@@ -30,31 +28,30 @@ export class DiningRequest extends Model<DiningRequestData> {
     this.data = data;
   }
 
-  static fromSnapshot(d: QueryDocumentSnapshot) {
-    const s = (v: unknown) => (typeof v === "string" ? v : "");
-    const items: unknown[] = Array.isArray(d.get("items")) ? d.get("items") : [];
+  static fromSnapshot(snapshot: QueryDocumentSnapshot): DiningRequest {
+    const rawItems: unknown[] = Array.isArray(snapshot.get("items")) ? snapshot.get("items") : [];
     return new DiningRequest({
-      id: d.id,
-      reference: s(d.get("reference")),
-      status: s(d.get("status")),
-      guestName: s(d.get("guestName")),
-      roomNumber: s(d.get("roomNumber")),
-      bookingReference: s(d.get("bookingReference")),
-      meal: s(d.get("meal")),
-      service: s(d.get("service")),
-      items: items.map((i) => {
-        const item = (i ?? {}) as Record<string, unknown>;
-        return { name: s(item.name), course: s(item.course), priceLKR: typeof item.priceLKR === "number" ? item.priceLKR : 0, specialRequest: s(item.specialRequest) };
-      }),
-      totalLKR: typeof d.get("totalLKR") === "number" ? d.get("totalLKR") : 0,
-      createdAt: Model.toDate(d.get("createdAt")),
+      id: snapshot.id,
+      reference: asString(snapshot.get("reference")),
+      status: asString(snapshot.get("status")),
+      guestName: asString(snapshot.get("guestName")),
+      roomNumber: asString(snapshot.get("roomNumber")),
+      bookingReference: asString(snapshot.get("bookingReference")),
+      meal: asString(snapshot.get("meal")),
+      service: asString(snapshot.get("service")),
+      items: rawItems.map(parseDiningItem),
+      totalLKR: asNumber(snapshot.get("totalLKR")),
+      createdAt: Model.toDate(snapshot.get("createdAt")),
     });
   }
 
-  /** New requests first (the kitchen's work), then the rest; the latest placed first within each. */
-  static newestFirst(a: DiningRequest, b: DiningRequest) {
-    const open = (x: DiningRequest) => (x.data.status === "requested" ? 0 : 1);
-    return open(a) - open(b) || (b.data.createdAt?.getTime() ?? Infinity) - (a.data.createdAt?.getTime() ?? Infinity);
+  /** Open kitchen requests ("requested") first, then newest placed first within each group. */
+  static newestFirst(a: DiningRequest, b: DiningRequest): number {
+    const groupRank = (request: DiningRequest) => (request.data.status === "requested" ? 0 : 1);
+    return (
+      groupRank(a) - groupRank(b) ||
+      (b.data.createdAt?.getTime() ?? Infinity) - (a.data.createdAt?.getTime() ?? Infinity)
+    );
   }
 
   toData(): DiningRequestData {

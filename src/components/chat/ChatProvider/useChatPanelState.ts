@@ -1,40 +1,35 @@
-import { onAuthStateChanged, type User } from "firebase/auth";
-import { useEffect, useState } from "react";
-import { auth } from "@/lib/firebase";
-import { rememberChatState, wasChatClosed } from "@/utils/chat-storage";
+import { useCallback, useEffect, useState } from "react";
+import { useEscapeKey } from "@/hooks/useEscapeKey";
+import { useAuth } from "@/providers/AuthProvider";
+import { rememberChatState, wasChatClosed } from "@/utils/storage";
 
-/** Login state plus whether the chat panel is open (and remembered for this tab). */
+/** Combines shared auth state with per-tab chat panel visibility and Escape-key dismissal. */
 export function useChatPanelState() {
-  // undefined = still checking, null = signed out
-  const [user, setUser] = useState<User | null | undefined>(undefined);
-  const [open, setOpenState] = useState(false);
-
-  useEffect(
-    () =>
-      onAuthStateChanged(auth, (next) => {
-        setUser(next);
-        if (!next) rememberChatState(null);
-        // The chat opens after login, unless the visitor closed it earlier in this tab.
-        setOpenState(Boolean(next) && !wasChatClosed());
-      }),
-    [],
-  );
-
-  function setOpen(next: boolean) {
-    setOpenState(next);
-    rememberChatState(next ? "open" : "closed");
-  }
-
-  const showPanel = Boolean(user) && open;
+  const { user, isAdmin } = useAuth();
+  const sessionKey = user ? `${user.uid}:${user.metadata.lastSignInTime ?? ""}` : null;
+  const [preference, setPreference] = useState<{ sessionKey: string; open: boolean } | null>(null);
 
   useEffect(() => {
-    if (!showPanel) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [showPanel]);
+    if (user === null) rememberChatState(null);
+  }, [user]);
 
-  return { user, open, setOpen, showPanel };
+  // Opens automatically after login unless the visitor already closed it in this tab.
+  const open = sessionKey ? (preference?.sessionKey === sessionKey ? preference.open : !wasChatClosed()) : false;
+
+  const setOpen = useCallback(
+    (next: boolean) => {
+      rememberChatState(next ? "open" : "closed");
+      if (sessionKey) setPreference({ sessionKey, open: next });
+    },
+    [sessionKey],
+  );
+
+  // Staff do not use Xenia: hide launcher and panel for admins or while claims are resolving.
+  const chatAllowed = isAdmin === false;
+  const showPanel = Boolean(user) && open && chatAllowed;
+
+  const closePanel = useCallback(() => setOpen(false), [setOpen]);
+  useEscapeKey(showPanel, closePanel);
+
+  return { user, open, setOpen, closePanel, chatAllowed, showPanel };
 }
