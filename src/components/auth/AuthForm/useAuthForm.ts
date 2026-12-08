@@ -1,57 +1,48 @@
-import { signInWithEmailAndPassword } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { toast } from "react-toastify";
-import { ROUTES } from "@/constants";
+import { ROUTES } from "@/constants/routes";
 import { AUTH_TEXT } from "@/content/auth";
-import { useAuthUser } from "@/hooks/useAuthUser";
-import { register } from "@/lib/api";
-import { auth } from "@/lib/firebase";
-import { errorMessage } from "@/utils/auth-errors";
-import type { Mode } from "./AuthForm.types";
+import { useAuth } from "@/providers/AuthProvider";
+import { registerAccount, resolveAdminClaim, signInWithEmail } from "@/services/auth.service";
+import type { AuthMode } from "@/types/auth";
+import { getErrorMessage } from "@/utils/errors";
 
-/** Field values, busy state and the submit handler of the login and sign-up form. */
-export function useAuthForm(mode: Mode) {
+/** Encapsulates field state, validation submission, and post-auth routing for login and signup. */
+export function useAuthForm(mode: AuthMode) {
   const router = useRouter();
-  const user = useAuthUser();
+  const { user, isAdmin } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [busy, setBusy] = useState(false);
 
-  async function run(action: () => Promise<void>) {
+  async function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    if (busy) return;
     setBusy(true);
+
     try {
-      await action();
-    } catch (e) {
-      toast.error(errorMessage(e));
+      if (mode === "signup") {
+        await registerAccount({ name, phone, email, password });
+      }
+      const signedInUser = await signInWithEmail(email, password);
+      // Fresh sign-in tokens already include current claims; AuthForm redirects admins to /a.
+      const admin = await resolveAdminClaim(signedInUser, false);
+      if (!admin) router.push(ROUTES.home);
+      toast.success(mode === "signup" ? AUTH_TEXT.signedUp : AUTH_TEXT.signedIn);
+      setPassword("");
+    } catch (error) {
+      toast.error(getErrorMessage(error));
     } finally {
       setBusy(false);
     }
   }
 
-  function handleSubmit(event: FormEvent) {
-    event.preventDefault();
-    run(async () => {
-      if (mode === "signup") {
-        await register({ name, phone, email, password });
-      }
-      const { user } = await signInWithEmailAndPassword(auth, email, password);
-      // Cosmetic routing only; the rules and the server check the admin claim. The token from a fresh
-      // sign-in already carries the claims, so no refresh. AuthForm sends an admin to the dashboard.
-      const admin = await user
-        .getIdTokenResult()
-        .then((t) => t.claims.admin === true)
-        .catch(() => false);
-      if (!admin) router.push(ROUTES.home);
-      toast.success(mode === "signup" ? AUTH_TEXT.signedUp : AUTH_TEXT.signedIn);
-      setPassword("");
-    });
-  }
-
   return {
     user,
+    isAdmin,
     values: { email, password, name, phone },
     setters: { setEmail, setPassword, setName, setPhone },
     busy,

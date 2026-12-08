@@ -1,9 +1,9 @@
 import { TextField } from "@/components/ui/TextField";
-import { PHONE_PATTERN } from "@/constants";
+import { AUTH_LIMITS, VALIDATION_PATTERNS } from "@/constants/domain";
 import { AUTH_TEXT } from "@/content/auth";
 import type { ProfileFieldsProps } from "./AuthForm.types";
 
-/** The extra sign-up fields. */
+/** Additional guest profile inputs shown during sign-up. */
 export function ProfileFields({ name, phone, onNameChange, onPhoneChange }: ProfileFieldsProps) {
   return (
     <>
@@ -13,23 +13,24 @@ export function ProfileFields({ name, phone, onNameChange, onPhoneChange }: Prof
         autoComplete="name"
         placeholder={AUTH_TEXT.namePlaceholder}
         required
-        maxLength={80}
+        maxLength={AUTH_LIMITS.maxNameLength}
         value={name}
-        onChange={(e) => onNameChange(e.target.value)}
+        onChange={(event) => onNameChange(event.target.value)}
       />
       <TextField
         label={
           <span>
-            {`${AUTH_TEXT.phoneLabel} `}<span className="font-normal text-muted">{AUTH_TEXT.phoneOptional}</span>
+            {`${AUTH_TEXT.phoneLabel} `}
+            <span className="font-normal text-muted">{AUTH_TEXT.phoneOptional}</span>
           </span>
         }
         type="tel"
         autoComplete="tel"
         placeholder={AUTH_TEXT.phonePlaceholder}
-        pattern={PHONE_PATTERN}
+        pattern={VALIDATION_PATTERNS.phone}
         title={AUTH_TEXT.phoneHint}
         value={phone}
-        onChange={(e) => onPhoneChange(e.target.value)}
+        onChange={(event) => onPhoneChange(event.target.value)}
       />
     </>
   );

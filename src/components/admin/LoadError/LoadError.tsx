@@ -2,23 +2,25 @@
 
 import { useEffect } from "react";
 import { toast } from "react-toastify";
-import { ADMIN_TEXT } from "@/content/admin";
-import { smallButtonClass } from "@/styles/classes";
+import { StatusNotice } from "@/components/ui/StatusNotice";
+import { ADMIN_TEXT } from "@/content/admin/common";
+import { RetryButton } from "./LoadError.styles";
 import type { LoadErrorProps } from "./LoadError.types";
 
-/** A failed live read: a toast, the message left on the page, and a button that subscribes again. */
+/** Displays a failed Firestore subscription error with a toast notification and retry action. */
 export function LoadError({ message, onRetry }: LoadErrorProps) {
   useEffect(() => {
     if (message) toast.error(message);
   }, [message]);
+
+  if (!message) return null;
+
   return (
     <>
-      <p className="text-sm text-muted">{message}</p>
-      {message && (
-        <button type="button" className={`${smallButtonClass} self-start`} onClick={onRetry}>
-          {ADMIN_TEXT.retry}
-        </button>
-      )}
+      <StatusNotice tone="mutedSm">{message}</StatusNotice>
+      <RetryButton variant="outline" size="sm" onClick={onRetry}>
+        {ADMIN_TEXT.retry}
+      </RetryButton>
     </>
   );
 }

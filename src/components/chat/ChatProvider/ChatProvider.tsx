@@ -1,28 +1,31 @@
 "use client";
 
+import { useMemo } from "react";
 import { ChatContext } from "@/components/chat/ChatContext";
 import { ChatLauncher } from "@/components/chat/ChatLauncher";
 import { ChatPanel } from "@/components/chat/ChatPanel";
-import { useIsAdmin } from "@/hooks/useIsAdmin";
+import { SiteContainer, SiteShift } from "./ChatProvider.styles";
 import type { ChatProviderProps } from "./ChatProvider.types";
 import { useChatPanelState } from "./useChatPanelState";
 
-/** Holds the login and chat-panel state, and lays out the page beside the panel. */
+/** Provides guest chat state and shifts the public site container beside the desktop chat drawer. */
 export function ChatProvider({ children }: ChatProviderProps) {
-  const { user, open, setOpen, showPanel: panelOpen } = useChatPanelState();
-  const isAdmin = useIsAdmin();
-  // Staff have no use for Xenia: no button or panel for an admin, nor while a signed-in account is still being checked.
-  const chatAllowed = isAdmin === false;
-  const showPanel = panelOpen && chatAllowed;
+  const { user, open, setOpen, closePanel, chatAllowed, showPanel } = useChatPanelState();
+  const contextValue = useMemo(() => ({ user, open, setOpen }), [user, open, setOpen]);
 
   return (
-    <ChatContext.Provider value={{ user, open, setOpen }}>
-      {/* On desktop the page moves over so the sidebar never covers it. The inner box is a
-          container, so the page lays itself out for the width that is left. */}
-      <div className={showPanel ? "lg:mr-[380px]" : undefined}>
-        <div className="@container mx-auto flex min-h-dvh w-full max-w-[1200px] flex-col">{children}</div>
-      </div>
-      {chatAllowed && (showPanel && user ? <ChatPanel user={user} onClose={() => setOpen(false)} /> : <ChatLauncher />)}
+    <ChatContext.Provider value={contextValue}>
+      {/* On desktop the page shifts so the drawer never covers content. The inner container queries remaining width. */}
+      <SiteShift $shifted={showPanel}>
+        <SiteContainer>{children}</SiteContainer>
+      </SiteShift>
+      {chatAllowed ? (
+        showPanel && user ? (
+          <ChatPanel user={user} onClose={closePanel} />
+        ) : (
+          <ChatLauncher />
+        )
+      ) : null}
     </ChatContext.Provider>
   );
 }

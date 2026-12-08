@@ -1,22 +1,22 @@
 "use client";
 
-import { signOut } from "firebase/auth";
+import { Card } from "@/components/ui/Card";
 import { AUTH_TEXT } from "@/content/auth";
-import { auth } from "@/lib/firebase";
-import { authCardClass, primaryButtonClass } from "@/styles/classes";
+import { signOutUser } from "@/services/auth.service";
+import { SignedInEmail, SignedInHeading, SignOutButton } from "./SignedInCard.styles";
 import type { SignedInCardProps } from "./SignedInCard.types";
 
 export function SignedInCard({ user }: SignedInCardProps) {
   return (
-    <div className={authCardClass}>
-      <h1 className="font-serif text-3xl font-medium">
+    <Card variant="elevated">
+      <SignedInHeading>
         {AUTH_TEXT.hello}
         {user.displayName ? `, ${user.displayName}` : ""}
-      </h1>
-      <p className="mt-2 break-words text-muted">{user.email}</p>
-      <button type="button" className={`${primaryButtonClass} mt-6`} onClick={() => signOut(auth)}>
+      </SignedInHeading>
+      <SignedInEmail>{user.email}</SignedInEmail>
+      <SignOutButton fullWidth onClick={() => void signOutUser()}>
         {AUTH_TEXT.signOut}
-      </button>
-    </div>
+      </SignOutButton>
+    </Card>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces } from "next/font/google";
 import { Toaster } from "@/components/ui/Toaster";
 import { SITE } from "@/content/site";
+import { AuthProvider } from "@/providers/AuthProvider";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -16,13 +17,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${fraunces.variable} h-full antialiased`}>
       <body>
-        {children}
-        <Toaster />
+        <AuthProvider>
+          {children}
+          <Toaster />
+        </AuthProvider>
       </body>
     </html>
   );

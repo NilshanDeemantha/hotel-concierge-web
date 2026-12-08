@@ -1,18 +1,13 @@
 import type { User } from "firebase/auth";
-import { collection, limit, onSnapshot, orderBy, query, where } from "firebase/firestore";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { sendMessage } from "@/lib/api";
-import { db } from "@/lib/firebase";
-import { errorMessage } from "@/utils/auth-errors";
-import { documentOf, paymentOf, photosOf } from "@/utils/chat-media";
-import type { ChatMessage } from "./ChatPanel.types";
-
-const HISTORY_LIMIT = 50;
+import { sendGuestMessage, subscribeToGuestMessages, subscribeToGuestTyping } from "@/services/chat.service";
+import type { ChatMessage } from "@/types/chat";
+import { getErrorMessage } from "@/utils/errors";
 
 /**
- * The conversation, live: saved messages, Xenia's answers and whether she is typing all arrive
- * from Firestore as the server writes them. Sending only posts the text to the server.
+ * Live guest concierge conversation: subscribes to Firestore messages and typing status,
+ * and exposes a `send` handler that posts through the server API.
  */
 export function useChatMessages(user: User) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -20,43 +15,29 @@ export function useChatMessages(user: User) {
   const [sending, setSending] = useState(false);
 
   useEffect(() => {
-    // The rules allow reads only for the user's own documents, so every query names the user.
-    const onError = (e: unknown) => toast.error(errorMessage(e));
-    const stopMessages = onSnapshot(
-      query(collection(db, "messages"), where("uid", "==", user.uid), orderBy("createdAt", "desc"), limit(HISTORY_LIMIT)),
-      (snapshot) =>
-        setMessages(
-          snapshot.docs
-            .map((d) => ({ role: d.get("role") as ChatMessage["role"], text: d.get("content") as string, images: photosOf(d.get("images")), payment: paymentOf(d.get("payment")), document: documentOf(d.get("document")) }))
-            .reverse(),
-        ),
-      onError,
-    );
-    // The server sets `typing` on the conversation while Xenia is working on an answer.
-    const stopConversation = onSnapshot(
-      query(collection(db, "conversations"), where("uid", "==", user.uid), limit(1)),
-      (snapshot) => setTyping(Boolean(snapshot.docs[0]?.get("typing"))),
-      onError,
-    );
+    const handleError = (error: unknown) => toast.error(getErrorMessage(error));
+    const stopMessages = subscribeToGuestMessages(user.uid, setMessages, handleError);
+    const stopConversation = subscribeToGuestTyping(user.uid, setTyping, handleError);
+
     return () => {
       stopMessages();
       stopConversation();
     };
   }, [user.uid]);
 
-  /** Resolves to true when the message was saved, so the composer knows to clear itself. */
-  async function send(text: string) {
+  /** Resolves to true when persisted so the composer knows to clear its input. */
+  const send = useCallback(async (text: string): Promise<boolean> => {
     setSending(true);
     try {
-      await sendMessage(text);
+      await sendGuestMessage(text);
       return true;
-    } catch (e) {
-      toast.error(errorMessage(e));
+    } catch (error) {
+      toast.error(getErrorMessage(error));
       return false;
     } finally {
       setSending(false);
     }
-  }
+  }, []);
 
   return { messages, typing, sending, send };
 }
