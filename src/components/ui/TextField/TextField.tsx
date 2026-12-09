@@ -1,12 +1,13 @@
-import { inputClass, labelClass } from "./TextField.styles";
+import { FieldHint, FieldInput, FieldLabel } from "@/styles/elements";
 import type { TextFieldProps } from "./TextField.types";
 
-/** A labelled text input. */
-export function TextField({ label, ...input }: TextFieldProps) {
+/** A labelled text/number/date/time input with optional helper text. */
+export function TextField({ label, hint, className, ...input }: TextFieldProps) {
   return (
-    <label className={labelClass}>
+    <FieldLabel>
       {label}
-      <input className={inputClass} {...input} />
-    </label>
+      <FieldInput className={className} {...input} />
+      {hint ? <FieldHint>{hint}</FieldHint> : null}
+    </FieldLabel>
   );
 }

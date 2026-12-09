@@ -1,14 +1,14 @@
-import { eyebrowClass, sectionTitleClass } from "@/styles/classes";
+import { SectionDescription, SectionEyebrow, SectionHeaderRow, SectionHeading } from "./SectionHeader.styles";
 import type { SectionHeaderProps } from "./SectionHeader.types";
 
 export function SectionHeader({ eyebrow, title, description }: SectionHeaderProps) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-3">
+    <SectionHeaderRow>
       <div>
-        <p className={`${eyebrowClass} text-brand`}>{eyebrow}</p>
-        <h2 className={sectionTitleClass}>{title}</h2>
+        <SectionEyebrow>{eyebrow}</SectionEyebrow>
+        <SectionHeading>{title}</SectionHeading>
       </div>
-      <p className="max-w-[40ch] text-muted">{description}</p>
-    </div>
+      <SectionDescription>{description}</SectionDescription>
+    </SectionHeaderRow>
   );
 }

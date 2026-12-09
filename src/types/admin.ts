@@ -1,0 +1,88 @@
+import type { ADMIN_PATHS } from "@/constants/routes";
+
+export type AdminSection = keyof typeof ADMIN_PATHS;
+
+export type DayStatus = "booked" | "blocked";
+export type AvailabilityAction = DayStatus | "free";
+
+export type DayEntry = {
+  status: DayStatus;
+  note?: string;
+};
+
+/** An ISO calendar date formatted as "YYYY-MM-DD". */
+export type DateKey = string;
+
+export type AvailabilityData = {
+  id: string;
+  roomId: string;
+  month: string;
+  days: Record<string, DayEntry>;
+};
+
+export type AvailabilityRangeErrorCode = "badDates" | "badRange" | "tooLong" | "badNote";
+
+export type BookingData = {
+  id: string;
+  reference: string;
+  status: string;
+  uid: string;
+  guestName: string;
+  roomNumber: string;
+  roomName: string;
+  roomType: string;
+  checkIn: string;
+  checkOut: string;
+  nights: number;
+  totalLKR: number;
+  paymentDeadline: Date | null;
+  paidAt: Date | null;
+  cancelReason: string;
+  refundStatus: string;
+  refundLKR: number;
+  refundPercent: number;
+  createdAt: Date | null;
+};
+
+export type DiningItem = {
+  name: string;
+  course: string;
+  priceLKR: number;
+  specialRequest: string;
+};
+
+export type DiningRequestData = {
+  id: string;
+  reference: string;
+  status: string;
+  guestName: string;
+  roomNumber: string;
+  bookingReference: string;
+  meal: string;
+  service: string;
+  items: DiningItem[];
+  totalLKR: number;
+  createdAt: Date | null;
+};
+
+export type ConversationData = {
+  id: string;
+  uid: string;
+  messageCount: number;
+  updatedAt: Date | null;
+  /** Xenia could not answer, so a person has to reply. She stays quiet until they do. */
+  needsAdmin: boolean;
+  /** Summary of what the guest wants, written by Xenia for staff. */
+  escalationReason: string;
+  escalatedAt: Date | null;
+};
+
+export type MessageData = {
+  id: string;
+  role: string;
+  content: string;
+  createdAt: Date | null;
+  images: string[];
+  payment?: import("./chat").ChatPayment;
+  document?: import("./chat").ChatDocument;
+};

@@ -1,40 +1,32 @@
 import { collection, doc, getDocs, query, where, type QueryDocumentSnapshot } from "firebase/firestore";
-import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
-import { AMENITIES, DEFAULT_AMENITIES, DEFAULT_CHECK_IN, DEFAULT_CHECK_OUT, MIN_GAP_MINUTES, MAX_NOTICE, MAX_PHOTO_BYTES, MAX_PHOTOS, MAX_PRICE, MIN_PHOTOS, ROOMS_TEXT, ROOM_TYPES } from "@/content/admin";
-import { db, storage } from "@/lib/firebase";
-import { ServerError } from "@/utils/auth-errors";
-import { MODEL_CONFIG } from "./config";
+import {
+  AMENITIES,
+  COLLECTION_LIMITS,
+  getDefaultAmenitiesForRoomType,
+  ROOM_LIMITS,
+  ROOM_TYPES,
+} from "@/constants/domain";
+import { ROOM_PHOTO_MESSAGES, ROOM_VALIDATION_MESSAGES, ROOMS_TEXT } from "@/content/admin/rooms";
+import { db } from "@/lib/firebase";
+import { uploadRoomPhotos } from "@/services/storage.service";
+import type { Amenity, RoomData, RoomType } from "@/types/room";
+import { ServerError } from "@/utils/errors";
+import { validateRoom, validateRoomPhotos, validateRoomTimes } from "@/utils/validation";
 import { Model } from "./Model";
 
-export type RoomData = {
-  id: string;
-  number: string;
-  name: string;
-  type: (typeof ROOM_TYPES)[number];
-  amenities: (typeof AMENITIES)[number][];
-  price: number;
-  checkIn: string;
-  checkOut: string;
-  notice: string;
-  photos: string[];
-  active: boolean;
-};
-
-const minutes = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
-
 /**
- * A room of the `rooms` collection. Every edit returns a new Room, so a form can keep one in state.
- * Read and written straight from the browser; firestore.rules check the same things again.
+ * A hotel room in the `rooms` collection.
+ * Immutable: every edit method returns a new Room instance.
  */
 export class Room extends Model<RoomData> {
   static collection = "rooms";
-  static limit: number = MODEL_CONFIG.limits.rooms;
+  static limit: number = COLLECTION_LIMITS.rooms;
   static writable = true;
 
   readonly number: string;
   readonly name: string;
-  readonly type: RoomData["type"];
-  readonly amenities: RoomData["amenities"];
+  readonly type: RoomType;
+  readonly amenities: Amenity[];
   readonly price: number;
   readonly checkIn: string;
   readonly checkOut: string;
@@ -56,33 +48,42 @@ export class Room extends Model<RoomData> {
     this.active = data.active;
   }
 
-  /** A blank room. Its id is made now, because the photos live in rooms/<id>/ in Storage before the room is saved. */
-  static create() {
+  /** Creates a blank room with a pre-generated Firestore ID and default amenities for its room type. */
+  static create(type: RoomType = ROOM_TYPES[0]): Room {
     return new Room({
-      id: doc(collection(db, Room.collection)).id, number: "", name: "", type: ROOM_TYPES[0],
-      amenities: AMENITIES.filter((a) => DEFAULT_AMENITIES.includes(a)), price: 0, checkIn: DEFAULT_CHECK_IN, checkOut: DEFAULT_CHECK_OUT, notice: "", photos: [], active: true,
+      id: doc(collection(db, Room.collection)).id,
+      number: "",
+      name: "",
+      type,
+      amenities: getDefaultAmenitiesForRoomType(type),
+      price: 0,
+      checkIn: ROOM_LIMITS.defaultCheckIn,
+      checkOut: ROOM_LIMITS.defaultCheckOut,
+      notice: "",
+      photos: [],
+      active: true,
     });
   }
 
-  /** By room number, so 2 comes before 10. */
-  static byNumber(a: Room, b: Room) {
+  /** Numeric comparator by room number (e.g. room "2" precedes "10"). */
+  static byNumber(a: Room, b: Room): number {
     return a.number.localeCompare(b.number, undefined, { numeric: true });
   }
 
-  /** Rooms saved before name, price, features and photos existed read with empty defaults, so they can be edited. */
-  static fromSnapshot(d: QueryDocumentSnapshot) {
+  /** Hydrates a Room from a Firestore snapshot, providing safe defaults for legacy documents. */
+  static fromSnapshot(snapshot: QueryDocumentSnapshot): Room {
     return new Room({
-      id: d.id,
-      number: d.get("number"),
-      name: d.get("name") ?? "",
-      type: d.get("type"),
-      amenities: d.get("amenities") ?? [],
-      price: d.get("price") ?? 0,
-      checkIn: d.get("checkIn") ?? DEFAULT_CHECK_IN,
-      checkOut: d.get("checkOut") ?? DEFAULT_CHECK_OUT,
-      notice: d.get("notice") ?? "",
-      photos: d.get("photos") ?? [],
-      active: d.get("active") ?? true,
+      id: snapshot.id,
+      number: snapshot.get("number"),
+      name: snapshot.get("name") ?? "",
+      type: snapshot.get("type"),
+      amenities: snapshot.get("amenities") ?? [],
+      price: snapshot.get("price") ?? 0,
+      checkIn: snapshot.get("checkIn") ?? ROOM_LIMITS.defaultCheckIn,
+      checkOut: snapshot.get("checkOut") ?? ROOM_LIMITS.defaultCheckOut,
+      notice: snapshot.get("notice") ?? "",
+      photos: snapshot.get("photos") ?? [],
+      active: snapshot.get("active") ?? true,
     });
   }
 
@@ -91,80 +92,80 @@ export class Room extends Model<RoomData> {
     return { id, number, name, type, amenities, price, checkIn, checkOut, notice, photos, active };
   }
 
-  get title() {
+  get title(): string {
     return this.name || this.type;
   }
+
   get firstPhoto(): string | undefined {
     return this.photos[0];
   }
-  has(amenity: RoomData["amenities"][number]) {
+
+  has(amenity: Amenity): boolean {
     return this.amenities.includes(amenity);
   }
-  /** Keeps the order of the AMENITIES list, whatever order they were ticked in. */
-  withAmenity(amenity: RoomData["amenities"][number], on: boolean) {
-    return this.with({ amenities: AMENITIES.filter((a) => (a === amenity ? on : this.has(a))) });
+
+  /** Toggles an amenity while preserving the canonical AMENITIES display order. */
+  withAmenity(amenity: Amenity, enabled: boolean): Room {
+    return this.with({
+      amenities: AMENITIES.filter((item) => (item === amenity ? enabled : this.has(item))),
+    });
   }
 
-  /** Whether `extra` more photos (still uploading) would fit. */
-  canAddPhotos(extra = 0) {
-    return this.photos.length + extra < MAX_PHOTOS;
+  /** Changes room type and optionally resets checked amenities to that type's enum defaults. */
+  withType(type: RoomType, applyDefaults = false): Room {
+    return this.with(applyDefaults ? { type, amenities: getDefaultAmenitiesForRoomType(type) } : { type });
   }
-  /** Why these files cannot be added, or "" when they can. `uploading` counts photos already on their way. */
-  photoProblem(files: File[], uploading = 0) {
-    if (files.some((f) => !f.type.startsWith("image/"))) return ROOMS_TEXT.notAnImage;
-    if (files.some((f) => f.size > MAX_PHOTO_BYTES)) return ROOMS_TEXT.tooBig;
-    if (this.photos.length + uploading + files.length > MAX_PHOTOS) return ROOMS_TEXT.tooMany;
-    return "";
+
+  /** Replaces checked amenities with the canonical defaults for the given (or current) room type. */
+  withDefaultAmenities(type: RoomType = this.type): Room {
+    return this.with({ amenities: getDefaultAmenitiesForRoomType(type) });
   }
-  /** Uploads each file to rooms/<id>/ in Storage. Returns the links of the ones that worked. */
-  // shortcut: a photo removed or left unsaved stays in Storage; clean up by hand or add a sweep if it adds up.
-  async uploadPhotos(files: File[]) {
-    const results = await Promise.allSettled(
-      files.map(async (file) => {
-        const extension = file.name.split(".").pop()?.replace(/[^A-Za-z0-9]/g, "").slice(0, 5) || "jpg";
-        const photo = ref(storage, `rooms/${this.id}/${crypto.randomUUID()}.${extension}`);
-        await uploadBytes(photo, file, { contentType: file.type });
-        return getDownloadURL(photo);
-      }),
-    );
-    return results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
+
+  canAddPhotos(uploadingCount = 0): boolean {
+    return this.photos.length + uploadingCount < ROOM_LIMITS.maxPhotos;
   }
-  withPhotos(urls: string[]) {
+
+  photoProblem(files: File[], uploadingCount = 0): string {
+    const code = validateRoomPhotos(files, this.photos.length, uploadingCount);
+    return code ? ROOM_PHOTO_MESSAGES[code] : "";
+  }
+
+  uploadPhotos(files: File[]): Promise<string[]> {
+    return uploadRoomPhotos(this.id, files);
+  }
+
+  withPhotos(urls: string[]): Room {
     return this.with({ photos: [...this.photos, ...urls] });
   }
-  withoutPhoto(url: string) {
-    return this.with({ photos: this.photos.filter((p) => p !== url) });
+
+  withoutPhoto(url: string): Room {
+    return this.with({ photos: this.photos.filter((photo) => photo !== url) });
   }
 
-  /** Why check-in and check-out do not fit together, or "". Check-out must be at least MIN_GAP_MINUTES before check-in. */
-  get timesProblem() {
-    const time = /^([01]\d|2[0-3]):[0-5]\d$/;
-    const ok = time.test(this.checkIn) && time.test(this.checkOut) && minutes(this.checkIn) - minutes(this.checkOut) >= MIN_GAP_MINUTES;
-    return ok ? "" : ROOMS_TEXT.badTimes;
+  get timesProblem(): string {
+    const code = validateRoomTimes(this.checkIn, this.checkOut);
+    return code ? ROOM_VALIDATION_MESSAGES[code] : "";
   }
 
-  /** What stops this room being saved right now, or "". The Firestore rules check the same things. */
-  get problem() {
-    if (!/^[A-Za-z0-9-]{1,10}$/.test(this.number)) return ROOMS_TEXT.badNumber;
-    if (this.name.trim().length < 1 || this.name.trim().length > 60) return ROOMS_TEXT.badName;
-    if (!Number.isInteger(this.price) || this.price <= 0 || this.price > MAX_PRICE) return ROOMS_TEXT.badPrice;
-    if (this.timesProblem) return this.timesProblem;
-    if (this.notice.trim().length > MAX_NOTICE) return ROOMS_TEXT.badNotice;
-    if (this.has("Non-smoking") && this.has("Smoking allowed")) return ROOMS_TEXT.badFeatures;
-    if (this.photos.length < MIN_PHOTOS) return ROOMS_TEXT.needPhotos;
-    return "";
+  get problem(): string {
+    const code = validateRoom(this.toData());
+    return code ? ROOM_VALIDATION_MESSAGES[code] : "";
   }
 
-  protected dataToSave() {
-    const { id, ...fields } = this.toData(); // eslint-disable-line @typescript-eslint/no-unused-vars
-    return { ...fields, name: this.name.trim(), notice: this.notice.trim() };
+  protected override dataToSave(): Omit<RoomData, "id"> {
+    return {
+      ...super.dataToSave(),
+      name: this.name.trim(),
+      notice: this.notice.trim(),
+    };
   }
 
-  async save() {
+  override async save(): Promise<void> {
     if (this.problem) throw new ServerError(this.problem);
-    // shortcut: two admins saving the same number at once could both pass this check; fine for a few staff.
-    const taken = await getDocs(query(collection(db, Room.collection), where("number", "==", this.number)));
-    if (taken.docs.some((d) => d.id !== this.id)) throw new ServerError(ROOMS_TEXT.numberTaken);
+    const existing = await getDocs(query(collection(db, Room.collection), where("number", "==", this.number)));
+    if (existing.docs.some((docSnap) => docSnap.id !== this.id)) {
+      throw new ServerError(ROOMS_TEXT.numberTaken);
+    }
     await super.save();
   }
 }

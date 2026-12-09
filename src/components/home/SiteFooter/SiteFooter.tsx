@@ -1,31 +1,52 @@
-import { Logo } from "@/components/ui/Logo";
 import { FOOTER } from "@/content/home";
-import { CONTACT, SITE } from "@/content/site";
+import { CONTACT, NAV_LINKS, SITE } from "@/content/site";
+import {
+  FooterBar,
+  FooterBrand,
+  FooterColumn,
+  FooterColumnTitle,
+  FooterContactLine,
+  FooterDisclaimer,
+  FooterLink,
+  FooterLogo,
+  FooterMuted,
+  FooterNavLink,
+  FooterNavList,
+} from "./SiteFooter.styles";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-18 grid gap-8 border-t border-line pt-7 pb-10 @3xl:grid-cols-3">
+    <FooterBar>
       <div>
-        <Logo height={104} alt={SITE.fullName} className="mb-3" />
-        <p className="font-serif text-xl font-semibold text-brand">{SITE.name}</p>
-        <p className="mt-1 text-sm text-muted">{SITE.location}</p>
-        <p className="mt-1 text-sm text-muted">{FOOTER.copyright}</p>
+        <FooterLogo height={96} alt={SITE.fullName} />
+        <FooterBrand>{SITE.name}</FooterBrand>
+        <FooterMuted>{SITE.location}</FooterMuted>
+        <FooterMuted>{FOOTER.copyright}</FooterMuted>
       </div>
-      <div className="text-sm text-muted">
-        <p className="font-semibold text-ink">{FOOTER.contactTitle}</p>
-        <p className="mt-1">{CONTACT.addressLines.join(", ")}</p>
-        <p className="mt-1">
-          <a href={CONTACT.phoneHref} className="hover:underline">
-            {CONTACT.phone}
-          </a>
-        </p>
-        <p className="mt-1">
-          <a href={CONTACT.emailHref} className="hover:underline">
-            {CONTACT.email}
-          </a>
-        </p>
-      </div>
-      <p className="max-w-[44ch] text-sm text-muted @3xl:justify-self-end">{FOOTER.disclaimer}</p>
-    </footer>
+
+      <FooterColumn>
+        <FooterColumnTitle>{FOOTER.exploreTitle}</FooterColumnTitle>
+        <FooterNavList>
+          {NAV_LINKS.map((link) => (
+            <li key={link.href}>
+              <FooterNavLink href={link.href}>{link.label}</FooterNavLink>
+            </li>
+          ))}
+        </FooterNavList>
+      </FooterColumn>
+
+      <FooterColumn>
+        <FooterColumnTitle>{FOOTER.contactTitle}</FooterColumnTitle>
+        <FooterContactLine>{CONTACT.addressLines.join(", ")}</FooterContactLine>
+        <FooterContactLine>
+          <FooterLink href={CONTACT.phoneHref}>{CONTACT.phone}</FooterLink>
+        </FooterContactLine>
+        <FooterContactLine>
+          <FooterLink href={CONTACT.emailHref}>{CONTACT.email}</FooterLink>
+        </FooterContactLine>
+      </FooterColumn>
+
+      <FooterDisclaimer>{FOOTER.disclaimer}</FooterDisclaimer>
+    </FooterBar>
   );
 }

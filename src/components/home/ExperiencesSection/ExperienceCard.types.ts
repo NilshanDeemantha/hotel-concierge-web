@@ -1,4 +1,4 @@
-import type { EXPERIENCES } from "@/content/home";
+import type { ExperienceItem } from "@/content/home";
 
-export type Experience = (typeof EXPERIENCES)[number];
-export type ExperienceCardProps = { item: Experience };
+export type Experience = ExperienceItem;
+export type ExperienceCardProps = { item: ExperienceItem };

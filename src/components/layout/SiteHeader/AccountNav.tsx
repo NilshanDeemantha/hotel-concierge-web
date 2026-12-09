@@ -1,38 +1,27 @@
 "use client";
 
-import { signOut } from "firebase/auth";
-import Link from "next/link";
-import { ROUTES } from "@/constants";
+import { Button } from "@/components/ui/Button";
+import { ROUTES } from "@/constants/routes";
 import { HEADER_TEXT } from "@/content/site";
 import { useAuthUser } from "@/hooks/useAuthUser";
-import { auth } from "@/lib/firebase";
-import { headerButtonClass } from "./SiteHeader.styles";
+import { signOutUser } from "@/services/auth.service";
+import { AccountNavBar, AccountUserLabel, LoginLinkButton } from "./SiteHeader.styles";
 
 export function AccountNav() {
   const user = useAuthUser();
 
   return (
-    // Empty while checking, so "Log in" never flashes for a signed-in visitor.
-    <nav aria-label={HEADER_TEXT.accountNavLabel} className="flex min-h-11 items-center gap-2">
-      {user === null && (
-        <Link href={ROUTES.login} className={`${headerButtonClass} bg-brand text-white`}>
-          {HEADER_TEXT.login}
-        </Link>
-      )}
-      {user && (
+    // Empty while checking so "Log in" never flashes for a signed-in visitor.
+    <AccountNavBar aria-label={HEADER_TEXT.accountNavLabel}>
+      {user === null ? <LoginLinkButton href={ROUTES.login}>{HEADER_TEXT.login}</LoginLinkButton> : null}
+      {user ? (
         <>
-          <span className="hidden max-w-40 truncate text-sm text-muted @xl:inline">
-            {user.displayName ?? user.email}
-          </span>
-          <button
-            type="button"
-            className={`${headerButtonClass} border border-brand text-brand`}
-            onClick={() => signOut(auth)}
-          >
+          <AccountUserLabel>{user.displayName ?? user.email}</AccountUserLabel>
+          <Button variant="outline" size="sm" onClick={() => void signOutUser()}>
             {HEADER_TEXT.signOut}
-          </button>
+          </Button>
         </>
-      )}
-    </nav>
+      ) : null}
+    </AccountNavBar>
   );
 }

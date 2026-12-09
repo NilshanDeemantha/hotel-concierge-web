@@ -1,19 +1,25 @@
-import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
-import { ROUTES } from "@/constants";
+import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/content/site";
 import { AccountNav } from "./AccountNav";
 import { MainNav } from "./MainNav";
+import { MobileNav } from "./MobileNav";
+import { BrandLink, HeaderBar, HeaderInner, HeaderRightGroup } from "./SiteHeader.styles";
 
 export function SiteHeader() {
   return (
-    <header className="flex items-center justify-between gap-4 px-4 py-4 @xl:px-8 @4xl:px-12">
-      <Link href={ROUTES.home} className="flex items-center gap-2.5 font-serif text-xl font-semibold text-brand @xl:text-2xl">
-        <Logo height={46} alt="" />
-        {SITE.name}
-      </Link>
-      <MainNav />
-      <AccountNav />
-    </header>
+    <HeaderBar>
+      <HeaderInner>
+        <BrandLink href={ROUTES.home}>
+          <Logo height={40} alt="" />
+          {SITE.name}
+        </BrandLink>
+        <MainNav />
+        <HeaderRightGroup>
+          <AccountNav />
+          <MobileNav />
+        </HeaderRightGroup>
+      </HeaderInner>
+    </HeaderBar>
   );
 }

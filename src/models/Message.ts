@@ -1,16 +1,15 @@
 import { where, type QueryDocumentSnapshot } from "firebase/firestore";
-import type { ChatDocument, ChatPayment } from "@/components/chat/ChatPanel/ChatPanel.types";
-import { CONVERSATIONS_TEXT } from "@/content/admin";
+import { COLLECTION_LIMITS } from "@/constants/domain";
+import { CONVERSATIONS_TEXT } from "@/content/admin/conversations";
+import type { MessageData } from "@/types/admin";
+import type { ChatDocument, ChatPayment } from "@/types/chat";
 import { documentOf, paymentOf, photosOf } from "@/utils/chat-media";
-import { MODEL_CONFIG } from "./config";
 import { Model } from "./Model";
 
-export type MessageData = { id: string; role: string; content: string; createdAt: Date | null; images: string[]; payment?: ChatPayment; document?: ChatDocument };
-
-/** One message in a conversation: from the guest, from Xenia or from staff. Written by the server only. */
+/** One message in a conversation (guest, Xenia, or staff). Written by the server only. */
 export class Message extends Model<MessageData> {
   static collection = "messages";
-  static limit: number = MODEL_CONFIG.limits.messages;
+  static limit: number = COLLECTION_LIMITS.messages;
 
   readonly role: string;
   readonly content: string;
@@ -29,15 +28,15 @@ export class Message extends Model<MessageData> {
     this.document = data.document;
   }
 
-  static fromSnapshot(d: QueryDocumentSnapshot) {
+  static fromSnapshot(snapshot: QueryDocumentSnapshot): Message {
     return new Message({
-      id: d.id,
-      role: d.get("role"),
-      content: d.get("content"),
-      createdAt: Model.toDate(d.get("createdAt")),
-      images: photosOf(d.get("images")),
-      payment: paymentOf(d.get("payment")),
-      document: documentOf(d.get("document")),
+      id: snapshot.id,
+      role: snapshot.get("role"),
+      content: snapshot.get("content"),
+      createdAt: Model.toDate(snapshot.get("createdAt")),
+      images: photosOf(snapshot.get("images")),
+      payment: paymentOf(snapshot.get("payment")),
+      document: documentOf(snapshot.get("document")),
     });
   }
 
@@ -45,8 +44,8 @@ export class Message extends Model<MessageData> {
     return this.listQuery(where("conversationId", "==", conversationId));
   }
 
-  /** Oldest first; messages still waiting for their server timestamp go last. */
-  static oldestFirst(a: Message, b: Message) {
+  /** Oldest first; messages still awaiting a server timestamp sort last. */
+  static oldestFirst(a: Message, b: Message): number {
     return (a.createdAt?.getTime() ?? Infinity) - (b.createdAt?.getTime() ?? Infinity);
   }
 
@@ -55,13 +54,15 @@ export class Message extends Model<MessageData> {
     return { id, role, content, createdAt, images, payment, document };
   }
 
-  get isGuest() {
+  get isGuest(): boolean {
     return this.role === "user";
   }
-  get isStaff() {
+
+  get isStaff(): boolean {
     return this.role === "staff";
   }
-  get roleLabel() {
+
+  get roleLabel(): string {
     return CONVERSATIONS_TEXT.roles[this.role] ?? this.role;
   }
 }

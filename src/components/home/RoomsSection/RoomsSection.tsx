@@ -1,17 +1,18 @@
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { SECTION_IDS } from "@/constants";
+import { SECTION_IDS } from "@/constants/routes";
 import { ROOMS, ROOMS_SECTION } from "@/content/home";
-import { RoomCard } from "./RoomCard";
+import { PageSection } from "@/styles/elements";
+import { RoomsShowcase } from "./RoomsShowcase";
 
 export function RoomsSection() {
   return (
-    <section id={SECTION_IDS.rooms} className="mt-18 scroll-mt-6">
-      <SectionHeader {...ROOMS_SECTION} />
-      <ul className="mt-7 grid gap-5 @3xl:grid-cols-3">
-        {ROOMS.map((room) => (
-          <RoomCard key={room.name} room={room} />
-        ))}
-      </ul>
-    </section>
+    <PageSection id={SECTION_IDS.rooms}>
+      <SectionHeader
+        eyebrow={ROOMS_SECTION.eyebrow}
+        title={ROOMS_SECTION.title}
+        description={ROOMS_SECTION.description}
+      />
+      <RoomsShowcase rooms={ROOMS} />
+    </PageSection>
   );
 }

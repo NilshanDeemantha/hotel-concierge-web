@@ -4,17 +4,39 @@
   --font-serif: var(--font-fraunces), Georgia, serif;
 }
 
-/* Design tokens from the design document: use bg-brand, text-muted, border-line and so on. */
+/* Design tokens: single source of truth for palette across the entire web app. */
 @theme {
+  /* Core surfaces & typography */
   --color-bg: #faf6ef;
   --color-surface: #ffffff;
   --color-ink: #1e2a28;
   --color-muted: #5f6f6b;
   --color-line: #e6dfd3;
+
+  /* Brand */
   --color-brand: #0f5c55;
+  --color-brand-deep: #0b4741;
   --color-brand-soft: #e3f0ee;
+  --color-brand-tint: #bfe3dd;
+  --color-brand-pale: #d5ebe7;
+
+  /* Accents & semantic states */
   --color-accent: #c9502f;
+  --color-gold: #f2b872;
   --color-ok: #1f7a4d;
+
+  /* Danger & warning */
+  --color-danger: #d64545;
+  --color-danger-solid: #dc2626;
+  --color-danger-ink: #9a3a1b;
+  --color-danger-dark: #7f1d1d;
+  --color-danger-soft: #fbede8;
+  --color-danger-surface: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-danger-outline: #fca5a5;
+  --color-toast-error: #c0392b;
+  --color-warning: #d9922b;
+  --color-warning-ink: #9a6410;
 }
 
 :focus-visible {
@@ -24,19 +46,34 @@
 
 html {
   background: var(--color-bg);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
   color: var(--color-ink);
+  background:
+    radial-gradient(ellipse 80% 420px at 50% 0%, rgba(15, 92, 85, 0.055), transparent 72%),
+    var(--color-bg);
   /* System fonts: they load instantly and look native on each device. */
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+::selection {
+  background: var(--color-brand-soft);
+  color: var(--color-brand-deep);
 }
 
 /* Toasts (react-toastify): white card with a border; the border, text and time bar take the colour of the type. */
 .Toastify {
   --toastify-color-success: var(--color-ok);
-  --toastify-color-error: #c0392b;
-  --toastify-color-warning: #d9922b;
+  --toastify-color-error: var(--color-toast-error);
+  --toastify-color-warning: var(--color-warning);
   --toastify-font-family: inherit;
 }
 .Toastify__toast {
@@ -44,6 +81,15 @@ body {
   background: var(--color-surface);
   color: var(--color-ink);
 }
-.Toastify__toast--success { border-color: var(--color-ok); color: var(--color-ok); }
-.Toastify__toast--error { border-color: #d64545; color: #c0392b; }
-.Toastify__toast--warning { border-color: #d9922b; color: #9a6410; }
+.Toastify__toast--success {
+  border-color: var(--color-ok);
+  color: var(--color-ok);
+}
+.Toastify__toast--error {
+  border-color: var(--color-danger);
+  color: var(--color-toast-error);
+}
+.Toastify__toast--warning {
+  border-color: var(--color-warning);
+  color: var(--color-warning-ink);
+}

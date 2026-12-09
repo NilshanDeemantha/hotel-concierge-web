@@ -2,50 +2,50 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
-import { AdminSidebar, type Section } from "@/components/admin/AdminSidebar";
-import { ADMIN_PATHS, ROUTES } from "@/constants";
-import { ADMIN_TEXT } from "@/content/admin";
-import { HEADER_SLOT_ID } from "@/hooks/admin/useHeaderSlot";
-import { useAuthUser } from "@/hooks/useAuthUser";
-import { useIsAdmin } from "@/hooks/useIsAdmin";
+import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { StatusNotice } from "@/components/ui/StatusNotice";
+import { ADMIN_HEADER_SLOT_ID } from "@/constants/domain";
+import { ADMIN_PATHS, ROUTES } from "@/constants/routes";
+import { ADMIN_TEXT } from "@/content/admin/common";
+import { useAuth } from "@/providers/AuthProvider";
+import { PageTitle } from "@/styles/elements";
+import type { AdminSection } from "@/types/admin";
+import { AdminAccessFallback, AdminHeaderBar, AdminMain, AdminShell } from "./AdminDashboard.styles";
 
-/** Which menu item the address belongs to. */
-const sectionOf = (pathname: string) =>
-  (Object.keys(ADMIN_PATHS) as Section[]).find((key) => pathname.startsWith(ADMIN_PATHS[key])) ?? "conversations";
+const sectionOf = (pathname: string): AdminSection =>
+  (Object.keys(ADMIN_PATHS) as AdminSection[]).find((key) => pathname.startsWith(ADMIN_PATHS[key])) ??
+  "conversations";
 
-/** The admin shell, kept across the admin pages: the access check, the sidebar and the page title. */
+/** Persistent admin shell: verifies admin claim, renders sidebar navigation, and hosts section content. */
 export function AdminDashboard({ children }: { children: ReactNode }) {
-  const isAdmin = useIsAdmin();
-  const user = useAuthUser();
+  const { user, isAdmin } = useAuth();
   const router = useRouter();
   const section = sectionOf(usePathname());
 
-  // Cosmetic only: the Firestore rules and every admin function on the server check the admin claim.
-  // Only a signed-out visitor is sent to log in: a signed-in non-admin would land on the guest page with the chat.
+  // Cosmetic redirect only: Firestore rules and backend endpoints enforce the admin claim server-side.
   useEffect(() => {
     if (isAdmin === false && !user) router.replace(ROUTES.login);
   }, [isAdmin, user, router]);
 
-  // No admin listener starts until the claim is confirmed, because the sections only mount then.
+  // Mount section queries only after admin claim is confirmed.
   if (!isAdmin) {
     return (
-      <main className="px-4 py-8 @xl:px-8">
-        <p className="text-muted">{isAdmin === false && user ? ADMIN_TEXT.permissionDenied : ADMIN_TEXT.checking}</p>
-      </main>
+      <AdminAccessFallback>
+        <StatusNotice>{isAdmin === false && user ? ADMIN_TEXT.permissionDenied : ADMIN_TEXT.checking}</StatusNotice>
+      </AdminAccessFallback>
     );
   }
 
   return (
-    <div className="flex min-h-dvh flex-col @3xl:flex-row">
+    <AdminShell>
       <AdminSidebar section={section} />
-      {/* A container, so each section lays itself out for the width beside the sidebar. */}
-      <main className="@container min-w-0 flex-1 px-4 pb-6 @xl:px-8">
-        <div className="flex items-center justify-between gap-3 py-4">
-          <h1 className="font-serif text-[40px] leading-[1.1] font-medium">{ADMIN_TEXT.sections[section]}</h1>
-          <div id={HEADER_SLOT_ID} />
-        </div>
+      <AdminMain>
+        <AdminHeaderBar>
+          <PageTitle>{ADMIN_TEXT.sections[section]}</PageTitle>
+          <div id={ADMIN_HEADER_SLOT_ID} />
+        </AdminHeaderBar>
         {children}
-      </main>
-    </div>
+      </AdminMain>
+    </AdminShell>
   );
 }
