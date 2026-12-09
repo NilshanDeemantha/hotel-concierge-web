@@ -2,27 +2,27 @@
 
 import type { User } from "firebase/auth";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { resolveAdminClaim, subscribeToAuthState } from "@/services/auth.service";
+import { resolveStaffClaims, subscribeToAuthState } from "@/services/auth.service";
 import type { AuthState } from "@/types/auth";
 
 const AuthContext = createContext<AuthState | null>(null);
 
 /**
- * Single root-level Firebase Auth subscription and admin-claim resolver.
+ * Single root-level Firebase Auth subscription and staff-claim resolver (`admin` & `restaurant`).
  * Prevents duplicate `onAuthStateChanged` listeners and redundant token checks across components.
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null | undefined>(undefined);
-  const [claimState, setClaimState] = useState<{ uid: string; admin: boolean }>();
+  const [claimState, setClaimState] = useState<{ uid: string; admin: boolean; restaurant: boolean }>();
 
   useEffect(() => subscribeToAuthState(setUser), []);
 
   useEffect(() => {
     if (!user) return;
     let active = true;
-    // Force refresh so a freshly granted admin claim takes effect immediately.
-    resolveAdminClaim(user, true).then((admin) => {
-      if (active) setClaimState({ uid: user.uid, admin });
+    // Force refresh so freshly granted staff claims take effect immediately.
+    resolveStaffClaims(user, true).then(({ isAdmin, isRestaurant }) => {
+      if (active) setClaimState({ uid: user.uid, admin: isAdmin, restaurant: isRestaurant });
     });
     return () => {
       active = false;
@@ -35,7 +35,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return claimState?.uid === user.uid ? claimState.admin : undefined;
   }, [user, claimState]);
 
-  const value = useMemo<AuthState>(() => ({ user, isAdmin }), [user, isAdmin]);
+  const isRestaurant = useMemo<boolean | undefined>(() => {
+    if (user === undefined) return undefined;
+    if (user === null) return false;
+    return claimState?.uid === user.uid ? claimState.restaurant : undefined;
+  }, [user, claimState]);
+
+  const value = useMemo<AuthState>(() => ({ user, isAdmin, isRestaurant }), [user, isAdmin, isRestaurant]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   AdminSearchInput,
   AdminStatCard,
@@ -15,32 +15,47 @@ import { DINING_TEXT } from "@/content/admin/dining";
 import { useDiningRequests } from "@/hooks/admin/useAdminData";
 import { DiningCard } from "./DiningCard";
 import { DiningGrid, DiningStack } from "./DiningTab.styles";
-import { DINING_FILTER_OPTIONS } from "./dining.utils";
+import { DINING_FILTER_OPTIONS, resolveDiningStage } from "./dining.utils";
+
+const CLOCK_TICK_MS = 15_000;
 
 export function DiningTab() {
   const list = useDiningRequests();
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] = useState("waiting");
   const [search, setSearch] = useState("");
+  const [nowMs, setNowMs] = useState(0);
+
+  // Refresh the kitchen clock every 15s so Upcoming -> Waiting to prepare transitions stay live.
+  useEffect(() => {
+    const sync = () => setNowMs(Date.now());
+    const init = setTimeout(sync, 0);
+    const timer = setInterval(sync, CLOCK_TICK_MS);
+    return () => {
+      clearTimeout(init);
+      clearInterval(timer);
+    };
+  }, []);
 
   if (list.error) return <LoadError message={list.error} onRetry={list.retry} />;
   if (!list.data) return <AdminStatePanel icon="dining" role="status" message={ADMIN_TEXT.loading} />;
   if (list.data.length === 0) return <AdminStatePanel icon="dining" message={DINING_TEXT.empty} />;
 
-  const newCount = list.data.filter(({ data }) => data.status === "requested").length;
-  const servedCount = list.data.filter(({ data }) => data.status === "served").length;
-  const roomServiceCount = list.data.filter(({ data }) => data.service === "room" && data.status !== "cancelled").length;
+  const waitingCount = list.data.filter(({ data }) => resolveDiningStage(data, nowMs) === "waiting").length;
+  const preparingCount = list.data.filter(({ data }) => resolveDiningStage(data, nowMs) === "preparing").length;
+  const upcomingCount = list.data.filter(({ data }) => resolveDiningStage(data, nowMs) === "upcoming").length;
+  const completedCount = list.data.filter(({ data }) => resolveDiningStage(data, nowMs) === "completed").length;
 
   const filterOptions = DINING_FILTER_OPTIONS.map((option) => ({
     ...option,
     count:
       option.value === "all"
         ? list.data!.length
-        : list.data!.filter(({ data }) => data.status === option.value).length,
+        : list.data!.filter(({ data }) => resolveDiningStage(data, nowMs) === option.value).length,
   }));
 
   const query = search.trim().toLowerCase();
   const visibleRequests = list.data.filter(({ data }) => {
-    if (filter !== "all" && data.status !== filter) return false;
+    if (filter !== "all" && resolveDiningStage(data, nowMs) !== filter) return false;
     if (!query) return true;
     return (
       data.reference.toLowerCase().includes(query) ||
@@ -54,15 +69,20 @@ export function DiningTab() {
   return (
     <DiningStack>
       <AdminStatsGrid>
-        <AdminStatCard icon="dining" value={list.data.length} label={DINING_TEXT.statTotal} tone="brand" />
         <AdminStatCard
           icon="bell"
-          value={newCount}
-          label={DINING_TEXT.statNew}
-          tone={newCount > 0 ? "warning" : "ok"}
+          value={waitingCount}
+          label={DINING_TEXT.statWaiting}
+          tone={waitingCount > 0 ? "warning" : "brand"}
         />
-        <AdminStatCard icon="check" value={servedCount} label={DINING_TEXT.statServed} tone="ok" />
-        <AdminStatCard icon="bed" value={roomServiceCount} label={DINING_TEXT.statRoomService} tone="brand" />
+        <AdminStatCard
+          icon="cooking"
+          value={preparingCount}
+          label={DINING_TEXT.statPreparing}
+          tone={preparingCount > 0 ? "accent" : "brand"}
+        />
+        <AdminStatCard icon="clock" value={upcomingCount} label={DINING_TEXT.statUpcoming} tone="brand" />
+        <AdminStatCard icon="check" value={completedCount} label={DINING_TEXT.statCompleted} tone="ok" />
       </AdminStatsGrid>
 
       <AdminToolbar>
@@ -86,7 +106,7 @@ export function DiningTab() {
         <DiningGrid>
           {visibleRequests.map(({ data }) => (
             <li key={data.id}>
-              <DiningCard request={data} />
+              <DiningCard request={data} nowMs={nowMs} />
             </li>
           ))}
         </DiningGrid>

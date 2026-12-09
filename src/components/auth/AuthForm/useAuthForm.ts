@@ -4,14 +4,14 @@ import { toast } from "react-toastify";
 import { ROUTES } from "@/constants/routes";
 import { AUTH_TEXT } from "@/content/auth";
 import { useAuth } from "@/providers/AuthProvider";
-import { registerAccount, resolveAdminClaim, signInWithEmail } from "@/services/auth.service";
+import { registerAccount, resolveStaffClaims, signInWithEmail } from "@/services/auth.service";
 import type { AuthMode } from "@/types/auth";
 import { getErrorMessage } from "@/utils/errors";
 
 /** Encapsulates field state, validation submission, and post-auth routing for login and signup. */
 export function useAuthForm(mode: AuthMode) {
   const router = useRouter();
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin, isRestaurant } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -28,9 +28,9 @@ export function useAuthForm(mode: AuthMode) {
         await registerAccount({ name, phone, email, password });
       }
       const signedInUser = await signInWithEmail(email, password);
-      // Fresh sign-in tokens already include current claims; AuthForm redirects admins to /a.
-      const admin = await resolveAdminClaim(signedInUser, false);
-      if (!admin) router.push(ROUTES.home);
+      // Fresh sign-in tokens already include current claims; AuthForm redirects admins to /adm and restaurant staff to /rst.
+      const claims = await resolveStaffClaims(signedInUser, false);
+      if (!claims.isAdmin && !claims.isRestaurant) router.push(ROUTES.home);
       toast.success(mode === "signup" ? AUTH_TEXT.signedUp : AUTH_TEXT.signedIn);
       setPassword("");
     } catch (error) {
@@ -43,6 +43,7 @@ export function useAuthForm(mode: AuthMode) {
   return {
     user,
     isAdmin,
+    isRestaurant,
     values: { email, password, name, phone },
     setters: { setEmail, setPassword, setName, setPhone },
     busy,

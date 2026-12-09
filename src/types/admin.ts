@@ -69,6 +69,7 @@ export type DiningItem = {
   name: string;
   course: string;
   priceLKR: number;
+  prepMinutes: number;
   specialRequest: string;
 };
 
@@ -83,6 +84,12 @@ export type DiningRequestData = {
   service: string;
   items: DiningItem[];
   totalLKR: number;
+  prepMinutes: number;
+  changeWindowMinutes: number;
+  requestedFor: Date | null;
+  prepStartAt: Date | null;
+  prepStartedAt: Date | null;
+  servedAt: Date | null;
   createdAt: Date | null;
 };
 

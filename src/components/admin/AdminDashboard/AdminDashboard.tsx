@@ -7,7 +7,7 @@ import { AdminStatePanel } from "@/components/admin/AdminPrimitives";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { ADMIN_HEADER_SLOT_ID } from "@/constants/domain";
 import { ADMIN_PATHS, ROUTES } from "@/constants/routes";
-import { ADMIN_TEXT } from "@/content/admin/common";
+import { ADMIN_TEXT, RESTAURANT_TEXT } from "@/content/admin/common";
 import { useAuth } from "@/providers/AuthProvider";
 import { getButtonClassName } from "@/styles/primitives";
 import type { AdminSection } from "@/types/admin";
@@ -40,18 +40,19 @@ function AdminAmbientBackdrop() {
 
 /** Persistent Liquid Glass admin shell: verifies admin claim, renders navigation rail, and hosts section content. */
 export function AdminDashboard({ children }: { children: ReactNode }) {
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin, isRestaurant } = useAuth();
   const router = useRouter();
   const section = sectionOf(usePathname());
 
   // Cosmetic redirect only: Firestore rules and backend endpoints enforce the admin claim server-side.
   useEffect(() => {
     if (isAdmin === false && !user) router.replace(ROUTES.login);
-  }, [isAdmin, user, router]);
+    else if (isAdmin === false && isRestaurant === true) router.replace(ROUTES.restaurant);
+  }, [isAdmin, isRestaurant, user, router]);
 
   // Mount section queries only after admin claim is confirmed.
   if (!isAdmin) {
-    const denied = isAdmin === false && Boolean(user);
+    const denied = isAdmin === false && isRestaurant === false && Boolean(user);
     return (
       <>
         <AdminAmbientBackdrop />
@@ -64,6 +65,10 @@ export function AdminDashboard({ children }: { children: ReactNode }) {
               denied ? (
                 <Link href={ROUTES.home} className={getButtonClassName({ variant: "outline", size: "sm" })}>
                   {ADMIN_TEXT.viewLiveSite}
+                </Link>
+              ) : isRestaurant === true ? (
+                <Link href={ROUTES.restaurant} className={getButtonClassName({ variant: "primary", size: "sm" })}>
+                  {RESTAURANT_TEXT.openRestaurantPortal}
                 </Link>
               ) : undefined
             }
