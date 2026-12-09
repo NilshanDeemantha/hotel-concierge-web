@@ -58,7 +58,8 @@ html {
 body {
   color: var(--color-ink);
   background:
-    radial-gradient(ellipse 80% 420px at 50% 0%, rgba(15, 92, 85, 0.055), transparent 72%),
+    radial-gradient(ellipse 85% 480px at 14% 0%, rgba(15, 92, 85, 0.085), transparent 68%),
+    radial-gradient(ellipse 75% 460px at 88% 4%, rgba(242, 184, 114, 0.14), transparent 66%),
     var(--color-bg);
   /* System fonts: they load instantly and look native on each device. */
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -67,6 +68,245 @@ body {
 ::selection {
   background: var(--color-brand-soft);
   color: var(--color-brand-deep);
+}
+
+/* Liquid Glass optical surfaces tailored to Thambili Bay's coastal palette */
+.liquid-glass {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.52) 52%,
+    rgba(250, 246, 239, 0.66) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+    inset 0 -1px 2px rgba(15, 92, 85, 0.08),
+    0 0 0 1px rgba(15, 92, 85, 0.09),
+    0 14px 36px -10px rgba(22, 48, 44, 0.13),
+    0 2px 6px rgba(22, 48, 44, 0.05);
+}
+
+.liquid-glass-strong {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.91) 0%,
+    rgba(255, 255, 255, 0.76) 54%,
+    rgba(250, 246, 239, 0.86) 100%
+  );
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  backdrop-filter: blur(28px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.98),
+    inset 0 -1.5px 2px rgba(15, 92, 85, 0.09),
+    0 0 0 1px rgba(15, 92, 85, 0.13),
+    0 24px 56px -12px rgba(18, 38, 36, 0.19),
+    0 4px 12px rgba(18, 38, 36, 0.06);
+}
+
+/* Prismatic Liquid Glass specular rim borders (uses ::after so it composes cleanly with ::before sheen) */
+.liquid-glass-border::after,
+.liquid-glass-border-strong::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity 280ms ease;
+}
+
+.liquid-glass-border::after {
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(110, 195, 184, 0.52) 28%,
+    rgba(15, 92, 85, 0.28) 52%,
+    rgba(242, 184, 114, 0.56) 78%,
+    rgba(255, 255, 255, 0.95) 100%
+  );
+  opacity: 0.9;
+}
+
+.liquid-glass-border-strong::after {
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(110, 195, 184, 0.72) 26%,
+    rgba(15, 92, 85, 0.42) 50%,
+    rgba(242, 184, 114, 0.72) 76%,
+    rgba(255, 255, 255, 0.98) 100%
+  );
+  opacity: 1;
+}
+
+.liquid-glass-interactive.liquid-glass-border:hover::after {
+  opacity: 1;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(110, 195, 184, 0.78) 28%,
+    rgba(15, 92, 85, 0.44) 52%,
+    rgba(242, 184, 114, 0.74) 78%,
+    rgba(255, 255, 255, 1) 100%
+  );
+}
+
+.liquid-glass-pill {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.48) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 6px 18px -6px rgba(22, 48, 44, 0.1);
+}
+
+.liquid-glass-dark {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  backdrop-filter: blur(20px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    0 12px 28px -8px rgba(10, 28, 26, 0.28);
+}
+
+.liquid-glass-accent {
+  background: linear-gradient(160deg, rgba(20, 118, 109, 0.92) 0%, rgba(11, 71, 65, 0.96) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    0 10px 24px -6px rgba(15, 92, 85, 0.42);
+}
+
+.liquid-glass-interactive {
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    background-color 280ms ease;
+}
+
+.liquid-glass-interactive:hover {
+  border-color: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 1px rgba(15, 92, 85, 0.08),
+    0 22px 48px -12px rgba(15, 92, 85, 0.16),
+    0 4px 12px rgba(22, 48, 44, 0.06);
+}
+
+.liquid-glass-sheen {
+  position: relative;
+}
+
+.liquid-glass-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.1) 28%,
+    transparent 52%
+  );
+  opacity: 0.7;
+}
+
+/* Soft fixed coastal light mesh refracted behind homepage glass panels */
+.coastal-ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.coastal-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(84px);
+  will-change: transform;
+}
+
+.coastal-orb-teal {
+  top: -8%;
+  left: -6%;
+  width: 44vw;
+  height: 44vw;
+  max-width: 620px;
+  max-height: 620px;
+  background: radial-gradient(circle, rgba(15, 92, 85, 0.2) 0%, rgba(191, 227, 221, 0.14) 55%, transparent 74%);
+  animation: coastal-drift 22s ease-in-out infinite alternate;
+}
+
+.coastal-orb-gold {
+  top: 14%;
+  right: -8%;
+  width: 46vw;
+  height: 46vw;
+  max-width: 660px;
+  max-height: 660px;
+  background: radial-gradient(circle, rgba(242, 184, 114, 0.28) 0%, rgba(242, 184, 114, 0.1) 55%, transparent 74%);
+  animation: coastal-drift 26s ease-in-out infinite alternate-reverse;
+}
+
+.coastal-orb-lagoon {
+  top: 52%;
+  left: 18%;
+  width: 42vw;
+  height: 42vw;
+  max-width: 580px;
+  max-height: 580px;
+  background: radial-gradient(circle, rgba(110, 195, 184, 0.18) 0%, rgba(191, 227, 221, 0.08) 55%, transparent 75%);
+  animation: coastal-drift 30s ease-in-out infinite alternate;
+}
+
+.coastal-orb-coral {
+  bottom: -10%;
+  right: 12%;
+  width: 38vw;
+  height: 38vw;
+  max-width: 520px;
+  max-height: 520px;
+  background: radial-gradient(circle, rgba(201, 80, 47, 0.12) 0%, rgba(242, 184, 114, 0.1) 50%, transparent 74%);
+  animation: coastal-drift 24s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes coastal-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(28px, -22px, 0) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coastal-orb {
+    animation: none;
+  }
 }
 
 /* Toasts (react-toastify): white card with a border; the border, text and time bar take the colour of the type. */

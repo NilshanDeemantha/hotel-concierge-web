@@ -3,7 +3,6 @@ import { SECTION_IDS } from "@/constants/routes";
 import { CONTACT_SECTION, GETTING_HERE } from "@/content/home";
 import { CONTACT } from "@/content/site";
 import { PageSection } from "@/styles/elements";
-import { CancellationPolicyCard } from "./CancellationPolicyCard";
 import { ContactCard } from "./ContactCard";
 import {
   ContactDemoNote,
@@ -52,7 +51,7 @@ export function ContactSection() {
         </ContactCard>
       </ContactGrid>
 
-      <DirectionsCard variant="featureCard">
+      <DirectionsCard variant="glass">
         <div>
           <DirectionsTitle>{copy.gettingHereTitle}</DirectionsTitle>
           <DirectionsList>
@@ -71,8 +70,6 @@ export function ContactSection() {
           {copy.directionsCta}
         </DirectionsButton>
       </DirectionsCard>
-
-      <CancellationPolicyCard />
 
       <ContactDemoNote>{copy.demoNote}</ContactDemoNote>
     </PageSection>
