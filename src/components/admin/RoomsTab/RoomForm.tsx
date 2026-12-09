@@ -22,7 +22,10 @@ import {
   RoomFormActions,
   RoomFormCard,
   RoomFormGrid,
+  RoomFormHeader,
   RoomFormRoot,
+  RoomFormSection,
+  RoomFormSectionTitle,
   RoomSaveButton,
   RoomTimesNotice,
 } from "./RoomsTab.styles";
@@ -53,207 +56,229 @@ export function RoomForm({
   }
 
   return (
-    <RoomFormCard variant="panel">
+    <RoomFormCard>
       <RoomFormRoot onSubmit={handleSubmit}>
-        <CardTitle>{isExisting ? ROOMS_TEXT.formTitleEdit : ROOMS_TEXT.formTitleNew}</CardTitle>
+        <RoomFormHeader>
+          <CardTitle>
+            {isExisting && room.number ? `${ROOMS_TEXT.formTitleEdit} · ${room.displayNumber}` : isExisting ? ROOMS_TEXT.formTitleEdit : ROOMS_TEXT.formTitleNew}
+          </CardTitle>
+          <Button variant="outline" size="sm" onClick={onCancel}>
+            {ROOMS_TEXT.cancel}
+          </Button>
+        </RoomFormHeader>
 
-        <RoomFormGrid>
-          <TextField
-            label={ROOMS_TEXT.number}
-            value={room.number}
-            maxLength={ROOM_LIMITS.maxNumberLength}
-            required
-            onChange={(event) => onPatch({ number: event.target.value.trim() })}
-          />
-          <TextField
-            label={ROOMS_TEXT.name}
-            value={room.name}
-            maxLength={ROOM_LIMITS.maxNameLength}
-            required
-            onChange={(event) => onPatch({ name: event.target.value })}
-          />
-          <SelectField
-            label={ROOMS_TEXT.type}
-            value={room.type}
-            options={ROOM_TYPE_OPTIONS}
-            onChange={(type) => onSelectType(type, !isExisting)}
-          />
-          <div>
+        <RoomFormSection>
+          <RoomFormSectionTitle>{ROOMS_TEXT.sectionIdentity}</RoomFormSectionTitle>
+          <RoomFormGrid>
             <TextField
-              label={ROOMS_TEXT.maxGuests}
-              type="number"
-              inputMode="numeric"
-              min={ROOM_LIMITS.minMaxGuests}
-              max={ROOM_LIMITS.maxMaxGuests}
-              step={1}
+              label={ROOMS_TEXT.number}
+              value={room.number}
+              maxLength={ROOM_LIMITS.maxNumberLength}
               required
-              value={room.maxGuests || ""}
-              onChange={(event) => {
-                const raw = event.target.value;
-                onPatch({ maxGuests: raw === "" ? 0 : Math.round(Number(raw)) });
-              }}
+              onChange={(event) => onPatch({ number: event.target.value.trim() })}
             />
-            {room.maxGuestsProblem ? (
-              <DiscountFieldError role="alert">{room.maxGuestsProblem}</DiscountFieldError>
-            ) : (
-              <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
-                <GuestCapacity maxGuests={room.maxGuests} size={14} className="text-xs font-semibold text-ink" />
-                <DiscountFieldHint>{ROOMS_TEXT.maxGuestsHint}</DiscountFieldHint>
-              </div>
-            )}
-          </div>
-          <div className="@xl:col-span-2">
             <TextField
-              label={ROOMS_TEXT.price}
-              type="number"
-              inputMode="numeric"
-              min={1}
-              step={1}
+              label={ROOMS_TEXT.name}
+              value={room.name}
+              maxLength={ROOM_LIMITS.maxNameLength}
               required
-              value={room.price || ""}
-              onChange={(event) => {
-                const raw = event.target.value;
-                onPatch({ price: raw === "" ? 0 : Math.round(Number(raw)) });
-              }}
+              onChange={(event) => onPatch({ name: event.target.value })}
             />
-          </div>
-          <div>
-            <TextField
-              label={ROOMS_TEXT.discountPercent}
-              type="number"
-              inputMode="numeric"
-              min={ROOM_LIMITS.minDiscountPercent}
-              max={ROOM_LIMITS.maxDiscountPercent}
-              step={1}
-              required
-              value={room.discountPercent || ""}
-              onChange={(event) => {
-                const raw = event.target.value;
-                onPatch({ discountPercent: raw === "" ? 0 : Math.round(Number(raw)) });
-              }}
+            <SelectField
+              label={ROOMS_TEXT.type}
+              value={room.type}
+              options={ROOM_TYPE_OPTIONS}
+              onChange={(type) => onSelectType(type, !isExisting)}
             />
-            {room.discountProblem ? (
-              <DiscountFieldError role="alert">{room.discountProblem}</DiscountFieldError>
-            ) : (
-              <DiscountFieldHint>{ROOMS_TEXT.discountHint}</DiscountFieldHint>
-            )}
-          </div>
-          <DiscountPreviewField>
-            {ROOMS_TEXT.discountedPrice}
-            <DiscountPreviewBox>
-              <DiscountPreviewInput
-                type="text"
-                readOnly
-                aria-readonly="true"
-                tabIndex={-1}
-                value={room.hasDiscount ? formatCurrency(room.discountedPrice) : "—"}
+            <div>
+              <TextField
+                label={ROOMS_TEXT.maxGuests}
+                type="number"
+                inputMode="numeric"
+                min={ROOM_LIMITS.minMaxGuests}
+                max={ROOM_LIMITS.maxMaxGuests}
+                step={1}
+                required
+                value={room.maxGuests || ""}
+                onChange={(event) => {
+                  const raw = event.target.value;
+                  onPatch({ maxGuests: raw === "" ? 0 : Math.round(Number(raw)) });
+                }}
               />
-              {room.hasDiscount ? (
-                <DiscountPreviewBadge variant="accent" size="xs">
-                  {ROOMS_TEXT.discountBadge(room.discountPercent)}
+              {room.maxGuestsProblem ? (
+                <DiscountFieldError role="alert">{room.maxGuestsProblem}</DiscountFieldError>
+              ) : (
+                <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+                  <GuestCapacity maxGuests={room.maxGuests} size={14} className="text-xs font-semibold text-ink" />
+                  <DiscountFieldHint>{ROOMS_TEXT.maxGuestsHint}</DiscountFieldHint>
+                </div>
+              )}
+            </div>
+          </RoomFormGrid>
+        </RoomFormSection>
+
+        <RoomFormSection>
+          <RoomFormSectionTitle>{ROOMS_TEXT.sectionPricing}</RoomFormSectionTitle>
+          <RoomFormGrid>
+            <div className="@xl:col-span-2">
+              <TextField
+                label={ROOMS_TEXT.price}
+                type="number"
+                inputMode="numeric"
+                min={1}
+                step={1}
+                required
+                value={room.price || ""}
+                onChange={(event) => {
+                  const raw = event.target.value;
+                  onPatch({ price: raw === "" ? 0 : Math.round(Number(raw)) });
+                }}
+              />
+            </div>
+            <div>
+              <TextField
+                label={ROOMS_TEXT.discountPercent}
+                type="number"
+                inputMode="numeric"
+                min={ROOM_LIMITS.minDiscountPercent}
+                max={ROOM_LIMITS.maxDiscountPercent}
+                step={1}
+                required
+                value={room.discountPercent || ""}
+                onChange={(event) => {
+                  const raw = event.target.value;
+                  onPatch({ discountPercent: raw === "" ? 0 : Math.round(Number(raw)) });
+                }}
+              />
+              {room.discountProblem ? (
+                <DiscountFieldError role="alert">{room.discountProblem}</DiscountFieldError>
+              ) : (
+                <DiscountFieldHint>{ROOMS_TEXT.discountHint}</DiscountFieldHint>
+              )}
+            </div>
+            <DiscountPreviewField>
+              {ROOMS_TEXT.discountedPrice}
+              <DiscountPreviewBox>
+                <DiscountPreviewInput
+                  type="text"
+                  readOnly
+                  aria-readonly="true"
+                  tabIndex={-1}
+                  value={room.hasDiscount ? formatCurrency(room.discountedPrice) : "—"}
+                />
+                {room.hasDiscount ? (
+                  <DiscountPreviewBadge variant="accent" size="xs">
+                    {ROOMS_TEXT.discountBadge(room.discountPercent)}
+                  </DiscountPreviewBadge>
+                ) : null}
+              </DiscountPreviewBox>
+              <DiscountFieldHint>
+                {room.hasDiscount
+                  ? `${ROOMS_TEXT.savingsPerNight(room.savingsAmount)} · Rounded to nearest rupee.`
+                  : ROOMS_TEXT.discountedPriceHint}
+              </DiscountFieldHint>
+            </DiscountPreviewField>
+            <div>
+              <TextField
+                label={ROOMS_TEXT.halfBoardMealPrice}
+                type="number"
+                inputMode="numeric"
+                min={0}
+                step={1}
+                required
+                value={room.halfBoardMealPrice === 0 ? "0" : room.halfBoardMealPrice}
+                onChange={(event) => {
+                  const raw = event.target.value;
+                  onPatch({ halfBoardMealPrice: raw === "" ? 0 : Math.max(0, Math.round(Number(raw))) });
+                }}
+              />
+              <DiscountFieldHint>{ROOMS_TEXT.halfBoardMealHint}</DiscountFieldHint>
+            </div>
+            <DiscountPreviewField>
+              {ROOMS_TEXT.halfBoardTotal}
+              <DiscountPreviewBox>
+                <DiscountPreviewInput
+                  type="text"
+                  readOnly
+                  aria-readonly="true"
+                  tabIndex={-1}
+                  value={room.effectivePrice > 0 ? formatCurrency(room.effectiveHalfBoardPrice) : "—"}
+                />
+                <DiscountPreviewBadge variant="brand" size="xs">
+                  {ROOMS_TEXT.halfBoardTotalBadge}
                 </DiscountPreviewBadge>
-              ) : null}
-            </DiscountPreviewBox>
-            <DiscountFieldHint>
-              {room.hasDiscount
-                ? `${ROOMS_TEXT.savingsPerNight(room.savingsAmount)} · Rounded to nearest rupee.`
-                : ROOMS_TEXT.discountedPriceHint}
-            </DiscountFieldHint>
-          </DiscountPreviewField>
-          <div>
-            <TextField
-              label={ROOMS_TEXT.halfBoardMealPrice}
-              type="number"
-              inputMode="numeric"
-              min={0}
-              step={1}
-              required
-              value={room.halfBoardMealPrice === 0 ? "0" : room.halfBoardMealPrice}
-              onChange={(event) => {
-                const raw = event.target.value;
-                onPatch({ halfBoardMealPrice: raw === "" ? 0 : Math.max(0, Math.round(Number(raw))) });
-              }}
-            />
-            <DiscountFieldHint>{ROOMS_TEXT.halfBoardMealHint}</DiscountFieldHint>
-          </div>
-          <DiscountPreviewField>
-            {ROOMS_TEXT.halfBoardTotal}
-            <DiscountPreviewBox>
-              <DiscountPreviewInput
-                type="text"
-                readOnly
-                aria-readonly="true"
-                tabIndex={-1}
-                value={room.effectivePrice > 0 ? formatCurrency(room.effectiveHalfBoardPrice) : "—"}
+              </DiscountPreviewBox>
+              <DiscountFieldHint>
+                {room.effectivePrice > 0
+                  ? `${formatCurrency(room.effectivePrice)} BB + ${formatCurrency(room.halfBoardMealPrice)} (1 meal)`
+                  : ROOMS_TEXT.boardTotalHint}
+              </DiscountFieldHint>
+            </DiscountPreviewField>
+            <div>
+              <TextField
+                label={ROOMS_TEXT.fullBoardMealPrice}
+                type="number"
+                inputMode="numeric"
+                min={room.halfBoardMealPrice}
+                step={1}
+                required
+                value={room.fullBoardMealPrice === 0 ? "0" : room.fullBoardMealPrice}
+                onChange={(event) => {
+                  const raw = event.target.value;
+                  onPatch({ fullBoardMealPrice: raw === "" ? 0 : Math.max(0, Math.round(Number(raw))) });
+                }}
               />
-              <DiscountPreviewBadge variant="brand" size="xs">
-                {ROOMS_TEXT.halfBoardTotalBadge}
-              </DiscountPreviewBadge>
-            </DiscountPreviewBox>
-            <DiscountFieldHint>
-              {room.effectivePrice > 0
-                ? `${formatCurrency(room.effectivePrice)} BB + ${formatCurrency(room.halfBoardMealPrice)} (1 meal)`
-                : ROOMS_TEXT.boardTotalHint}
-            </DiscountFieldHint>
-          </DiscountPreviewField>
-          <div>
+              {room.boardPricesProblem ? (
+                <DiscountFieldError role="alert">{room.boardPricesProblem}</DiscountFieldError>
+              ) : (
+                <DiscountFieldHint>{ROOMS_TEXT.fullBoardMealHint}</DiscountFieldHint>
+              )}
+            </div>
+            <DiscountPreviewField>
+              {ROOMS_TEXT.fullBoardTotal}
+              <DiscountPreviewBox>
+                <DiscountPreviewInput
+                  type="text"
+                  readOnly
+                  aria-readonly="true"
+                  tabIndex={-1}
+                  value={room.effectivePrice > 0 ? formatCurrency(room.effectiveFullBoardPrice) : "—"}
+                />
+                <DiscountPreviewBadge variant="brand" size="xs">
+                  {ROOMS_TEXT.fullBoardTotalBadge}
+                </DiscountPreviewBadge>
+              </DiscountPreviewBox>
+              <DiscountFieldHint>
+                {room.effectivePrice > 0
+                  ? `${formatCurrency(room.effectivePrice)} BB + ${formatCurrency(room.fullBoardMealPrice)} (2 meals)`
+                  : ROOMS_TEXT.boardTotalHint}
+              </DiscountFieldHint>
+            </DiscountPreviewField>
+          </RoomFormGrid>
+        </RoomFormSection>
+
+        <RoomFormSection>
+          <RoomFormSectionTitle>{ROOMS_TEXT.sectionHours}</RoomFormSectionTitle>
+          <RoomFormGrid>
             <TextField
-              label={ROOMS_TEXT.fullBoardMealPrice}
-              type="number"
-              inputMode="numeric"
-              min={room.halfBoardMealPrice}
-              step={1}
+              label={ROOMS_TEXT.checkIn}
+              type="time"
               required
-              value={room.fullBoardMealPrice === 0 ? "0" : room.fullBoardMealPrice}
-              onChange={(event) => {
-                const raw = event.target.value;
-                onPatch({ fullBoardMealPrice: raw === "" ? 0 : Math.max(0, Math.round(Number(raw))) });
-              }}
+              value={room.checkIn}
+              onChange={(event) => onPatch({ checkIn: event.target.value })}
             />
-            {room.boardPricesProblem ? (
-              <DiscountFieldError role="alert">{room.boardPricesProblem}</DiscountFieldError>
-            ) : (
-              <DiscountFieldHint>{ROOMS_TEXT.fullBoardMealHint}</DiscountFieldHint>
-            )}
-          </div>
-          <DiscountPreviewField>
-            {ROOMS_TEXT.fullBoardTotal}
-            <DiscountPreviewBox>
-              <DiscountPreviewInput
-                type="text"
-                readOnly
-                aria-readonly="true"
-                tabIndex={-1}
-                value={room.effectivePrice > 0 ? formatCurrency(room.effectiveFullBoardPrice) : "—"}
-              />
-              <DiscountPreviewBadge variant="brand" size="xs">
-                {ROOMS_TEXT.fullBoardTotalBadge}
-              </DiscountPreviewBadge>
-            </DiscountPreviewBox>
-            <DiscountFieldHint>
-              {room.effectivePrice > 0
-                ? `${formatCurrency(room.effectivePrice)} BB + ${formatCurrency(room.fullBoardMealPrice)} (2 meals)`
-                : ROOMS_TEXT.boardTotalHint}
-            </DiscountFieldHint>
-          </DiscountPreviewField>
-          <TextField
-            label={ROOMS_TEXT.checkIn}
-            type="time"
-            required
-            value={room.checkIn}
-            onChange={(event) => onPatch({ checkIn: event.target.value })}
-          />
-          <TextField
-            label={ROOMS_TEXT.checkOut}
-            type="time"
-            required
-            value={room.checkOut}
-            onChange={(event) => onPatch({ checkOut: event.target.value })}
-          />
-          <RoomTimesNotice role="alert" tone={room.timesProblem ? "error" : "mutedSm"}>
-            {room.timesProblem || ROOMS_TEXT.timesHint}
-          </RoomTimesNotice>
-        </RoomFormGrid>
+            <TextField
+              label={ROOMS_TEXT.checkOut}
+              type="time"
+              required
+              value={room.checkOut}
+              onChange={(event) => onPatch({ checkOut: event.target.value })}
+            />
+            <RoomTimesNotice role="alert" tone={room.timesProblem ? "error" : "mutedSm"}>
+              {room.timesProblem || ROOMS_TEXT.timesHint}
+            </RoomTimesNotice>
+          </RoomFormGrid>
+        </RoomFormSection>
 
         <RoomAmenitiesField
           room={room}

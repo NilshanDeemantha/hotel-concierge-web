@@ -51,6 +51,11 @@ export const ICON_PATHS = {
   chevronDown: ["M6 9l6 6 6-6"],
   grid: ["M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"],
   columns: ["M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 9h18M9 9v12"],
+  search: ["M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14", "M21 21l-4.35-4.35"],
+  plus: ["M12 5v14M5 12h14"],
+  externalLink: ["M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"],
+  logOut: ["M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"],
+  creditCard: ["M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20M6 15h4"],
 } as const;
 
 export type IconName = keyof typeof ICON_PATHS;

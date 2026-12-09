@@ -22,6 +22,9 @@ export const HEADER_TEXT = {
   mobileMenuToggle: "Toggle navigation menu",
   login: "Log in",
   signOut: "Sign out",
+  adminPanel: "Admin panel",
+  adminShort: "Admin",
+  backToAdmin: "Back to Admin panel",
 } as const;
 
 // Placeholder details for a fictional hotel: the phone number and email are not real.

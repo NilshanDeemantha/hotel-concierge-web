@@ -67,13 +67,14 @@ export function getButtonClassName({
   return cn(BUTTON_BASE, BUTTON_VARIANTS[variant], BUTTON_SIZES[size], fullWidth && "w-full", className);
 }
 
-export type BadgeVariant = "brand" | "neutral" | "muted" | "danger" | "outline" | "accent";
+export type BadgeVariant = "brand" | "ok" | "neutral" | "muted" | "danger" | "outline" | "accent";
 export type BadgeSize = "xs" | "sm" | "md";
 
 const BADGE_BASE = "inline-flex items-center justify-center rounded-full font-semibold";
 
 const BADGE_VARIANTS: Record<BadgeVariant, string> = {
   brand: "bg-brand-soft text-brand",
+  ok: "bg-ok/14 text-ok",
   neutral: "bg-line text-ink",
   muted: "bg-line text-muted",
   danger: "bg-danger-solid text-white",

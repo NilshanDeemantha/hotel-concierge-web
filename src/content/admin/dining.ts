@@ -2,8 +2,15 @@ import { formatCurrency } from "@/utils/format";
 
 export const DINING_TEXT = {
   empty: "No dining requests yet.",
-  emptyFilter: "No dining requests with this status.",
+  emptyFilter: "No dining requests match your current filter.",
   filterLabel: "Filter by status",
+  searchPlaceholder: "Search ref, guest, room, or dish…",
+  searchLabel: "Search dining requests",
+  statTotal: "Total requests",
+  statNew: "Waiting to serve",
+  statServed: "Served orders",
+  statRoomService: "Room deliveries",
+  dishCount: (count: number) => `${count} ${count === 1 ? "dish" : "dishes"}`,
   all: "All",
   statuses: {
     requested: "New",

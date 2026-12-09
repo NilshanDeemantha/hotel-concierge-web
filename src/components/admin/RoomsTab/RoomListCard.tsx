@@ -1,96 +1,144 @@
+"use client";
+
+import { useState } from "react";
 import { RoomGallery } from "@/components/admin/RoomGallery";
-import { Button } from "@/components/ui/Button";
 import { GuestCapacity } from "@/components/ui/GuestCapacity";
+import { Icon } from "@/components/ui/Icon";
 import { AVAILABILITY_TEXT } from "@/content/admin/availability";
 import { ROOMS_TEXT } from "@/content/admin/rooms";
 import { formatCurrency } from "@/utils/format";
+import { getRoomHighlights } from "@/utils/room-display";
 import {
-  InactiveBadge,
+  AmenitiesToggleButton,
   RoomAmenityBadge,
   RoomAmenityList,
+  RoomAvailabilityButton,
   RoomCardActions,
-  RoomCardBoardRates,
+  RoomCardBoardItem,
+  RoomCardBoardLabel,
+  RoomCardBoardStrip,
+  RoomCardBoardValue,
   RoomCardDiscountBadge,
+  RoomCardEyebrow,
   RoomCardFrame,
   RoomCardHeader,
+  RoomCardIdentity,
+  RoomCardMetaRow,
   RoomCardOldPrice,
   RoomCardOldPriceRow,
   RoomCardPrice,
-  RoomCardPricing,
+  RoomCardPriceBox,
   RoomCardTimes,
   RoomCardTitle,
-  RoomCardType,
+  RoomEditButton,
   RoomNoticeBox,
+  StatusPill,
 } from "./RoomsTab.styles";
 import type { RoomListCardProps } from "./RoomsTab.types";
 
+const PREVIEW_AMENITIES_COUNT = 5;
+
 export function RoomListCard({ room, onEdit, onOpenAvailability }: RoomListCardProps) {
+  const [showAllAmenities, setShowAllAmenities] = useState(false);
+
+  const displayedAmenities = showAllAmenities
+    ? room.amenities
+    : getRoomHighlights(room, PREVIEW_AMENITIES_COUNT);
+  const hiddenCount = Math.max(0, room.amenities.length - PREVIEW_AMENITIES_COUNT);
+
   return (
-    <RoomCardFrame as="li" variant="compactCard">
-      <RoomGallery photos={room.photos} />
+    <RoomCardFrame>
+      <div className="relative z-10">
+        <RoomGallery photos={room.photos} />
+      </div>
 
       <RoomCardHeader>
-        <div>
+        <RoomCardIdentity>
+          <RoomCardEyebrow>{room.type}</RoomCardEyebrow>
           <RoomCardTitle>
             {room.name && room.name.trim().toLowerCase() !== room.displayNumber.toLowerCase()
               ? `${room.displayNumber} · ${room.name}`
               : room.displayNumber}
           </RoomCardTitle>
-          <RoomCardType>{room.type}</RoomCardType>
-          <GuestCapacity maxGuests={room.maxGuests} size={13} className="mt-1 text-xs font-medium text-ink" />
-        </div>
-        <RoomCardPricing>
-          {room.hasDiscount ? (
-            <>
-              <RoomCardOldPriceRow>
-                <RoomCardOldPrice>{formatCurrency(room.price)}</RoomCardOldPrice>
-                <RoomCardDiscountBadge variant="accent" size="xs">
-                  {ROOMS_TEXT.discountBadge(room.discountPercent)}
-                </RoomCardDiscountBadge>
-              </RoomCardOldPriceRow>
-              <RoomCardPrice>{ROOMS_TEXT.perNight(room.discountedPrice)}</RoomCardPrice>
-            </>
-          ) : room.price > 0 ? (
-            <RoomCardPrice>{ROOMS_TEXT.perNight(room.price)}</RoomCardPrice>
-          ) : null}
-          {room.hasHalfBoard || room.hasFullBoard ? (
-            <RoomCardBoardRates>
-              {room.hasHalfBoard ? `HB ${formatCurrency(room.effectiveHalfBoardPrice)}` : null}
-              {room.hasHalfBoard && room.hasFullBoard ? " · " : null}
-              {room.hasFullBoard ? `FB ${formatCurrency(room.effectiveFullBoardPrice)}` : null}
-            </RoomCardBoardRates>
-          ) : null}
-          {!room.active ? (
-            <InactiveBadge variant="neutral" size="sm">
-              {ROOMS_TEXT.inactive}
-            </InactiveBadge>
-          ) : null}
-        </RoomCardPricing>
+        </RoomCardIdentity>
+        <StatusPill variant={room.active ? "brand" : "muted"} size="xs">
+          {room.active ? ROOMS_TEXT.filters.active : ROOMS_TEXT.inactive}
+        </StatusPill>
       </RoomCardHeader>
 
-      <RoomCardTimes>{ROOMS_TEXT.checkInOut(room.checkIn, room.checkOut)}</RoomCardTimes>
+      <RoomCardMetaRow>
+        <GuestCapacity maxGuests={room.maxGuests} size={13} />
+        <RoomCardTimes>
+          <Icon name="clock" size={13} strokeWidth={2} className="text-brand" />
+          <span>
+            {room.checkIn} – {room.checkOut}
+          </span>
+        </RoomCardTimes>
+      </RoomCardMetaRow>
 
-      {room.amenities.length > 0 ? (
+      {room.price > 0 ? (
+        <RoomCardPriceBox>
+          {room.hasDiscount ? (
+            <RoomCardOldPriceRow>
+              <RoomCardOldPrice>{formatCurrency(room.price)}</RoomCardOldPrice>
+              <RoomCardDiscountBadge variant="accent" size="xs">
+                {ROOMS_TEXT.discountBadge(room.discountPercent)}
+              </RoomCardDiscountBadge>
+            </RoomCardOldPriceRow>
+          ) : null}
+          <RoomCardPrice>{ROOMS_TEXT.perNight(room.effectivePrice)}</RoomCardPrice>
+          {room.hasHalfBoard || room.hasFullBoard ? (
+            <RoomCardBoardStrip>
+              {room.hasHalfBoard ? (
+                <RoomCardBoardItem>
+                  <RoomCardBoardLabel>Half Board (+1 meal)</RoomCardBoardLabel>
+                  <RoomCardBoardValue>{formatCurrency(room.effectiveHalfBoardPrice)}</RoomCardBoardValue>
+                </RoomCardBoardItem>
+              ) : null}
+              {room.hasFullBoard ? (
+                <RoomCardBoardItem>
+                  <RoomCardBoardLabel>Full Board (+2 meals)</RoomCardBoardLabel>
+                  <RoomCardBoardValue>{formatCurrency(room.effectiveFullBoardPrice)}</RoomCardBoardValue>
+                </RoomCardBoardItem>
+              ) : null}
+            </RoomCardBoardStrip>
+          ) : null}
+        </RoomCardPriceBox>
+      ) : null}
+
+      {displayedAmenities.length > 0 ? (
         <RoomAmenityList>
-          {room.amenities.map((amenity) => (
+          {displayedAmenities.map((amenity) => (
             <li key={amenity}>
-              <RoomAmenityBadge variant="brand" size="sm">
+              <RoomAmenityBadge variant="outline" size="xs">
                 {amenity}
               </RoomAmenityBadge>
             </li>
           ))}
+          {hiddenCount > 0 ? (
+            <li>
+              <AmenitiesToggleButton
+                type="button"
+                aria-expanded={showAllAmenities}
+                onClick={() => setShowAllAmenities((prev) => !prev)}
+              >
+                {showAllAmenities ? ROOMS_TEXT.showFewerAmenities : ROOMS_TEXT.showMoreAmenities(hiddenCount)}
+              </AmenitiesToggleButton>
+            </li>
+          ) : null}
         </RoomAmenityList>
       ) : null}
 
       {room.notice ? <RoomNoticeBox>{room.notice}</RoomNoticeBox> : null}
 
       <RoomCardActions>
-        <Button variant="outline" size="sm" onClick={() => onEdit(room)}>
+        <RoomEditButton type="button" onClick={() => onEdit(room)}>
           {ROOMS_TEXT.edit}
-        </Button>
-        <Button variant="outline" size="sm" onClick={() => onOpenAvailability(room)}>
-          {AVAILABILITY_TEXT.open}
-        </Button>
+        </RoomEditButton>
+        <RoomAvailabilityButton type="button" onClick={() => onOpenAvailability(room)}>
+          <Icon name="calendarCheck" size={14} strokeWidth={2} />
+          <span>{AVAILABILITY_TEXT.open}</span>
+        </RoomAvailabilityButton>
       </RoomCardActions>
     </RoomCardFrame>
   );

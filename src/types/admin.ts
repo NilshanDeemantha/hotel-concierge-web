@@ -45,6 +45,26 @@ export type BookingData = {
   createdAt: Date | null;
 };
 
+export type PaymentData = {
+  id: string;
+  bookingId: string;
+  uid: string;
+  reference: string;
+  status: string;
+  amountLKR: number;
+  amountPaidLKR: number;
+  refundedLKR: number;
+  currency: string;
+  customerEmail: string;
+  paymentMethodTypes: string[];
+  paymentIntentId: string;
+  refundId: string;
+  expiresAt: Date | null;
+  paidAt: Date | null;
+  refundedAt: Date | null;
+  createdAt: Date | null;
+};
+
 export type DiningItem = {
   name: string;
   course: string;

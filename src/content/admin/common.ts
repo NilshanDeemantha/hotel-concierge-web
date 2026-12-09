@@ -1,6 +1,8 @@
 export const ADMIN_TEXT = {
   pageTitle: "Admin",
-  title: "Admin",
+  title: "Thambili Bay",
+  consoleBadge: "Concierge Console",
+  viewLiveSite: "View live site",
   checking: "Checking your access…",
   loading: "Loading…",
   noDate: "—",
@@ -11,10 +13,19 @@ export const ADMIN_TEXT = {
   loadFailed: "Could not load this data. Check your connection and try again.",
   navLabel: "Admin sections",
   menu: "Menu",
+  closeMenu: "Close menu",
   sections: {
     conversations: "Conversations",
     bookings: "Bookings",
+    payments: "Payments",
     dining: "Dining",
     rooms: "Rooms",
+  },
+  sectionDescriptions: {
+    conversations: "Monitor live guest chats, step in when Xenia escalates, or hand threads back anytime.",
+    bookings: "Track confirmed, completed, pending, and cancelled stays with date range filtering.",
+    payments: "Review received revenue, completed & upcoming stay payments, pending links, and Stripe refunds.",
+    dining: "Review à la carte room-service and seafront restaurant orders as they arrive.",
+    rooms: "Manage room rates, discounts, Half Board & Full Board add-ons, head counts, photos, and availability.",
   },
 } as const;

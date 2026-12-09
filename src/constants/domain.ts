@@ -14,6 +14,7 @@ export const COLLECTION_LIMITS = {
   guestChatHistory: 50,
   availability: 120,
   bookings: 200,
+  payments: 200,
   diningRequests: 200,
 } as const;
 
