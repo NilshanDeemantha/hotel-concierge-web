@@ -132,7 +132,8 @@ export const ROOMS_SECTION = {
   modalNext: "Next stay",
   modalAmenitiesHeading: "Signature features & included amenities",
   modalStayTimes: "Check-in from 2:00 pm · Check-out until 11:00 am",
-  modalPolicyNote: "Free cancellation 30+ days before check-in. Prices quoted live in LKR by Xenia.",
+  modalBookingNote:
+    "Live LKR rates and full booking & refund terms are shared directly by Xenia before you confirm.",
   modalActionCta: "Ask Xenia for dates, photos & rates",
 } as const;
 
@@ -631,19 +632,6 @@ export const EXPERIENCES: readonly ExperienceItem[] = [
     prompt: "Hi Xenia, tell me more about the Sri Lankan cooking class.",
   },
 ];
-
-export const CANCELLATION_POLICY = {
-  title: "Clear, fair cancellation & refund policy",
-  subtitle: "Paid bookings are refunded automatically back to your original card in 5–10 business days.",
-  unpaidNote: "Reservations not paid within the 30-minute checkout window cancel automatically with nothing charged.",
-  tiers: [
-    { window: "30+ days before check-in", refund: "100% refund", note: "Full refund, 0% deducted" },
-    { window: "21 – 29 days before", refund: "90% refund", note: "10% deducted" },
-    { window: "14 – 20 days before", refund: "75% refund", note: "25% deducted" },
-    { window: "7 – 13 days before", refund: "50% refund", note: "50% deducted" },
-    { window: "Within 7 days of check-in", refund: "25% refund", note: "75% deducted" },
-  ],
-} as const;
 
 export const CONTACT_SECTION = {
   eyebrow: "Find us",

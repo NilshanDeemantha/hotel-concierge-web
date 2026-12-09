@@ -22,8 +22,8 @@ import {
   ModalMetaStrip,
   ModalNavButton,
   ModalNavGroup,
-  ModalPolicyBox,
-  ModalPolicyIcon,
+  ModalConciergeBox,
+  ModalConciergeIcon,
   ModalPrimaryAction,
   ModalScrollBody,
   ModalSubheading,
@@ -126,10 +126,10 @@ export function RoomDetailsModal({ room, position, total, onPrev, onNext, onClos
               ))}
             </ModalAmenitiesGrid>
 
-            <ModalPolicyBox>
-              <ModalPolicyIcon name="shield" size={18} strokeWidth={2} />
-              <span>{ROOMS_SECTION.modalPolicyNote}</span>
-            </ModalPolicyBox>
+            <ModalConciergeBox>
+              <ModalConciergeIcon name="sparkles" size={18} strokeWidth={2} />
+              <span>{ROOMS_SECTION.modalBookingNote}</span>
+            </ModalConciergeBox>
 
             <ModalFooter>
               <ModalPrimaryAction prompt={room.prompt} onActivate={onClose}>

@@ -9,7 +9,7 @@ import {
 
 export function ContactCard({ icon, label, children }: ContactCardProps) {
   return (
-    <ContactCardFrame as="li" variant="featureCard">
+    <ContactCardFrame as="li" variant="glass">
       <ContactIconBadge aria-hidden="true">
         <ContactIcon name={icon} size={22} strokeWidth={1.8} />
       </ContactIconBadge>

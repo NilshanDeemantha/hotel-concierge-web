@@ -28,6 +28,8 @@ export const surfaceStyles = {
     "rounded-[20px] border border-line bg-surface p-7 shadow-[0_10px_30px_rgba(30,42,40,0.06)]",
   featureCard: "rounded-[20px] border border-line bg-surface p-6",
   darkCard: "rounded-[20px] bg-brand-deep p-6",
+  glass: "liquid-glass liquid-glass-border rounded-[24px] p-6",
+  darkGlass: "liquid-glass-dark rounded-[22px] p-6",
 } as const;
 
 export type ButtonVariant = "primary" | "outline" | "light" | "dangerOutline" | "ghost";
