@@ -9,7 +9,7 @@ export const ExperiencesGrid = tw("ul", "mt-6 grid gap-5 @xl:grid-cols-2 @4xl:gr
 
 export const ExperienceCardItem = tw(
   "li",
-  "group flex scroll-mt-24 flex-col overflow-hidden rounded-[22px] border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-brand-tint hover:shadow-[0_16px_36px_rgba(30,42,40,0.09)]",
+  "liquid-glass liquid-glass-border liquid-glass-interactive group flex scroll-mt-24 flex-col overflow-hidden rounded-[26px] hover:-translate-y-1",
 );
 export const ExperiencePhoto = tw(Photo, "relative h-44 w-full overflow-hidden");
 export const ExperiencePhotoScrim = tw(
@@ -18,18 +18,18 @@ export const ExperiencePhotoScrim = tw(
 );
 export const ExperienceCategoryPill = tw(
   "span",
-  "absolute top-3 left-3 rounded-full bg-bg/92 px-2.5 py-1 text-[11px] font-bold tracking-wider text-brand uppercase shadow-xs backdrop-blur-md",
+  "liquid-glass-pill absolute top-3 left-3 rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wider text-brand uppercase",
 );
 export const ExperienceTimingPill = tw(
   "span",
-  "absolute right-3 bottom-2.5 left-3 w-fit rounded-full border border-white/25 bg-ink/55 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-md",
+  "liquid-glass-dark absolute right-3 bottom-2.5 left-3 w-fit rounded-full px-2.5 py-0.5 text-[11px] font-medium text-white",
 );
 
 export const ExperienceBody = tw("div", "flex flex-1 flex-col p-4 @xl:p-5");
 export const ExperienceHeadingRow = tw("div", "flex items-center gap-2.5");
 export const ExperienceIconBadge = tw(
   "span",
-  "flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand",
+  "flex size-9 shrink-0 items-center justify-center rounded-full border border-white/75 bg-brand-soft/85 text-brand shadow-xs",
 );
 export const ExperienceIcon = tw(Icon, "text-brand");
 export const ExperienceTitle = tw("h3", "font-serif text-[20px] leading-snug font-semibold text-ink");

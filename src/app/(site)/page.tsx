@@ -11,6 +11,12 @@ import { SiteMain } from "@/styles/elements";
 export default function Home() {
   return (
     <SiteMain>
+      <div className="coastal-ambient-bg" aria-hidden="true">
+        <span className="coastal-orb coastal-orb-teal" />
+        <span className="coastal-orb coastal-orb-gold" />
+        <span className="coastal-orb coastal-orb-lagoon" />
+        <span className="coastal-orb coastal-orb-coral" />
+      </div>
       <Hero />
       <GallerySection />
       <RoomsSection />

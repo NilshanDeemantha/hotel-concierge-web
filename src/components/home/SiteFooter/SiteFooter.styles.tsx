@@ -4,7 +4,7 @@ import { tw } from "@/styles/tw";
 
 export const FooterBar = tw(
   "footer",
-  "mt-20 grid gap-8 border-t border-line pt-9 pb-12 @xl:grid-cols-2 @4xl:grid-cols-[1.2fr_0.8fr_1fr_1.2fr]",
+  "liquid-glass liquid-glass-sheen liquid-glass-border mt-24 mb-8 grid gap-8 rounded-[30px] px-6 py-9 @xl:grid-cols-2 @xl:px-10 @4xl:grid-cols-[1.2fr_0.8fr_1fr_1.2fr]",
 );
 export const FooterLogo = tw(Logo, "mb-3");
 export const FooterBrand = tw("p", "font-serif text-xl font-semibold text-brand");
