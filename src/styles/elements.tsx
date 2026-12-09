@@ -9,7 +9,7 @@ export const CardTitle = tw("h3", typography.cardTitle);
 
 /** Shared styled layout and section wrappers. */
 export const PageSection = tw("section", sectionSpacingClass);
-export const SiteMain = tw("main", "flex-1 px-4 @xl:px-8 @4xl:px-12");
+export const SiteMain = tw("main", "mx-auto w-full max-w-[1320px] flex-1 px-4 @xl:px-8 @4xl:px-10");
 export const AdminContainer = tw("div", "@container min-h-dvh");
 
 /** Shared styled form field primitives. */

@@ -1,5 +1,6 @@
 import { ConciergeSection } from "@/components/home/ConciergeSection";
 import { ContactSection } from "@/components/home/ContactSection";
+import { DiningSection } from "@/components/home/DiningSection";
 import { ExperiencesSection } from "@/components/home/ExperiencesSection";
 import { GallerySection } from "@/components/home/GallerySection";
 import { Hero } from "@/components/home/Hero";
@@ -13,6 +14,7 @@ export default function Home() {
       <Hero />
       <GallerySection />
       <RoomsSection />
+      <DiningSection />
       <ConciergeSection />
       <ExperiencesSection />
       <ContactSection />

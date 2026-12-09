@@ -31,6 +31,8 @@ export function RoomsTab() {
         saving={editor.saving}
         uploadingCount={editor.uploadingCount}
         onPatch={editor.patchRoom}
+        onSelectType={editor.selectRoomType}
+        onApplyDefaults={editor.applyDefaultAmenities}
         onToggleAmenity={editor.toggleAmenity}
         onAddPhotos={editor.addPhotos}
         onRemovePhoto={editor.removePhoto}

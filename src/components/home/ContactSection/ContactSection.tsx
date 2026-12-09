@@ -3,6 +3,7 @@ import { SECTION_IDS } from "@/constants/routes";
 import { CONTACT_SECTION, GETTING_HERE } from "@/content/home";
 import { CONTACT } from "@/content/site";
 import { PageSection } from "@/styles/elements";
+import { CancellationPolicyCard } from "./CancellationPolicyCard";
 import { ContactCard } from "./ContactCard";
 import {
   ContactDemoNote,
@@ -11,8 +12,10 @@ import {
   DirectionsButton,
   DirectionsCard,
   DirectionsHow,
+  DirectionsItem,
   DirectionsList,
   DirectionsPlace,
+  DirectionsTimeBadge,
   DirectionsTitle,
 } from "./ContactSection.styles";
 
@@ -54,9 +57,13 @@ export function ContactSection() {
           <DirectionsTitle>{copy.gettingHereTitle}</DirectionsTitle>
           <DirectionsList>
             {GETTING_HERE.map((item) => (
-              <li key={item.place}>
-                <DirectionsPlace>{item.place}:</DirectionsPlace> <DirectionsHow>{item.how}</DirectionsHow>
-              </li>
+              <DirectionsItem key={item.place}>
+                <DirectionsTimeBadge variant="brand" size="sm">
+                  {item.time}
+                </DirectionsTimeBadge>
+                <DirectionsPlace>{item.place}</DirectionsPlace>
+                <DirectionsHow>{item.how}</DirectionsHow>
+              </DirectionsItem>
             ))}
           </DirectionsList>
         </div>
@@ -64,6 +71,9 @@ export function ContactSection() {
           {copy.directionsCta}
         </DirectionsButton>
       </DirectionsCard>
+
+      <CancellationPolicyCard />
+
       <ContactDemoNote>{copy.demoNote}</ContactDemoNote>
     </PageSection>
   );

@@ -1,28 +1,42 @@
 import { FOOTER } from "@/content/home";
-import { CONTACT, SITE } from "@/content/site";
+import { CONTACT, NAV_LINKS, SITE } from "@/content/site";
 import {
   FooterBar,
   FooterBrand,
-  FooterContactColumn,
+  FooterColumn,
+  FooterColumnTitle,
   FooterContactLine,
-  FooterContactTitle,
   FooterDisclaimer,
   FooterLink,
   FooterLogo,
   FooterMuted,
+  FooterNavLink,
+  FooterNavList,
 } from "./SiteFooter.styles";
 
 export function SiteFooter() {
   return (
     <FooterBar>
       <div>
-        <FooterLogo height={104} alt={SITE.fullName} />
+        <FooterLogo height={96} alt={SITE.fullName} />
         <FooterBrand>{SITE.name}</FooterBrand>
         <FooterMuted>{SITE.location}</FooterMuted>
         <FooterMuted>{FOOTER.copyright}</FooterMuted>
       </div>
-      <FooterContactColumn>
-        <FooterContactTitle>{FOOTER.contactTitle}</FooterContactTitle>
+
+      <FooterColumn>
+        <FooterColumnTitle>{FOOTER.exploreTitle}</FooterColumnTitle>
+        <FooterNavList>
+          {NAV_LINKS.map((link) => (
+            <li key={link.href}>
+              <FooterNavLink href={link.href}>{link.label}</FooterNavLink>
+            </li>
+          ))}
+        </FooterNavList>
+      </FooterColumn>
+
+      <FooterColumn>
+        <FooterColumnTitle>{FOOTER.contactTitle}</FooterColumnTitle>
         <FooterContactLine>{CONTACT.addressLines.join(", ")}</FooterContactLine>
         <FooterContactLine>
           <FooterLink href={CONTACT.phoneHref}>{CONTACT.phone}</FooterLink>
@@ -30,7 +44,8 @@ export function SiteFooter() {
         <FooterContactLine>
           <FooterLink href={CONTACT.emailHref}>{CONTACT.email}</FooterLink>
         </FooterContactLine>
-      </FooterContactColumn>
+      </FooterColumn>
+
       <FooterDisclaimer>{FOOTER.disclaimer}</FooterDisclaimer>
     </FooterBar>
   );

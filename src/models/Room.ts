@@ -1,5 +1,11 @@
 import { collection, doc, getDocs, query, where, type QueryDocumentSnapshot } from "firebase/firestore";
-import { AMENITIES, COLLECTION_LIMITS, DEFAULT_AMENITIES, ROOM_LIMITS, ROOM_TYPES } from "@/constants/domain";
+import {
+  AMENITIES,
+  COLLECTION_LIMITS,
+  getDefaultAmenitiesForRoomType,
+  ROOM_LIMITS,
+  ROOM_TYPES,
+} from "@/constants/domain";
 import { ROOM_PHOTO_MESSAGES, ROOM_VALIDATION_MESSAGES, ROOMS_TEXT } from "@/content/admin/rooms";
 import { db } from "@/lib/firebase";
 import { uploadRoomPhotos } from "@/services/storage.service";
@@ -42,14 +48,14 @@ export class Room extends Model<RoomData> {
     this.active = data.active;
   }
 
-  /** Creates a blank room with a pre-generated Firestore ID so photos can upload before save. */
-  static create(): Room {
+  /** Creates a blank room with a pre-generated Firestore ID and default amenities for its room type. */
+  static create(type: RoomType = ROOM_TYPES[0]): Room {
     return new Room({
       id: doc(collection(db, Room.collection)).id,
       number: "",
       name: "",
-      type: ROOM_TYPES[0],
-      amenities: AMENITIES.filter((amenity) => DEFAULT_AMENITIES.includes(amenity)),
+      type,
+      amenities: getDefaultAmenitiesForRoomType(type),
       price: 0,
       checkIn: ROOM_LIMITS.defaultCheckIn,
       checkOut: ROOM_LIMITS.defaultCheckOut,
@@ -103,6 +109,16 @@ export class Room extends Model<RoomData> {
     return this.with({
       amenities: AMENITIES.filter((item) => (item === amenity ? enabled : this.has(item))),
     });
+  }
+
+  /** Changes room type and optionally resets checked amenities to that type's enum defaults. */
+  withType(type: RoomType, applyDefaults = false): Room {
+    return this.with(applyDefaults ? { type, amenities: getDefaultAmenitiesForRoomType(type) } : { type });
+  }
+
+  /** Replaces checked amenities with the canonical defaults for the given (or current) room type. */
+  withDefaultAmenities(type: RoomType = this.type): Room {
+    return this.with({ amenities: getDefaultAmenitiesForRoomType(type) });
   }
 
   canAddPhotos(uploadingCount = 0): boolean {

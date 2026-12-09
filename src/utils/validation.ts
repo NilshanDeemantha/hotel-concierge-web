@@ -1,4 +1,4 @@
-import { AVAILABILITY_LIMITS, ROOM_LIMITS, VALIDATION_PATTERNS } from "@/constants/domain";
+import { AmenityEnum, AVAILABILITY_LIMITS, ROOM_LIMITS, VALIDATION_PATTERNS } from "@/constants/domain";
 import type { AvailabilityRangeErrorCode, DateKey } from "@/types/admin";
 import type { RoomData, RoomPhotoErrorCode, RoomValidationErrorCode } from "@/types/room";
 import { nightsBetween, parseTimeToMinutes } from "./calendar";
@@ -28,7 +28,9 @@ export function validateRoom(room: RoomData): RoomValidationErrorCode | null {
   if (!Number.isInteger(room.price) || room.price <= 0 || room.price > ROOM_LIMITS.maxPrice) return "badPrice";
   if (validateRoomTimes(room.checkIn, room.checkOut)) return "badTimes";
   if (room.notice.trim().length > ROOM_LIMITS.maxNoticeLength) return "badNotice";
-  if (room.amenities.includes("Non-smoking") && room.amenities.includes("Smoking allowed")) return "badFeatures";
+  if (room.amenities.includes(AmenityEnum.NON_SMOKING) && room.amenities.includes(AmenityEnum.SMOKING_ALLOWED)) {
+    return "badFeatures";
+  }
   if (room.photos.length < ROOM_LIMITS.minPhotos) return "needPhotos";
   return null;
 }

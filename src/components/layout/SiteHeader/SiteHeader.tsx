@@ -3,17 +3,23 @@ import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/content/site";
 import { AccountNav } from "./AccountNav";
 import { MainNav } from "./MainNav";
-import { BrandLink, HeaderBar } from "./SiteHeader.styles";
+import { MobileNav } from "./MobileNav";
+import { BrandLink, HeaderBar, HeaderInner, HeaderRightGroup } from "./SiteHeader.styles";
 
 export function SiteHeader() {
   return (
     <HeaderBar>
-      <BrandLink href={ROUTES.home}>
-        <Logo height={46} alt="" />
-        {SITE.name}
-      </BrandLink>
-      <MainNav />
-      <AccountNav />
+      <HeaderInner>
+        <BrandLink href={ROUTES.home}>
+          <Logo height={40} alt="" />
+          {SITE.name}
+        </BrandLink>
+        <MainNav />
+        <HeaderRightGroup>
+          <AccountNav />
+          <MobileNav />
+        </HeaderRightGroup>
+      </HeaderInner>
     </HeaderBar>
   );
 }
