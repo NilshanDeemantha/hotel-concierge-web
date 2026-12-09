@@ -2,10 +2,18 @@ import type { LiveQueryResult } from "@/hooks/admin/useLiveQuery";
 import type { Conversation } from "@/models/Conversation";
 import type { Message } from "@/models/Message";
 
+export type ConversationFilter = "all" | "waiting";
+
 export type ConversationListProps = {
   conversations: Conversation[];
   guestNames: Record<string, string>;
   selectedId: string | undefined;
+  filter: ConversationFilter;
+  waitingCount: number;
+  totalCount: number;
+  search: string;
+  onFilterChange: (filter: ConversationFilter) => void;
+  onSearchChange: (search: string) => void;
   onSelect: (conversationId: string) => void;
 };
 

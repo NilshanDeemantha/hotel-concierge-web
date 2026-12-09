@@ -2,14 +2,24 @@ import { formatCurrency } from "@/utils/format";
 
 export const BOOKINGS_TEXT = {
   empty: "No bookings yet.",
-  emptyFilter: "No bookings with this status.",
+  emptyFilter: "No bookings match your current filters.",
   filterLabel: "Filter by status",
+  dateFilterLabel: "Stay dates",
+  searchPlaceholder: "Search ref, guest, or room…",
+  searchLabel: "Search bookings",
+  statTotal: "Total bookings",
+  statConfirmed: "Upcoming confirmed",
+  statCompleted: "Completed stays",
+  statPending: "Awaiting payment",
+  totalLabel: "Stay total",
   all: "All",
   statuses: {
-    payment_pending: "Awaiting payment",
     confirmed: "Confirmed",
+    completed: "Completed",
+    payment_pending: "Awaiting payment",
     cancelled: "Cancelled",
   } as Record<string, string>,
+  completedStayNote: (checkOut: string) => `Stay completed on ${checkOut}`,
   room: (number: string, name: string, mealPlan?: string) => {
     const label = mealPlan ? BOOKINGS_TEXT.mealPlans[mealPlan] ?? mealPlan : "";
     const roomPart =

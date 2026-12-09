@@ -2,19 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { ROUTES } from "@/constants/routes";
 import { HEADER_TEXT, NAV_LINKS } from "@/content/site";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
+import { useAuth } from "@/providers/AuthProvider";
+import { signOutUser } from "@/services/auth.service";
 import {
+  MobileAdminBannerLeft,
+  MobileAdminBannerLink,
   MobileMenuToggle,
   MobileNavChevron,
+  MobileNavDivider,
   MobileNavDrawer,
   MobileNavLink,
   MobileNavList,
   MobileNavSurface,
+  MobileSignOutButton,
 } from "./SiteHeader.styles";
 
 /** Responsive dropdown navigation drawer for mobile and narrow screens. */
 export function MobileNav() {
+  const { user, isAdmin } = useAuth();
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
@@ -48,6 +56,15 @@ export function MobileNav() {
       {open ? (
         <MobileNavDrawer ref={drawerRef} id="mobile-site-nav" aria-label={HEADER_TEXT.mainNavLabel}>
           <MobileNavSurface>
+            {isAdmin === true ? (
+              <MobileAdminBannerLink href={ROUTES.admin} onClick={() => setOpen(false)}>
+                <MobileAdminBannerLeft>
+                  <Icon name="shield" size={17} strokeWidth={2.2} />
+                  <span>{HEADER_TEXT.backToAdmin}</span>
+                </MobileAdminBannerLeft>
+                <Icon name="arrowRight" size={16} strokeWidth={2.2} />
+              </MobileAdminBannerLink>
+            ) : null}
             <MobileNavList>
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
@@ -60,6 +77,21 @@ export function MobileNav() {
                 </li>
               ))}
             </MobileNavList>
+            {user && isAdmin === true ? (
+              <>
+                <MobileNavDivider />
+                <MobileSignOutButton
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    void signOutUser();
+                  }}
+                >
+                  <Icon name="logOut" size={15} strokeWidth={2.1} />
+                  <span>{HEADER_TEXT.signOut}</span>
+                </MobileSignOutButton>
+              </>
+            ) : null}
           </MobileNavSurface>
         </MobileNavDrawer>
       ) : null}

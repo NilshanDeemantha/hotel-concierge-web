@@ -1,8 +1,9 @@
-import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { AVAILABILITY_TEXT } from "@/content/admin/availability";
 import {
   CalendarMonthLabel,
   CalendarNavRow,
+  CalendarStepBtn,
   DayCellButton,
   DaysGrid,
   LegendItem,
@@ -27,13 +28,13 @@ export function AvailabilityCalendar({
   return (
     <>
       <CalendarNavRow>
-        <Button variant="outline" size="sm" aria-label={AVAILABILITY_TEXT.prevMonth} onClick={onPrevMonth}>
-          ‹
-        </Button>
+        <CalendarStepBtn type="button" aria-label={AVAILABILITY_TEXT.prevMonth} onClick={onPrevMonth}>
+          <Icon name="chevronLeft" size={18} strokeWidth={2.2} />
+        </CalendarStepBtn>
         <CalendarMonthLabel aria-live="polite">{monthTitle}</CalendarMonthLabel>
-        <Button variant="outline" size="sm" aria-label={AVAILABILITY_TEXT.nextMonth} onClick={onNextMonth}>
-          ›
-        </Button>
+        <CalendarStepBtn type="button" aria-label={AVAILABILITY_TEXT.nextMonth} onClick={onNextMonth}>
+          <Icon name="chevronRight" size={18} strokeWidth={2.2} />
+        </CalendarStepBtn>
       </CalendarNavRow>
 
       <WeekdayRow>

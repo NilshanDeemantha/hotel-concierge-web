@@ -4,6 +4,7 @@ import { Booking } from "@/models/Booking";
 import { Conversation } from "@/models/Conversation";
 import { DiningRequest } from "@/models/DiningRequest";
 import { Message } from "@/models/Message";
+import { Payment } from "@/models/Payment";
 import { Room } from "@/models/Room";
 import { useLiveQuery } from "./useLiveQuery";
 
@@ -53,3 +54,9 @@ const mapDiningRequests = (snapshot: QuerySnapshot) =>
   snapshot.docs.map((docSnap) => DiningRequest.fromSnapshot(docSnap)).sort(DiningRequest.newestFirst);
 
 export const useDiningRequests = () => useLiveQuery("all", diningQuery, mapDiningRequests);
+
+const paymentsQuery = () => Payment.listQuery();
+const mapPayments = (snapshot: QuerySnapshot) =>
+  snapshot.docs.map((docSnap) => Payment.fromSnapshot(docSnap)).sort(Payment.newestFirst);
+
+export const usePayments = () => useLiveQuery("all", paymentsQuery, mapPayments);

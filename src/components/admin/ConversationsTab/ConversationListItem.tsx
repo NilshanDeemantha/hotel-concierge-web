@@ -1,12 +1,15 @@
 import { CONVERSATIONS_TEXT } from "@/content/admin/conversations";
-import { formatDateTime } from "@/utils/format";
+import { formatShortDateTime } from "@/utils/format";
 import {
+  ListItemAlertDot,
   ListItemAvatar,
+  ListItemAvatarWrap,
   ListItemButton,
   ListItemMeta,
   ListItemName,
   ListItemReason,
   ListItemSubtext,
+  ListItemTopRow,
   NeedsReplyBadge,
 } from "./ConversationsTab.styles";
 import type { ConversationListItemProps } from "./ConversationsTab.types";
@@ -20,19 +23,26 @@ export function ConversationListItem({
   return (
     <li>
       <ListItemButton type="button" aria-pressed={selected} $selected={selected} onClick={onSelect}>
-        <ListItemAvatar aria-hidden="true">{guestName[0]}</ListItemAvatar>
+        <ListItemAvatarWrap aria-hidden="true">
+          <ListItemAvatar>{guestName[0] ?? "?"}</ListItemAvatar>
+          {conversation.needsAdmin ? <ListItemAlertDot /> : null}
+        </ListItemAvatarWrap>
         <ListItemMeta>
-          <ListItemName>{guestName}</ListItemName>
+          <ListItemTopRow>
+            <ListItemName>{guestName}</ListItemName>
+            {conversation.needsAdmin ? (
+              <NeedsReplyBadge variant="danger" size="xs">
+                {CONVERSATIONS_TEXT.needsReply}
+              </NeedsReplyBadge>
+            ) : null}
+          </ListItemTopRow>
           <ListItemSubtext>
-            {conversation.messageLabel} · {formatDateTime(conversation.updatedAt)}
+            {conversation.messageLabel} · {formatShortDateTime(conversation.updatedAt)}
           </ListItemSubtext>
-          {conversation.needsAdmin ? <ListItemReason>{conversation.escalationReason}</ListItemReason> : null}
+          {conversation.needsAdmin && conversation.escalationReason ? (
+            <ListItemReason>{conversation.escalationReason}</ListItemReason>
+          ) : null}
         </ListItemMeta>
-        {conversation.needsAdmin ? (
-          <NeedsReplyBadge variant="danger" size="xs">
-            {CONVERSATIONS_TEXT.needsReply}
-          </NeedsReplyBadge>
-        ) : null}
       </ListItemButton>
     </li>
   );

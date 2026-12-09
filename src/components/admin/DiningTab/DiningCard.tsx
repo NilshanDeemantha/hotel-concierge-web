@@ -8,8 +8,8 @@ import {
   DiningDishItem,
   DiningDishList,
   DiningDishName,
-  DiningDishPrice,
   DiningDishRow,
+  DiningFooter,
   DiningGuestLine,
   DiningHeaderRow,
   DiningIdentity,
@@ -18,13 +18,12 @@ import {
   DiningRoomNote,
   DiningStatusBadge,
   DiningTagsRow,
-  DiningTotal,
   SpecialRequestBox,
   SpecialRequestLabel,
 } from "./DiningTab.styles";
 import { DINING_STATUS_BADGE } from "./dining.utils";
 
-/** Displays a single guest dining request with delivery info, dishes, special requests, and total. */
+/** Displays a single guest dining request with delivery info, dishes, and special requests (billed with the room). */
 export function DiningCard({ request }: { request: DiningRequestData }) {
   return (
     <DiningCardFrame>
@@ -58,9 +57,8 @@ export function DiningCard({ request }: { request: DiningRequestData }) {
           <DiningDishItem key={item.name}>
             <DiningDishRow>
               <DiningDishName>{item.name}</DiningDishName>
-              <DiningDishPrice>{DINING_TEXT.total(item.priceLKR)}</DiningDishPrice>
+              <DiningDishCourse>{DINING_TEXT.courses[item.course] ?? item.course}</DiningDishCourse>
             </DiningDishRow>
-            <DiningDishCourse>{DINING_TEXT.courses[item.course] ?? item.course}</DiningDishCourse>
             {item.specialRequest ? (
               <SpecialRequestBox>
                 <SpecialRequestLabel>{DINING_TEXT.specialRequest}: </SpecialRequestLabel>
@@ -71,7 +69,10 @@ export function DiningCard({ request }: { request: DiningRequestData }) {
         ))}
       </DiningDishList>
 
-      <DiningTotal>{DINING_TEXT.total(request.totalLKR)}</DiningTotal>
+      <DiningFooter>
+        <span>{DINING_TEXT.dishCount(request.items.length)}</span>
+        <span>{request.service === "room" ? DINING_TEXT.room(request.roomNumber) : DINING_TEXT.restaurant}</span>
+      </DiningFooter>
     </DiningCardFrame>
   );
 }

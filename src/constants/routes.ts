@@ -10,6 +10,7 @@ export const ROUTES = {
 export const ADMIN_PATHS = {
   conversations: "/a/conversation",
   bookings: "/a/bookings",
+  payments: "/a/payments",
   dining: "/a/dining",
   rooms: "/a/rooms",
 } as const;
