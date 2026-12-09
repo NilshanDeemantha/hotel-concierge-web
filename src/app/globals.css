@@ -70,9 +70,20 @@ body {
   color: var(--color-brand-deep);
 }
 
-/* Liquid Glass optical surfaces tailored to Thambili Bay's coastal palette */
+/* Liquid Glass optical surfaces tailored to Thambili Bay's coastal palette.
+   Keep default positioning in @layer components so Tailwind's @layer utilities
+   (absolute, fixed, sticky) cleanly take precedence on floating menus and drawers. */
+@layer components {
+  .liquid-glass,
+  .liquid-glass-strong,
+  .liquid-glass-border,
+  .liquid-glass-border-strong,
+  .liquid-glass-sheen {
+    position: relative;
+  }
+}
+
 .liquid-glass {
-  position: relative;
   background: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.78) 0%,
@@ -91,7 +102,6 @@ body {
 }
 
 .liquid-glass-strong {
-  position: relative;
   background: linear-gradient(
     155deg,
     rgba(255, 255, 255, 0.91) 0%,
@@ -213,10 +223,6 @@ body {
     inset 0 -1px 1px rgba(15, 92, 85, 0.08),
     0 22px 48px -12px rgba(15, 92, 85, 0.16),
     0 4px 12px rgba(22, 48, 44, 0.06);
-}
-
-.liquid-glass-sheen {
-  position: relative;
 }
 
 .liquid-glass-sheen::before {

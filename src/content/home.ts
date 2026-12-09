@@ -1,6 +1,4 @@
-import { ROOM_TYPE_DEFAULT_AMENITIES, RoomTypeEnum } from "@/constants/domain";
 import type { IconName } from "@/constants/icons";
-import type { Amenity, RoomType } from "@/types/room";
 
 export const HERO = {
   title: "Slow days on the Galle coast",
@@ -22,8 +20,8 @@ export const INQUIRY_BAR = {
   title: "Check live availability with Xenia",
   checkInLabel: "Check-in",
   checkOutLabel: "Check-out",
-  roomLabel: "Room type",
-  anyRoom: "Any room type",
+  roomLabel: "Room",
+  anyRoom: "Any available room",
   adultsLabel: "Adults",
   childrenLabel: "Children",
   submitCta: "Ask Xenia",
@@ -87,231 +85,41 @@ export type RoomFilterKey = "all" | "rooms" | "suites" | "couples" | "family" | 
 
 export type RoomViewMode = "cards" | "compare";
 
-export type RoomShowcaseItem = {
-  id: string;
-  name: RoomType;
-  category: RoomCategory;
-  featured?: boolean;
-  badge: string;
-  tagline: string;
-  detail: string;
-  fullDescription: string;
-  bed: string;
-  occupancy: string;
-  maxGuests: number;
-  view: "garden" | "sea";
-  tags: readonly string[];
-  amenities: readonly Amenity[];
-  image: string;
-  alt: string;
-  prompt: string;
-};
-
 export const ROOMS_SECTION = {
   eyebrow: "Stay",
   title: "Rooms, suites & villa",
   description:
-    "Every stay includes à la carte breakfast on the terrace, check-in from 2:00 pm, and check-out until 11:00 am. Ask Xenia for live LKR rates and room photos.",
+    "Live room availability, nightly LKR rates, and real room photos synced directly from our hotel catalog. Every stay includes à la carte terrace breakfast.",
   filterLabel: "Filter rooms by preference",
   viewModeLabel: "Choose accommodation layout",
   viewCards: "Cards",
-  viewCompare: "Compare tiers",
+  viewCompare: "Compare rooms",
   filters: [
-    { value: "all" as RoomFilterKey, label: "All stays" },
+    { value: "all" as RoomFilterKey, label: "All rooms" },
     { value: "rooms" as RoomFilterKey, label: "Rooms" },
     { value: "suites" as RoomFilterKey, label: "Suites & Villa" },
-    { value: "couples" as RoomFilterKey, label: "Couples (2)" },
-    { value: "family" as RoomFilterKey, label: "Families (4)" },
+    { value: "couples" as RoomFilterKey, label: "Couples" },
+    { value: "family" as RoomFilterKey, label: "Families" },
     { value: "sea" as RoomFilterKey, label: "Sea view" },
     { value: "garden" as RoomFilterKey, label: "Garden view" },
   ],
   detailsCta: "Quick look",
-  askXeniaCta: "Check rates",
+  askXeniaCta: "Check availability",
+  loading: "Loading live rooms…",
+  empty: "No active rooms are listed right now. Ask Xenia for current availability.",
+  retry: "Try again",
+  photosCount: (count: number) => `${count} ${count === 1 ? "photo" : "photos"}`,
   modalClose: "Close room details",
-  modalPrev: "Previous stay",
-  modalNext: "Next stay",
-  modalAmenitiesHeading: "Signature features & included amenities",
-  modalStayTimes: "Check-in from 2:00 pm · Check-out until 11:00 am",
+  modalPrev: "Previous room",
+  modalNext: "Next room",
+  modalPrevPhoto: "Previous photo",
+  modalNextPhoto: "Next photo",
+  modalAmenitiesHeading: "Included features & amenities",
+  modalNoticeHeading: "Room note",
   modalBookingNote:
-    "Live LKR rates and full booking & refund terms are shared directly by Xenia before you confirm.",
-  modalActionCta: "Ask Xenia for dates, photos & rates",
+    "Live availability and full booking & refund terms are shared directly by Xenia before you confirm.",
+  modalActionCta: (roomNumber: string) => `Ask Xenia about Room ${roomNumber}`,
 } as const;
-
-export const ROOMS: readonly RoomShowcaseItem[] = [
-  {
-    id: "standard-room",
-    name: RoomTypeEnum.STANDARD_ROOM,
-    category: "room",
-    badge: "Serene Retreat",
-    tagline: "Palm-shaded garden terrace",
-    detail: "Queen bed and a peaceful private terrace tucked among frangipani and coconut palms.",
-    fullDescription:
-      "Quietly set on the garden side of the hotel, our Standard Rooms offer airy coastal comfort and open onto a shaded private terrace ideal for slow mornings with Ceylon tea and tropical birdsong.",
-    bed: "Queen bed",
-    occupancy: "Sleeps 2",
-    maxGuests: 2,
-    view: "garden",
-    tags: ["Queen bed", "Private terrace", "Garden view"],
-    amenities: ROOM_TYPE_DEFAULT_AMENITIES[RoomTypeEnum.STANDARD_ROOM],
-    image: "/images/room-standard.jpg",
-    alt: "Bright coastal Standard Room with a queen bed opening onto a palm garden terrace",
-    prompt: "Hi Xenia, could you tell me about your Standard Rooms, show me photos, and share prices?",
-  },
-  {
-    id: "deluxe-room",
-    name: RoomTypeEnum.DELUXE_ROOM,
-    category: "room",
-    featured: true,
-    badge: "Most Popular",
-    tagline: "Elevated balcony overlooking the bay",
-    detail: "King bed, rain shower, and a breezy coastal balcony with views across Thambili Bay.",
-    fullDescription:
-      "Wake to the sound of the Indian Ocean in our Deluxe Rooms. Designed for couples seeking ocean breezes, golden-hour balcony views, rain showers, and generous indoor comfort.",
-    bed: "King bed",
-    occupancy: "Sleeps 2",
-    maxGuests: 2,
-    view: "sea",
-    tags: ["King bed", "Sea-view balcony", "Rain shower"],
-    amenities: ROOM_TYPE_DEFAULT_AMENITIES[RoomTypeEnum.DELUXE_ROOM],
-    image: "/images/room-deluxe.jpg",
-    alt: "Sunlit Deluxe Room with a king bed and open balcony doors overlooking the Indian Ocean",
-    prompt: "Hi Xenia, could you tell me about your Deluxe Rooms, show me photos, and share prices?",
-  },
-  {
-    id: "deluxe-suite",
-    name: RoomTypeEnum.DELUXE_SUITE,
-    category: "suite",
-    badge: "Extra Space",
-    tagline: "Coastal bedroom with sunlit living area",
-    detail: "King bed, separate living area, soaking tub, and a wide balcony facing the sea.",
-    fullDescription:
-      "Our Deluxe Suites expand on coastal living with a dedicated living area alongside a plush king bedroom, bathtub, bathrobes, and soundproofed comfort between swims and sunset strolls.",
-    bed: "King bed",
-    occupancy: "Sleeps 2",
-    maxGuests: 2,
-    view: "sea",
-    tags: ["Living area", "Bathtub & bathrobe", "Sea-view balcony"],
-    amenities: ROOM_TYPE_DEFAULT_AMENITIES[RoomTypeEnum.DELUXE_SUITE],
-    image: "/images/room-deluxe-suite.jpg",
-    alt: "Spacious Deluxe Suite with a king bed, sunlit rattan lounge area, and sea-facing balcony",
-    prompt: "Hi Xenia, could you tell me about your Deluxe Suites, show me photos, and share prices?",
-  },
-  {
-    id: "premium-room",
-    name: RoomTypeEnum.PREMIUM_ROOM,
-    category: "room",
-    badge: "Elevated View",
-    tagline: "Upper-floor panorama & soaking tub",
-    detail: "Spacious upper-floor king room with soaking tub, coffee machine, and sweeping bay views.",
-    fullDescription:
-      "Perched on our upper level for unobstructed vistas of the Galle coastline, Premium Rooms pair warm timber interiors with a deep soaking bathtub, espresso coffee machine, minibar, and quiet soundproofing.",
-    bed: "King bed",
-    occupancy: "Sleeps 2",
-    maxGuests: 2,
-    view: "sea",
-    tags: ["Soaking bathtub", "Coffee machine", "Minibar"],
-    amenities: ROOM_TYPE_DEFAULT_AMENITIES[RoomTypeEnum.PREMIUM_ROOM],
-    image: "/images/room-premium.jpg",
-    alt: "Upper-floor Premium Room with a king bed, freestanding bathtub, and panoramic coastal view",
-    prompt: "Hi Xenia, could you tell me about your Premium Rooms, show me photos, and share prices?",
-  },
-  {
-    id: "premium-suite",
-    name: RoomTypeEnum.PREMIUM_SUITE,
-    category: "suite",
-    badge: "Sunset Salon",
-    tagline: "Living salon & golden-hour terrace",
-    detail: "Generous coastal suite with living salon, soaking tub, coffee machine, and sunset terrace.",
-    fullDescription:
-      "Designed for unhurried island stays, our Premium Suites offer a breezy living salon opening onto a wide private terrace, complete with Bluetooth audio, minibar, and space for an extra bed.",
-    bed: "King bed",
-    occupancy: "Sleeps 3",
-    maxGuests: 3,
-    view: "sea",
-    tags: ["Living area", "Private terrace", "Coffee machine"],
-    amenities: ROOM_TYPE_DEFAULT_AMENITIES[RoomTypeEnum.PREMIUM_SUITE],
-    image: "/images/room-premium-suite.jpg",
-    alt: "Airy Premium Suite living salon with linen sofa and open terrace facing a golden-hour ocean",
-    prompt: "Hi Xenia, could you tell me about your Premium Suites, show me photos, and share prices?",
-  },
-  {
-    id: "luxury-room",
-    name: RoomTypeEnum.LUXURY_ROOM,
-    category: "room",
-    badge: "Oceanfront",
-    tagline: "Bespoke teak interiors & direct beach access",
-    detail: "Refined oceanfront king room with crafted teak details, veranda, and beach access.",
-    fullDescription:
-      "Just steps from the shoreline, our Luxury Rooms showcase handcrafted Sri Lankan teak, flowing white linens, direct beach access, coffee machine, minibar, and wide louvered doors onto an oceanfront veranda.",
-    bed: "King bed",
-    occupancy: "Sleeps 2",
-    maxGuests: 2,
-    view: "sea",
-    tags: ["Beach access", "Four-poster king", "Minibar & bathrobes"],
-    amenities: ROOM_TYPE_DEFAULT_AMENITIES[RoomTypeEnum.LUXURY_ROOM],
-    image: "/images/room-luxury.jpg",
-    alt: "Oceanfront Luxury Room with a four-poster teak king bed and open louvered veranda doors",
-    prompt: "Hi Xenia, could you tell me about your Luxury Rooms, show me photos, and share prices?",
-  },
-  {
-    id: "luxury-suite",
-    name: RoomTypeEnum.LUXURY_SUITE,
-    category: "suite",
-    badge: "Indulgent Stay",
-    tagline: "Beachfront suite, plunge pool & butler service",
-    detail: "Grand suite with vaulted timber ceilings, private plunge pool, outdoor shower, and butler service.",
-    fullDescription:
-      "Our flagship beachfront suite blends indoor-outdoor island architecture with indulgent comfort—featuring a spacious living and dining area, private plunge pool, stone soaking tub, outdoor shower, direct beach access, and dedicated butler service.",
-    bed: "King bed",
-    occupancy: "Sleeps 4",
-    maxGuests: 4,
-    view: "sea",
-    tags: ["Private plunge pool", "Butler service", "Beach access"],
-    amenities: ROOM_TYPE_DEFAULT_AMENITIES[RoomTypeEnum.LUXURY_SUITE],
-    image: "/images/room-luxury-suite.jpg",
-    alt: "Grand beachfront Luxury Suite with vaulted timber ceiling, soaking tub, and private deck over the bay",
-    prompt: "Hi Xenia, could you tell me about your Luxury Suites, show me photos, and share prices?",
-  },
-  {
-    id: "family-suite",
-    name: RoomTypeEnum.FAMILY_SUITE,
-    category: "suite",
-    badge: "Best for Families",
-    tagline: "Two connected rooms & family living lounge",
-    detail: "Two connecting bedrooms plus living and dining space for up to four guests.",
-    fullDescription:
-      "Our spacious Family Suites pair two connecting bedrooms with a welcoming living and dining area, giving parents and children generous space to unwind together under one coastal roof.",
-    bed: "King bed + 2 single beds",
-    occupancy: "Sleeps 4",
-    maxGuests: 4,
-    view: "sea",
-    tags: ["Connecting rooms", "Living & dining", "Sleeps 4"],
-    amenities: ROOM_TYPE_DEFAULT_AMENITIES[RoomTypeEnum.FAMILY_SUITE],
-    image: "/images/room-suite.jpg",
-    alt: "A bright hotel bedroom with a large bed",
-    prompt: "Hi Xenia, could you tell me about the Family Suite for a family stay, show me photos, and share prices?",
-  },
-  {
-    id: "villa",
-    name: RoomTypeEnum.VILLA,
-    category: "villa",
-    featured: true,
-    badge: "Private Sanctuary",
-    tagline: "Standalone villa with plunge pool & private garden",
-    detail: "Secluded tropical villa with private garden, plunge pool, kitchenette, and butler service.",
-    fullDescription:
-      "Tucked away in its own walled frangipani and palm garden steps from the cove, our standalone Villa offers complete privacy with a private plunge pool, outdoor shower, open-air living and dining veranda, kitchenette, beach access, and dedicated butler service.",
-    bed: "King bed + 2 single beds",
-    occupancy: "Sleeps 4",
-    maxGuests: 4,
-    view: "garden",
-    tags: ["Private plunge pool", "Private garden", "Butler service"],
-    amenities: ROOM_TYPE_DEFAULT_AMENITIES[RoomTypeEnum.VILLA],
-    image: "/images/room-villa.jpg",
-    alt: "Private whitewashed tropical coastal Villa surrounded by palms with an open-air veranda and courtyard",
-    prompt: "Hi Xenia, could you tell me about your Villa, show me photos, and share prices?",
-  },
-];
 
 export type MealKey = "breakfast" | "lunch" | "dinner";
 
@@ -465,7 +273,7 @@ export const CONCIERGE_SECTION = {
   quickPromptsLabel: "Try asking Xenia:",
   quickPrompts: [
     "Which rooms are free next weekend for 2 adults and no children?",
-    "Show me photos of the Deluxe Room",
+    "Show me photos of Room 101",
     "Send me the dinner menu PDF",
     "What is your cancellation and refund policy?",
   ],

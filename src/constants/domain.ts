@@ -367,6 +367,74 @@ export function getDefaultAmenitiesForRoomType(type: RoomTypeEnum): AmenityEnum[
   return [...ROOM_TYPE_DEFAULT_AMENITIES[type]];
 }
 
+/** Default discount percentage (10–50%) pre-filled per room type (must match server enums.py). */
+export const ROOM_TYPE_DEFAULT_DISCOUNT: Readonly<Record<RoomTypeEnum, number>> = {
+  [RoomTypeEnum.STANDARD_ROOM]: 10,
+  [RoomTypeEnum.DELUXE_ROOM]: 15,
+  [RoomTypeEnum.DELUXE_SUITE]: 20,
+  [RoomTypeEnum.PREMIUM_ROOM]: 20,
+  [RoomTypeEnum.PREMIUM_SUITE]: 25,
+  [RoomTypeEnum.LUXURY_ROOM]: 25,
+  [RoomTypeEnum.LUXURY_SUITE]: 30,
+  [RoomTypeEnum.FAMILY_SUITE]: 35,
+  [RoomTypeEnum.VILLA]: 40,
+};
+
+/** Returns the default discount percentage (10–50%) for a room type. */
+export function getDefaultDiscountForRoomType(type: RoomTypeEnum): number {
+  return ROOM_TYPE_DEFAULT_DISCOUNT[type];
+}
+
+/** Default per-night meal-plan add-ons in LKR: halfBoard (+1 meal) & fullBoard (+2 meals). Matches server enums.py. */
+export const ROOM_TYPE_DEFAULT_BOARD_SUPPLEMENTS: Readonly<
+  Record<RoomTypeEnum, { readonly halfBoardMealPrice: number; readonly fullBoardMealPrice: number }>
+> = {
+  [RoomTypeEnum.STANDARD_ROOM]: { halfBoardMealPrice: 4500, fullBoardMealPrice: 8500 },
+  [RoomTypeEnum.DELUXE_ROOM]: { halfBoardMealPrice: 5500, fullBoardMealPrice: 10000 },
+  [RoomTypeEnum.DELUXE_SUITE]: { halfBoardMealPrice: 6000, fullBoardMealPrice: 11000 },
+  [RoomTypeEnum.PREMIUM_ROOM]: { halfBoardMealPrice: 6000, fullBoardMealPrice: 11000 },
+  [RoomTypeEnum.PREMIUM_SUITE]: { halfBoardMealPrice: 6500, fullBoardMealPrice: 12000 },
+  [RoomTypeEnum.LUXURY_ROOM]: { halfBoardMealPrice: 7000, fullBoardMealPrice: 13000 },
+  [RoomTypeEnum.LUXURY_SUITE]: { halfBoardMealPrice: 8000, fullBoardMealPrice: 15000 },
+  [RoomTypeEnum.FAMILY_SUITE]: { halfBoardMealPrice: 9500, fullBoardMealPrice: 17500 },
+  [RoomTypeEnum.VILLA]: { halfBoardMealPrice: 11000, fullBoardMealPrice: 20000 },
+};
+
+/** Returns default per-night meal-plan add-ons for a room type. */
+export function getDefaultBoardSupplementsForRoomType(type: RoomTypeEnum): {
+  halfBoardMealPrice: number;
+  fullBoardMealPrice: number;
+} {
+  return { ...ROOM_TYPE_DEFAULT_BOARD_SUPPLEMENTS[type] };
+}
+
+/** Default maximum guest capacity (head count) per room type (must match server enums.py). */
+export const ROOM_TYPE_DEFAULT_MAX_GUESTS: Readonly<Record<RoomTypeEnum, number>> = {
+  [RoomTypeEnum.STANDARD_ROOM]: 2,
+  [RoomTypeEnum.DELUXE_ROOM]: 2,
+  [RoomTypeEnum.DELUXE_SUITE]: 3,
+  [RoomTypeEnum.PREMIUM_ROOM]: 2,
+  [RoomTypeEnum.PREMIUM_SUITE]: 3,
+  [RoomTypeEnum.LUXURY_ROOM]: 2,
+  [RoomTypeEnum.LUXURY_SUITE]: 4,
+  [RoomTypeEnum.FAMILY_SUITE]: 4,
+  [RoomTypeEnum.VILLA]: 6,
+};
+
+/** Returns the default maximum guest capacity for a room type. */
+export function getDefaultMaxGuestsForRoomType(type: RoomTypeEnum): number {
+  return ROOM_TYPE_DEFAULT_MAX_GUESTS[type] ?? 2;
+}
+
+/** Computes the nightly price after discount, rounded half-up to the nearest whole rupee (matches server & firestore.rules). */
+export function calculateDiscountedPrice(price: number, discountPercent: number): number {
+  if (!Number.isFinite(price) || price <= 0) return 0;
+  const wholePrice = Math.round(price);
+  if (!Number.isFinite(discountPercent) || discountPercent <= 0) return wholePrice;
+  const wholeDiscount = Math.round(discountPercent);
+  return Math.floor((wholePrice * (100 - wholeDiscount) + 50) / 100);
+}
+
 /** Categorized amenities for clean, scannable selection in the admin room form. */
 export const AMENITY_GROUPS: ReadonlyArray<{ group: AmenityGroupEnum; items: readonly AmenityEnum[] }> = [
   {
@@ -462,6 +530,10 @@ export const DEFAULT_AMENITIES: readonly (typeof AMENITIES)[number][] =
 /** Must match room rules in firestore.rules and the 5 MB limit in storage.rules (server repo). */
 export const ROOM_LIMITS = {
   maxPrice: 10_000_000, // whole rupees per night
+  minDiscountPercent: 10,
+  maxDiscountPercent: 50,
+  minMaxGuests: 1,
+  maxMaxGuests: 12,
   maxNameLength: 60,
   maxNumberLength: 10,
   maxNoticeLength: 300,

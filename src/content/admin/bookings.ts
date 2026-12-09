@@ -10,7 +10,19 @@ export const BOOKINGS_TEXT = {
     confirmed: "Confirmed",
     cancelled: "Cancelled",
   } as Record<string, string>,
-  room: (number: string, name: string) => `Room ${number}${name ? ` · ${name}` : ""}`,
+  room: (number: string, name: string, mealPlan?: string) => {
+    const label = mealPlan ? BOOKINGS_TEXT.mealPlans[mealPlan] ?? mealPlan : "";
+    const roomPart =
+      name && name.trim().toLowerCase() !== `room ${number}`.toLowerCase()
+        ? `Room ${number} · ${name}`
+        : `Room ${number}`;
+    return label ? `${roomPart} · ${label}` : roomPart;
+  },
+  mealPlans: {
+    BB: "Bed & Breakfast",
+    HB: "Half Board",
+    FB: "Full Board",
+  } as Record<string, string>,
   stay: (checkIn: string, checkOut: string, nights: number) =>
     `${checkIn} → ${checkOut} · ${nights} ${nights === 1 ? "night" : "nights"}`,
   total: formatCurrency,
