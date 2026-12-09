@@ -35,6 +35,7 @@ export class Booking extends Model<BookingData> {
       roomNumber: stringField(snapshot, "roomNumber"),
       roomName: stringField(snapshot, "roomName"),
       roomType: stringField(snapshot, "roomType"),
+      mealPlan: stringField(snapshot, "mealPlan"),
       checkIn: stringField(snapshot, "checkIn"),
       checkOut: stringField(snapshot, "checkOut"),
       nights: numberField(snapshot, "nights"),

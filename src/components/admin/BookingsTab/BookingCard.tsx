@@ -27,7 +27,7 @@ export function BookingCard({ booking }: { booking: BookingData }) {
           {BOOKINGS_TEXT.statuses[booking.status] ?? booking.status}
         </BookingStatusBadge>
       </BookingHeaderRow>
-      <p>{BOOKINGS_TEXT.room(booking.roomNumber, booking.roomName || booking.roomType)}</p>
+      <p>{BOOKINGS_TEXT.room(booking.roomNumber, booking.roomName || booking.roomType, booking.mealPlan)}</p>
       <BookingStayLine>{BOOKINGS_TEXT.stay(booking.checkIn, booking.checkOut, booking.nights)}</BookingStayLine>
       <BookingTotal>{BOOKINGS_TEXT.total(booking.totalLKR)}</BookingTotal>
       <BookingStatusNote>{formatBookingStatusNote(booking)}</BookingStatusNote>

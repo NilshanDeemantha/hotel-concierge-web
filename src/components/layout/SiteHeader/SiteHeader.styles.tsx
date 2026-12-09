@@ -23,7 +23,7 @@ export const MainNavLink = tw(
   "rounded-full px-3.5 py-1.5 whitespace-nowrap text-ink/85 transition-all hover:bg-white/80 hover:text-brand hover:shadow-xs",
 );
 export const HeaderRightGroup = tw("div", "flex shrink-0 items-center gap-2");
-export const AccountNavBar = tw("nav", "flex min-h-11 items-center gap-2");
+export const AccountNavBar = tw("nav", "relative z-10 flex min-h-11 items-center gap-2");
 export const AccountUserLabel = tw("span", "hidden max-w-40 truncate text-sm text-muted @xl:inline");
 export const LoginLinkButton = tw(
   Link,
@@ -33,14 +33,19 @@ export const LoginLinkButton = tw(
 /* Mobile menu */
 export const MobileMenuToggle = tw(
   "button",
-  "liquid-glass-pill flex size-11 shrink-0 items-center justify-center rounded-full text-brand transition-transform hover:scale-105 @3xl:hidden",
+  "liquid-glass-pill relative z-10 flex size-11 shrink-0 items-center justify-center rounded-full text-brand transition-transform hover:scale-105 @3xl:hidden",
 );
 export const MobileNavDrawer = tw(
   "nav",
-  "liquid-glass-strong absolute inset-x-0 top-full z-20 mt-2.5 rounded-[24px] p-2.5 @3xl:hidden",
+  "absolute inset-x-0 top-full z-40 mt-2.5 @3xl:hidden",
 );
-export const MobileNavList = tw("ul", "flex flex-col gap-1");
+export const MobileNavSurface = tw(
+  "div",
+  "liquid-glass-strong liquid-glass-sheen liquid-glass-border-strong overflow-hidden rounded-[26px] p-2",
+);
+export const MobileNavList = tw("ul", "relative z-10 flex flex-col gap-0.5");
 export const MobileNavLink = tw(
   Link,
-  "flex min-h-11 items-center rounded-xl px-3.5 text-[15px] font-medium text-ink transition-colors hover:bg-brand-soft hover:text-brand",
+  "flex min-h-12 items-center justify-between rounded-2xl px-4 text-[15px] font-semibold text-ink transition-colors hover:bg-brand-soft/85 hover:text-brand active:bg-brand-soft",
 );
+export const MobileNavChevron = tw("span", "text-muted/75");

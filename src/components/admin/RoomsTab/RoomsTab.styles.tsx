@@ -13,8 +13,12 @@ export const RoomCardFrame = tw(Card, "flex flex-col gap-2");
 export const RoomCardHeader = tw("div", "flex items-start justify-between gap-3");
 export const RoomCardTitle = tw("p", "text-[15px] font-semibold");
 export const RoomCardType = tw("p", "text-xs text-muted");
-export const RoomCardPricing = tw("div", "text-right");
-export const RoomCardPrice = tw("p", "text-sm font-semibold text-brand");
+export const RoomCardPricing = tw("div", "flex shrink-0 flex-col items-end gap-0.5 text-right");
+export const RoomCardOldPriceRow = tw("div", "flex items-center gap-1.5");
+export const RoomCardOldPrice = tw("span", "text-xs font-medium text-muted line-through tabular-nums");
+export const RoomCardDiscountBadge = tw(Badge, "px-2 py-0.5 text-[10px] font-bold tracking-wide uppercase");
+export const RoomCardPrice = tw("p", "text-base font-bold text-brand-deep tabular-nums");
+export const RoomCardBoardRates = tw("p", "text-[11px] font-medium whitespace-nowrap text-muted tabular-nums");
 export const InactiveBadge = tw(Badge, "mt-1 px-3 py-0.5 text-sm font-normal");
 export const RoomCardTimes = tw("p", "text-xs text-muted");
 export const RoomAmenityList = tw("ul", "flex flex-wrap gap-1.5");
@@ -25,6 +29,21 @@ export const RoomCardActions = tw("div", "mt-auto flex gap-2");
 export const RoomFormCard = tw(Card, "max-w-4xl");
 export const RoomFormRoot = tw("form", "flex flex-col gap-5");
 export const RoomFormGrid = tw("div", "grid gap-4 @xl:grid-cols-2");
+export const DiscountPreviewField = tw("label", "flex flex-col gap-1.5 text-sm font-semibold");
+export const DiscountPreviewBox = tw(
+  "div",
+  "relative flex h-12 w-full items-center justify-between gap-2 rounded-xl border border-line bg-brand-soft/35 px-3.5",
+);
+export const DiscountPreviewInput = tw(
+  "input",
+  "w-full cursor-not-allowed bg-transparent text-base font-bold text-brand-deep tabular-nums outline-none",
+);
+export const DiscountPreviewBadge = tw(
+  Badge,
+  "shrink-0 px-2.5 py-1 text-xs font-bold tracking-wide whitespace-nowrap uppercase",
+);
+export const DiscountFieldError = tw("span", "text-[13px] font-normal text-danger-ink");
+export const DiscountFieldHint = tw("span", "text-[13px] font-normal text-muted");
 export const RoomTimesNotice = tw(StatusNotice, "@xl:col-span-2");
 export const RoomFormActions = tw("div", "flex gap-3");
 export const RoomSaveButton = tw(Button, "@xl:w-auto");

@@ -31,6 +31,7 @@ export type BookingData = {
   roomNumber: string;
   roomName: string;
   roomType: string;
+  mealPlan: string;
   checkIn: string;
   checkOut: string;
   nights: number;
