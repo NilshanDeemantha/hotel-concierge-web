@@ -31,6 +31,8 @@ export function RoomForm({
   saving,
   uploadingCount,
   onPatch,
+  onSelectType,
+  onApplyDefaults,
   onToggleAmenity,
   onAddPhotos,
   onRemovePhoto,
@@ -66,7 +68,7 @@ export function RoomForm({
             label={ROOMS_TEXT.type}
             value={room.type}
             options={ROOM_TYPE_OPTIONS}
-            onChange={(type) => onPatch({ type })}
+            onChange={(type) => onSelectType(type, !isExisting)}
           />
           <TextField
             label={ROOMS_TEXT.price}
@@ -97,7 +99,12 @@ export function RoomForm({
           </RoomTimesNotice>
         </RoomFormGrid>
 
-        <RoomAmenitiesField room={room} onToggle={onToggleAmenity} />
+        <RoomAmenitiesField
+          room={room}
+          isExisting={isExisting}
+          onToggle={onToggleAmenity}
+          onApplyDefaults={onApplyDefaults}
+        />
 
         <RoomPhotosField
           room={room}

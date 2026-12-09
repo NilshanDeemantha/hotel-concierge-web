@@ -33,6 +33,23 @@ export const ICON_PATHS = {
   lighthouse: ["M9 21l1.5-13h3L15 21zM10 8l2-4 2 4M5 21h14M12 4V2M8 3L6 2M16 3l2-1"],
   surf: ["M3 19c4 0 6-2 6-6 0-3-2-5-5-6 6-2 13 2 13 9 0 2-1 3-3 3H3z"],
   cooking: ["M7 11a4 4 0 1 1 2-7 4 4 0 0 1 6 0 4 4 0 1 1 2 7v8H7zM7 16h10"],
+  bed: ["M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M5 10V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"],
+  users: [
+    "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+    "M9 7a4 4 0 1 0 0-0.01",
+    "M22 21v-2a4 4 0 0 0-3-3.87",
+    "M16 3.13a4 4 0 0 1 0 7.75",
+  ],
+  sparkles: [
+    "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z",
+    "M19 3l.7 1.8L21.5 5.5l-1.8.7L19 8l-.7-1.8-1.8-.7 1.8-.7L19 3z",
+  ],
+  check: ["M5 13l4 4L19 7"],
+  expand: ["M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"],
+  shield: ["M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z", "M9.5 12.5l1.8 1.8 3.7-4.3"],
+  chevronDown: ["M6 9l6 6 6-6"],
+  grid: ["M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"],
+  columns: ["M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 9h18M9 9v12"],
 } as const;
 
 export type IconName = keyof typeof ICON_PATHS;

@@ -1,4 +1,7 @@
-import type { ROOMS } from "@/content/home";
+import type { RoomShowcaseItem } from "@/content/home";
 
-export type Room = (typeof ROOMS)[number];
-export type RoomCardProps = { room: Room };
+export type Room = RoomShowcaseItem;
+export type RoomCardProps = {
+  room: RoomShowcaseItem;
+  onOpenDetails: (room: RoomShowcaseItem) => void;
+};

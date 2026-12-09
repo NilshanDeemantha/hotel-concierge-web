@@ -2,7 +2,7 @@ import { useCallback, useState, type ChangeEvent } from "react";
 import { toast } from "react-toastify";
 import { ROOMS_TEXT } from "@/content/admin/rooms";
 import type { Room } from "@/models/Room";
-import type { Amenity, RoomData } from "@/types/room";
+import type { Amenity, RoomData, RoomType } from "@/types/room";
 import { ServerError } from "@/utils/errors";
 
 /** Encapsulates room create/edit form state, photo uploads, validation, and Firestore persistence. */
@@ -16,6 +16,14 @@ export function useRoomEditor() {
 
   const patchRoom = useCallback((change: Partial<RoomData>) => {
     setEditing((room) => room?.with(change));
+  }, []);
+
+  const selectRoomType = useCallback((type: RoomType, applyDefaults: boolean) => {
+    setEditing((room) => room?.withType(type, applyDefaults));
+  }, []);
+
+  const applyDefaultAmenities = useCallback(() => {
+    setEditing((room) => room?.withDefaultAmenities());
   }, []);
 
   const toggleAmenity = useCallback((amenity: Amenity, enabled: boolean) => {
@@ -74,6 +82,8 @@ export function useRoomEditor() {
     openEditor,
     closeEditor,
     patchRoom,
+    selectRoomType,
+    applyDefaultAmenities,
     toggleAmenity,
     addPhotos,
     removePhoto,

@@ -1,6 +1,7 @@
 export type FilterOption<Value extends string = string> = {
   value: Value;
   label: string;
+  count?: number;
 };
 
 export type FilterPillsProps<Value extends string = string> = {

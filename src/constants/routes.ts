@@ -18,6 +18,7 @@ export const ADMIN_PATHS = {
 export const SECTION_IDS = {
   gallery: "gallery",
   rooms: "rooms",
+  dining: "dining",
   concierge: "concierge",
   experiences: "experiences",
   contact: "contact",

@@ -10,6 +10,7 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { label: "Rooms", href: `/#${SECTION_IDS.rooms}` },
+  { label: "Dining", href: `/#${SECTION_IDS.dining}` },
   { label: "Xenia", href: `/#${SECTION_IDS.concierge}` },
   { label: "Experiences", href: `/#${SECTION_IDS.experiences}` },
   { label: "Contact", href: `/#${SECTION_IDS.contact}` },
@@ -18,6 +19,7 @@ export const NAV_LINKS = [
 export const HEADER_TEXT = {
   mainNavLabel: "Main",
   accountNavLabel: "Account",
+  mobileMenuToggle: "Toggle navigation menu",
   login: "Log in",
   signOut: "Sign out",
 } as const;

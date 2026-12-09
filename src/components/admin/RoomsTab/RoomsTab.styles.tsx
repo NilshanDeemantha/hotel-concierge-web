@@ -22,16 +22,31 @@ export const RoomAmenityBadge = tw(Badge, "font-normal");
 export const RoomNoticeBox = tw("p", "rounded-lg bg-bg px-2.5 py-1.5 text-xs text-muted");
 export const RoomCardActions = tw("div", "mt-auto flex gap-2");
 
-export const RoomFormCard = tw(Card, "max-w-2xl");
-export const RoomFormRoot = tw("form", "flex flex-col gap-4");
+export const RoomFormCard = tw(Card, "max-w-4xl");
+export const RoomFormRoot = tw("form", "flex flex-col gap-5");
 export const RoomFormGrid = tw("div", "grid gap-4 @xl:grid-cols-2");
 export const RoomTimesNotice = tw(StatusNotice, "@xl:col-span-2");
 export const RoomFormActions = tw("div", "flex gap-3");
 export const RoomSaveButton = tw(Button, "@xl:w-auto");
 
-export const RoomFieldset = tw("fieldset", "flex flex-col gap-2");
-export const RoomLegend = tw("legend", "mb-1 text-sm font-semibold");
-export const AmenitiesGrid = tw("div", "grid grid-cols-2 gap-2 @xl:grid-cols-3");
+export const RoomFieldset = tw("fieldset", "flex flex-col gap-3");
+export const AmenitiesHeaderBar = tw(
+  "div",
+  "flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-line bg-bg/70 p-4",
+);
+export const RoomLegend = tw("legend", "text-sm font-semibold text-ink");
+export const AmenitiesHint = tw("p", "mt-0.5 text-xs leading-relaxed text-muted");
+export const AmenitiesHeaderActions = tw("div", "flex flex-wrap items-center gap-2");
+export const AmenitiesGroupsList = tw("div", "grid gap-3 @2xl:grid-cols-2");
+export const AmenitiesGroupCard = tw(
+  "div",
+  "flex flex-col gap-2.5 rounded-2xl border border-line/90 bg-bg/45 p-3.5",
+);
+export const AmenitiesGroupTitle = tw(
+  "p",
+  "flex items-center justify-between border-b border-line/80 pb-2 text-xs font-bold tracking-wider text-brand uppercase",
+);
+export const AmenitiesGroupGrid = tw("div", "grid grid-cols-1 gap-1.5 @md:grid-cols-2");
 
 export const PhotoThumbsGrid = tw("ul", "grid grid-cols-4 gap-2 @xl:grid-cols-6");
 export const PhotoThumbItem = tw("li", "relative");

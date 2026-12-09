@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import type { FormEvent } from "react";
+import { useChat } from "@/components/chat/ChatContext";
 import { Icon } from "@/components/ui/Icon";
 import { CHAT_LIMITS } from "@/constants/domain";
 import { CHAT_TEXT } from "@/content/chat";
@@ -14,13 +15,13 @@ import {
 import type { ChatPanelComposerProps } from "./ChatPanel.types";
 
 export function ChatPanelComposer({ sending, onSend }: ChatPanelComposerProps) {
-  const [text, setText] = useState("");
-  const empty = !text.trim();
+  const { draft, setDraft } = useChat();
+  const empty = !draft.trim();
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     if (empty || sending) return;
-    if (await onSend(text.trim())) setText("");
+    if (await onSend(draft.trim())) setDraft("");
   }
 
   return (
@@ -30,9 +31,9 @@ export function ChatPanelComposer({ sending, onSend }: ChatPanelComposerProps) {
           type="text"
           aria-label={CHAT_TEXT.messageLabel}
           placeholder={CHAT_TEXT.messagePlaceholder}
-          value={text}
+          value={draft}
           maxLength={CHAT_LIMITS.maxMessageChars}
-          onChange={(event) => setText(event.target.value)}
+          onChange={(event) => setDraft(event.target.value)}
         />
         <ComposerSendButton type="submit" aria-label={CHAT_TEXT.send} disabled={empty || sending}>
           <Icon name="arrowRight" />

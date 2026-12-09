@@ -1,6 +1,6 @@
 "use client";
 
-import { FilterGroup, FilterPillButton } from "./FilterPills.styles";
+import { FilterGroup, FilterPillButton, FilterPillCount } from "./FilterPills.styles";
 import type { FilterPillsProps } from "./FilterPills.types";
 
 /** Accessible single-select filter pill group used across list screens. */
@@ -22,7 +22,8 @@ export function FilterPills<Value extends string = string>({
             $active={active}
             onClick={() => onChange(option.value)}
           >
-            {option.label}
+            <span>{option.label}</span>
+            {option.count !== undefined ? <FilterPillCount $active={active}>{option.count}</FilterPillCount> : null}
           </FilterPillButton>
         );
       })}

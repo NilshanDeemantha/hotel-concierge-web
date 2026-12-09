@@ -32,4 +32,7 @@ export type ChatState = {
   user: User | null | undefined;
   open: boolean;
   setOpen: (open: boolean) => void;
+  draft: string;
+  setDraft: (draft: string) => void;
+  openWithPrompt: (prompt: string) => void;
 };

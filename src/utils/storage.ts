@@ -25,3 +25,11 @@ export function rememberChatState(value: "open" | "closed" | null): void {
 export function wasChatClosed(): boolean {
   return readSessionItem(STORAGE_KEYS.chatPanel) === "closed";
 }
+
+export function rememberChatDraft(draft: string | null): void {
+  writeSessionItem(STORAGE_KEYS.chatDraft, draft && draft.trim() ? draft : null);
+}
+
+export function readChatDraft(): string {
+  return readSessionItem(STORAGE_KEYS.chatDraft) ?? "";
+}
