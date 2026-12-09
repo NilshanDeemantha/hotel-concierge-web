@@ -25,5 +25,6 @@ export const CHAT_TEXT = {
   messageLabel: "Type your message",
   messagePlaceholder: "Write to Xenia",
   send: "Send",
+  staffUnavailable: "Xenia guest chat is not available for internal staff accounts.",
   disclaimer: "Xenia is an AI and can make mistakes. Demo data only.",
 } as const;

@@ -25,7 +25,19 @@ export const ADMIN_TEXT = {
     conversations: "Monitor live guest chats, step in when Xenia escalates, or hand threads back anytime.",
     bookings: "Track confirmed, completed, pending, and cancelled stays with date range filtering.",
     payments: "Review received revenue, completed & upcoming stay payments, pending links, and Stripe refunds.",
-    dining: "Review à la carte room-service and seafront restaurant orders as they arrive.",
+    dining: "Track prep start times, start kitchen preparation once the change window passes, and mark meals completed.",
     rooms: "Manage room rates, discounts, Half Board & Full Board add-ons, head counts, photos, and availability.",
   },
+} as const;
+
+export const RESTAURANT_TEXT = {
+  pageTitle: "Restaurant Kitchen",
+  consoleBadge: "Restaurant Kitchen",
+  sectionTitle: "Dining Orders",
+  sectionDescription:
+    "Monitor incoming guest meal requests, start preparation once the guest change window closes, and complete orders once served.",
+  permissionDenied: "This account does not have restaurant kitchen access. Ask an admin to grant the restaurant role.",
+  adminConsole: "Admin console",
+  openRestaurantPortal: "Open Restaurant Kitchen",
+  navLabel: "Restaurant navigation",
 } as const;

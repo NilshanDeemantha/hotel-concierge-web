@@ -25,6 +25,9 @@ export const HEADER_TEXT = {
   adminPanel: "Admin panel",
   adminShort: "Admin",
   backToAdmin: "Back to Admin panel",
+  restaurantPanel: "Restaurant",
+  restaurantShort: "Kitchen",
+  backToRestaurant: "Back to Restaurant",
 } as const;
 
 // Placeholder details for a fictional hotel: the phone number and email are not real.

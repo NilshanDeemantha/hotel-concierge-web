@@ -22,7 +22,8 @@ import {
 
 /** Responsive dropdown navigation drawer for mobile and narrow screens. */
 export function MobileNav() {
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin, isRestaurant } = useAuth();
+  const hasPortal = isAdmin === true || isRestaurant === true;
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
@@ -64,6 +65,14 @@ export function MobileNav() {
                 </MobileAdminBannerLeft>
                 <Icon name="arrowRight" size={16} strokeWidth={2.2} />
               </MobileAdminBannerLink>
+            ) : isRestaurant === true ? (
+              <MobileAdminBannerLink href={ROUTES.restaurant} onClick={() => setOpen(false)}>
+                <MobileAdminBannerLeft>
+                  <Icon name="dining" size={17} strokeWidth={2.2} />
+                  <span>{HEADER_TEXT.backToRestaurant}</span>
+                </MobileAdminBannerLeft>
+                <Icon name="arrowRight" size={16} strokeWidth={2.2} />
+              </MobileAdminBannerLink>
             ) : null}
             <MobileNavList>
               {NAV_LINKS.map((link) => (
@@ -77,7 +86,7 @@ export function MobileNav() {
                 </li>
               ))}
             </MobileNavList>
-            {user && isAdmin === true ? (
+            {user && hasPortal ? (
               <>
                 <MobileNavDivider />
                 <MobileSignOutButton

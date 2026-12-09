@@ -16,7 +16,8 @@ import {
 } from "./SiteHeader.styles";
 
 export function AccountNav() {
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin, isRestaurant } = useAuth();
+  const hasPortal = isAdmin === true || isRestaurant === true;
 
   return (
     // Empty while checking so "Log in" never flashes for a signed-in visitor.
@@ -30,12 +31,18 @@ export function AccountNav() {
               <AdminLabelFull>{HEADER_TEXT.adminPanel}</AdminLabelFull>
               <AdminLabelShort>{HEADER_TEXT.adminShort}</AdminLabelShort>
             </AdminPanelLink>
+          ) : isRestaurant === true ? (
+            <AdminPanelLink href={ROUTES.restaurant} aria-label={HEADER_TEXT.backToRestaurant}>
+              <Icon name="dining" size={15} strokeWidth={2.2} />
+              <AdminLabelFull>{HEADER_TEXT.restaurantPanel}</AdminLabelFull>
+              <AdminLabelShort>{HEADER_TEXT.restaurantShort}</AdminLabelShort>
+            </AdminPanelLink>
           ) : null}
           <AccountUserLabel>{user.displayName ?? user.email}</AccountUserLabel>
           <Button
             variant="outline"
             size="sm"
-            className={isAdmin === true ? "hidden whitespace-nowrap @lg:inline-flex" : "whitespace-nowrap"}
+            className={hasPortal ? "hidden whitespace-nowrap @lg:inline-flex" : "whitespace-nowrap"}
             onClick={() => void signOutUser()}
           >
             {HEADER_TEXT.signOut}
