@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AdminStatCard, AdminStatePanel, AdminStatsGrid } from "@/components/admin/AdminPrimitives";
+import { AdminStatePanel } from "@/components/admin/AdminPrimitives";
 import { LoadError } from "@/components/admin/LoadError";
 import { ADMIN_TEXT } from "@/content/admin/common";
 import { CONVERSATIONS_TEXT } from "@/content/admin/conversations";
@@ -22,57 +22,51 @@ export function ConversationsTab() {
     draft,
     sending,
     handingBack,
+    archiving,
     setSelectedId,
     clearSelection,
     setDraft,
     sendReply,
     handBack,
+    toggleArchive,
   } = useConversationThread();
-  const [filter, setFilter] = useState<ConversationFilter>("all");
+  const [filter, setFilter] = useState<ConversationFilter>("active");
   const [search, setSearch] = useState("");
 
   if (list.error) return <LoadError message={list.error} onRetry={list.retry} />;
   if (!list.data) return <AdminStatePanel icon="chat" role="status" message={ADMIN_TEXT.loading} />;
   if (list.data.length === 0) return <AdminStatePanel icon="chat" message={CONVERSATIONS_TEXT.empty} />;
 
-  const waitingCount = list.data.filter((item) => item.needsAdmin).length;
-  const xeniaHandledCount = list.data.length - waitingCount;
+  const activeCount = list.data.filter((item) => !item.archived).length;
+  const archivedCount = list.data.length - activeCount;
+  const waitingCount = list.data.filter((item) => !item.archived && item.needsAdmin).length;
+  const counts = {
+    needs_reply: waitingCount,
+    active: activeCount,
+    all: list.data.length,
+    archive: archivedCount,
+  };
+
   const query = search.trim().toLowerCase();
 
   const filteredConversations = list.data.filter((conversation) => {
-    if (filter === "waiting" && !conversation.needsAdmin) return false;
+    if (filter === "needs_reply" && (conversation.archived || !conversation.needsAdmin)) return false;
+    if (filter === "active" && conversation.archived) return false;
+    if (filter === "archive" && !conversation.archived) return false;
     if (!query) return true;
     const guest = (guestNames[conversation.uid] ?? "").toLowerCase();
-    const reason = (conversation.escalationReason ?? "").toLowerCase();
-    return guest.includes(query) || reason.includes(query);
+    return guest.includes(query);
   });
 
   return (
     <ConversationsStack>
-      <AdminStatsGrid $columns={3}>
-        <AdminStatCard icon="chat" value={list.data.length} label={CONVERSATIONS_TEXT.statTotal} tone="brand" />
-        <AdminStatCard
-          icon="bell"
-          value={waitingCount}
-          label={CONVERSATIONS_TEXT.statWaiting}
-          tone={waitingCount > 0 ? "danger" : "ok"}
-        />
-        <AdminStatCard
-          icon="sparkles"
-          value={xeniaHandledCount}
-          label={CONVERSATIONS_TEXT.statHandledByXenia}
-          tone="ok"
-        />
-      </AdminStatsGrid>
-
       <SplitShell>
         <ConversationList
           conversations={filteredConversations}
           guestNames={guestNames}
           selectedId={selectedId}
           filter={filter}
-          waitingCount={waitingCount}
-          totalCount={list.data.length}
+          counts={counts}
           search={search}
           onFilterChange={setFilter}
           onSearchChange={setSearch}
@@ -85,10 +79,12 @@ export function ConversationsTab() {
           draft={draft}
           sending={sending}
           handingBack={handingBack}
+          archiving={archiving}
           onBack={clearSelection}
           onDraftChange={setDraft}
           onSend={sendReply}
           onHandBack={handBack}
+          onToggleArchive={toggleArchive}
         />
       </SplitShell>
     </ConversationsStack>

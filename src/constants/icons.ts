@@ -61,6 +61,11 @@ export const ICON_PATHS = {
     "M9 9h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z",
     "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1",
   ],
+  archive: [
+    "M3 4h18v4H3z",
+    "M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8",
+    "M10 12h4",
+  ],
 } as const;
 
 export type IconName = keyof typeof ICON_PATHS;

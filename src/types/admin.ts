@@ -103,6 +103,10 @@ export type ConversationData = {
   /** Summary of what the guest wants, written by Xenia for staff. */
   escalationReason: string;
   escalatedAt: Date | null;
+  /** True when archived manually by staff or automatically 2 days after check-out. */
+  archived: boolean;
+  archivedAt: Date | null;
+  archivedReason: string;
 };
 
 export type MessageData = {
