@@ -1,51 +1,102 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
+import { AdminStatePanel } from "@/components/admin/AdminPrimitives";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
-import { StatusNotice } from "@/components/ui/StatusNotice";
 import { ADMIN_HEADER_SLOT_ID } from "@/constants/domain";
 import { ADMIN_PATHS, ROUTES } from "@/constants/routes";
-import { ADMIN_TEXT } from "@/content/admin/common";
+import { ADMIN_TEXT, RESTAURANT_TEXT } from "@/content/admin/common";
 import { useAuth } from "@/providers/AuthProvider";
-import { PageTitle } from "@/styles/elements";
+import { getButtonClassName } from "@/styles/primitives";
 import type { AdminSection } from "@/types/admin";
-import { AdminAccessFallback, AdminHeaderBar, AdminMain, AdminShell } from "./AdminDashboard.styles";
+import {
+  AdminAccessFallback,
+  AdminHeaderCard,
+  AdminHeaderEyebrow,
+  AdminHeaderMeta,
+  AdminHeaderSlot,
+  AdminHeaderSubtitle,
+  AdminHeaderTitle,
+  AdminMain,
+  AdminShell,
+} from "./AdminDashboard.styles";
 
 const sectionOf = (pathname: string): AdminSection =>
   (Object.keys(ADMIN_PATHS) as AdminSection[]).find((key) => pathname.startsWith(ADMIN_PATHS[key])) ??
   "conversations";
 
-/** Persistent admin shell: verifies admin claim, renders sidebar navigation, and hosts section content. */
+function AdminAmbientBackdrop() {
+  return (
+    <div className="coastal-ambient-bg" aria-hidden="true">
+      <div className="coastal-orb coastal-orb-teal" />
+      <div className="coastal-orb coastal-orb-gold" />
+      <div className="coastal-orb coastal-orb-lagoon" />
+      <div className="coastal-orb coastal-orb-coral" />
+    </div>
+  );
+}
+
+/** Persistent Liquid Glass admin shell: verifies admin claim, renders navigation rail, and hosts section content. */
 export function AdminDashboard({ children }: { children: ReactNode }) {
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin, isRestaurant } = useAuth();
   const router = useRouter();
   const section = sectionOf(usePathname());
 
   // Cosmetic redirect only: Firestore rules and backend endpoints enforce the admin claim server-side.
   useEffect(() => {
     if (isAdmin === false && !user) router.replace(ROUTES.login);
-  }, [isAdmin, user, router]);
+    else if (isAdmin === false && isRestaurant === true) router.replace(ROUTES.restaurant);
+  }, [isAdmin, isRestaurant, user, router]);
 
   // Mount section queries only after admin claim is confirmed.
   if (!isAdmin) {
+    const denied = isAdmin === false && isRestaurant === false && Boolean(user);
     return (
-      <AdminAccessFallback>
-        <StatusNotice>{isAdmin === false && user ? ADMIN_TEXT.permissionDenied : ADMIN_TEXT.checking}</StatusNotice>
-      </AdminAccessFallback>
+      <>
+        <AdminAmbientBackdrop />
+        <AdminAccessFallback>
+          <AdminStatePanel
+            icon={denied ? "shield" : "sparkles"}
+            role={denied ? "alert" : "status"}
+            message={denied ? ADMIN_TEXT.permissionDenied : ADMIN_TEXT.checking}
+            action={
+              denied ? (
+                <Link href={ROUTES.home} className={getButtonClassName({ variant: "outline", size: "sm" })}>
+                  {ADMIN_TEXT.viewLiveSite}
+                </Link>
+              ) : isRestaurant === true ? (
+                <Link href={ROUTES.restaurant} className={getButtonClassName({ variant: "primary", size: "sm" })}>
+                  {RESTAURANT_TEXT.openRestaurantPortal}
+                </Link>
+              ) : undefined
+            }
+          />
+        </AdminAccessFallback>
+      </>
     );
   }
 
   return (
-    <AdminShell>
-      <AdminSidebar section={section} />
-      <AdminMain>
-        <AdminHeaderBar>
-          <PageTitle>{ADMIN_TEXT.sections[section]}</PageTitle>
-          <div id={ADMIN_HEADER_SLOT_ID} />
-        </AdminHeaderBar>
-        {children}
-      </AdminMain>
-    </AdminShell>
+    <>
+      <AdminAmbientBackdrop />
+      <AdminShell>
+        <AdminSidebar section={section} />
+        <AdminMain>
+          <AdminHeaderCard>
+            <AdminHeaderMeta>
+              <AdminHeaderEyebrow>
+                {ADMIN_TEXT.title} · {ADMIN_TEXT.consoleBadge}
+              </AdminHeaderEyebrow>
+              <AdminHeaderTitle>{ADMIN_TEXT.sections[section]}</AdminHeaderTitle>
+              <AdminHeaderSubtitle>{ADMIN_TEXT.sectionDescriptions[section]}</AdminHeaderSubtitle>
+            </AdminHeaderMeta>
+            <AdminHeaderSlot id={ADMIN_HEADER_SLOT_ID} />
+          </AdminHeaderCard>
+          {children}
+        </AdminMain>
+      </AdminShell>
+    </>
   );
 }

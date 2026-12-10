@@ -9,9 +9,16 @@ export type RegisterDetails = {
   password: string;
 };
 
+export type StaffClaims = {
+  isAdmin: boolean;
+  isRestaurant: boolean;
+};
+
 export type AuthState = {
   /** undefined while Firebase Auth is initializing, null when signed out. */
   user: User | null | undefined;
   /** undefined while the admin claim is being checked, false when signed out or non-admin. */
   isAdmin: boolean | undefined;
+  /** undefined while the restaurant claim is being checked, false when signed out or non-restaurant. */
+  isRestaurant: boolean | undefined;
 };

@@ -2,16 +2,19 @@ export const ROUTES = {
   home: "/",
   login: "/login",
   signup: "/signup",
-  // Where an admin lands. /a itself only redirects here.
-  admin: "/a/conversation",
+  // Where an admin lands. /adm itself only redirects here.
+  admin: "/adm/conversation",
+  // Dedicated kitchen & dining portal for restaurant staff.
+  restaurant: "/rst",
 } as const;
 
 /** One page per admin menu item. A new section is its page, an entry here, and its label in ADMIN_TEXT.sections. */
 export const ADMIN_PATHS = {
-  conversations: "/a/conversation",
-  bookings: "/a/bookings",
-  dining: "/a/dining",
-  rooms: "/a/rooms",
+  conversations: "/adm/conversation",
+  bookings: "/adm/bookings",
+  payments: "/adm/payments",
+  dining: "/adm/dining",
+  rooms: "/adm/rooms",
 } as const;
 
 /** Anchor ids of the home page sections, shared by the sections and the header links. */

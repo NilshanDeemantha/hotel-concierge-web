@@ -1,6 +1,6 @@
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut, type Unsubscribe, type User } from "firebase/auth";
 import { auth } from "@/lib/firebase";
-import type { RegisterDetails } from "@/types/auth";
+import type { RegisterDetails, StaffClaims } from "@/types/auth";
 import { apiPost } from "./http.service";
 
 /** Creates a user account and guest profile via the backend API. */
@@ -24,12 +24,20 @@ export function subscribeToAuthState(callback: (user: User | null) => void): Uns
   return onAuthStateChanged(auth, callback);
 }
 
-/** Checks whether the user's ID token carries the `admin` custom claim. */
-export async function resolveAdminClaim(user: User, forceRefresh = false): Promise<boolean> {
+/** Reads both `admin` and `restaurant` custom claims from the user's Firebase ID token. */
+export async function resolveStaffClaims(user: User, forceRefresh = false): Promise<StaffClaims> {
   try {
     const tokenResult = await user.getIdTokenResult(forceRefresh);
-    return tokenResult.claims.admin === true;
+    return {
+      isAdmin: tokenResult.claims.admin === true,
+      isRestaurant: tokenResult.claims.restaurant === true,
+    };
   } catch {
-    return false;
+    return { isAdmin: false, isRestaurant: false };
   }
+}
+
+/** Checks whether the user's ID token carries the `admin` custom claim. */
+export async function resolveAdminClaim(user: User, forceRefresh = false): Promise<boolean> {
+  return (await resolveStaffClaims(user, forceRefresh)).isAdmin;
 }

@@ -1,14 +1,23 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { ROUTES } from "@/constants/routes";
 import { HEADER_TEXT } from "@/content/site";
-import { useAuthUser } from "@/hooks/useAuthUser";
+import { useAuth } from "@/providers/AuthProvider";
 import { signOutUser } from "@/services/auth.service";
-import { AccountNavBar, AccountUserLabel, LoginLinkButton } from "./SiteHeader.styles";
+import {
+  AccountNavBar,
+  AccountUserLabel,
+  AdminLabelFull,
+  AdminLabelShort,
+  AdminPanelLink,
+  LoginLinkButton,
+} from "./SiteHeader.styles";
 
 export function AccountNav() {
-  const user = useAuthUser();
+  const { user, isAdmin, isRestaurant } = useAuth();
+  const hasPortal = isAdmin === true || isRestaurant === true;
 
   return (
     // Empty while checking so "Log in" never flashes for a signed-in visitor.
@@ -16,8 +25,26 @@ export function AccountNav() {
       {user === null ? <LoginLinkButton href={ROUTES.login}>{HEADER_TEXT.login}</LoginLinkButton> : null}
       {user ? (
         <>
+          {isAdmin === true ? (
+            <AdminPanelLink href={ROUTES.admin} aria-label={HEADER_TEXT.backToAdmin}>
+              <Icon name="shield" size={15} strokeWidth={2.2} />
+              <AdminLabelFull>{HEADER_TEXT.adminPanel}</AdminLabelFull>
+              <AdminLabelShort>{HEADER_TEXT.adminShort}</AdminLabelShort>
+            </AdminPanelLink>
+          ) : isRestaurant === true ? (
+            <AdminPanelLink href={ROUTES.restaurant} aria-label={HEADER_TEXT.backToRestaurant}>
+              <Icon name="dining" size={15} strokeWidth={2.2} />
+              <AdminLabelFull>{HEADER_TEXT.restaurantPanel}</AdminLabelFull>
+              <AdminLabelShort>{HEADER_TEXT.restaurantShort}</AdminLabelShort>
+            </AdminPanelLink>
+          ) : null}
           <AccountUserLabel>{user.displayName ?? user.email}</AccountUserLabel>
-          <Button variant="outline" size="sm" onClick={() => void signOutUser()}>
+          <Button
+            variant="outline"
+            size="sm"
+            className={hasPortal ? "hidden whitespace-nowrap @lg:inline-flex" : "whitespace-nowrap"}
+            onClick={() => void signOutUser()}
+          >
             {HEADER_TEXT.signOut}
           </Button>
         </>

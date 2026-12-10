@@ -31,6 +31,7 @@ export type BookingData = {
   roomNumber: string;
   roomName: string;
   roomType: string;
+  mealPlan: string;
   checkIn: string;
   checkOut: string;
   nights: number;
@@ -44,10 +45,31 @@ export type BookingData = {
   createdAt: Date | null;
 };
 
+export type PaymentData = {
+  id: string;
+  bookingId: string;
+  uid: string;
+  reference: string;
+  status: string;
+  amountLKR: number;
+  amountPaidLKR: number;
+  refundedLKR: number;
+  currency: string;
+  customerEmail: string;
+  paymentMethodTypes: string[];
+  paymentIntentId: string;
+  refundId: string;
+  expiresAt: Date | null;
+  paidAt: Date | null;
+  refundedAt: Date | null;
+  createdAt: Date | null;
+};
+
 export type DiningItem = {
   name: string;
   course: string;
   priceLKR: number;
+  prepMinutes: number;
   specialRequest: string;
 };
 
@@ -62,6 +84,12 @@ export type DiningRequestData = {
   service: string;
   items: DiningItem[];
   totalLKR: number;
+  prepMinutes: number;
+  changeWindowMinutes: number;
+  requestedFor: Date | null;
+  prepStartAt: Date | null;
+  prepStartedAt: Date | null;
+  servedAt: Date | null;
   createdAt: Date | null;
 };
 

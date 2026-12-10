@@ -2,15 +2,37 @@ import { formatCurrency } from "@/utils/format";
 
 export const BOOKINGS_TEXT = {
   empty: "No bookings yet.",
-  emptyFilter: "No bookings with this status.",
+  emptyFilter: "No bookings match your current filters.",
   filterLabel: "Filter by status",
+  dateFilterLabel: "Stay dates",
+  searchPlaceholder: "Search ref, guest, or room…",
+  searchLabel: "Search bookings",
+  statTotal: "Total bookings",
+  statConfirmed: "Upcoming confirmed",
+  statCompleted: "Completed stays",
+  statPending: "Awaiting payment",
+  totalLabel: "Stay total",
   all: "All",
   statuses: {
-    payment_pending: "Awaiting payment",
     confirmed: "Confirmed",
+    completed: "Completed",
+    payment_pending: "Awaiting payment",
     cancelled: "Cancelled",
   } as Record<string, string>,
-  room: (number: string, name: string) => `Room ${number}${name ? ` · ${name}` : ""}`,
+  completedStayNote: (checkOut: string) => `Stay completed on ${checkOut}`,
+  room: (number: string, name: string, mealPlan?: string) => {
+    const label = mealPlan ? BOOKINGS_TEXT.mealPlans[mealPlan] ?? mealPlan : "";
+    const roomPart =
+      name && name.trim().toLowerCase() !== `room ${number}`.toLowerCase()
+        ? `Room ${number} · ${name}`
+        : `Room ${number}`;
+    return label ? `${roomPart} · ${label}` : roomPart;
+  },
+  mealPlans: {
+    BB: "Bed & Breakfast",
+    HB: "Half Board",
+    FB: "Full Board",
+  } as Record<string, string>,
   stay: (checkIn: string, checkOut: string, nights: number) =>
     `${checkIn} → ${checkOut} · ${nights} ${nights === 1 ? "night" : "nights"}`,
   total: formatCurrency,

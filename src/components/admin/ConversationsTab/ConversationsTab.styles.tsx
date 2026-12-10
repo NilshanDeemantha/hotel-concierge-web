@@ -1,64 +1,137 @@
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { StatusNotice } from "@/components/ui/StatusNotice";
+import { getButtonClassName } from "@/styles/primitives";
 import { tw } from "@/styles/tw";
 import { cn } from "@/utils/cn";
 
+export const ConversationsStack = tw("div", "flex flex-col gap-4");
+
 export const SplitShell = tw(
   "div",
-  "grid h-[calc(100dvh-11rem)] overflow-hidden rounded-2xl border border-line bg-surface md:h-[calc(100dvh-6.5rem)] @4xl:grid-cols-[320px_1fr]",
+  "liquid-glass-strong liquid-glass-border-strong grid h-[calc(100dvh-17.5rem)] min-h-[520px] overflow-hidden rounded-[28px] @3xl:h-[calc(100dvh-15.5rem)] @4xl:grid-cols-[340px_1fr]",
 );
 
-export const ConversationListRoot = tw("ul", ({ $hiddenOnMobile }: { $hiddenOnMobile: boolean }) =>
-  cn("overflow-y-auto border-line @4xl:block @4xl:border-r", $hiddenOnMobile ? "hidden" : "block"),
+export const ListColumn = tw("div", ({ $hiddenOnMobile }: { $hiddenOnMobile: boolean }) =>
+  cn(
+    "relative z-10 min-h-0 flex-col border-brand/12 bg-white/35 @4xl:flex @4xl:border-r",
+    $hiddenOnMobile ? "hidden" : "flex",
+  ),
 );
+export const ListToolbar = tw("div", "flex flex-col gap-2.5 border-b border-brand/10 p-3.5");
+export const ListFilterRow = tw("div", "flex items-center gap-1.5");
+export const ListFilterButton = tw("button", ({ $active }: { $active: boolean }) =>
+  cn(
+    "inline-flex min-h-8 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-all",
+    $active
+      ? "liquid-glass-accent text-white"
+      : "border border-brand/12 bg-white/70 text-muted hover:bg-white hover:text-brand",
+  ),
+);
+export const ConversationListRoot = tw("ul", "flex flex-1 flex-col gap-1.5 overflow-y-auto p-2.5");
+export const ListEmptyNote = tw("p", "px-3 py-8 text-center text-sm text-muted");
 
 export const ListItemButton = tw("button", ({ $selected }: { $selected: boolean }) =>
-  cn("flex w-full items-center gap-3 px-4 py-3 text-left", $selected ? "bg-brand-soft" : "hover:bg-bg"),
+  cn(
+    "flex w-full items-start gap-3 rounded-2xl border px-3 py-3 text-left transition-all",
+    $selected
+      ? "border-brand/25 bg-brand-soft/85 shadow-xs"
+      : "border-transparent bg-white/45 hover:border-white/90 hover:bg-white/80",
+  ),
 );
+export const ListItemAvatarWrap = tw("span", "relative shrink-0");
 export const ListItemAvatar = tw(
   "span",
-  "grid size-12 shrink-0 place-items-center rounded-full bg-brand font-semibold text-white",
+  "grid size-11 place-items-center rounded-full bg-brand font-serif text-base font-semibold text-white uppercase shadow-xs",
+);
+export const ListItemAlertDot = tw(
+  "span",
+  "absolute -top-0.5 -right-0.5 size-3 rounded-full border-2 border-white bg-danger-solid",
 );
 export const ListItemMeta = tw("span", "min-w-0 flex-1");
-export const ListItemName = tw("span", "block truncate font-semibold");
-export const ListItemSubtext = tw("span", "block truncate text-sm text-muted");
-export const ListItemReason = tw("span", "block truncate text-sm font-semibold text-danger-ink");
-export const NeedsReplyBadge = tw(Badge, "shrink-0");
+export const ListItemTopRow = tw("span", "flex items-center justify-between gap-2");
+export const ListItemName = tw("span", "truncate text-sm font-semibold text-ink");
+export const ListItemSubtext = tw("span", "mt-0.5 block truncate text-xs text-muted tabular-nums");
+export const ListItemReason = tw(
+  "span",
+  "mt-1.5 block truncate rounded-lg bg-danger-soft px-2 py-0.5 text-xs font-semibold text-danger-ink",
+);
+export const NeedsReplyBadge = tw(Badge, "shrink-0 px-2 py-0.5 text-[10px] font-bold uppercase");
 
 export const ThreadSection = tw("section", ({ $visible }: { $visible: boolean }) =>
-  cn("min-h-0 flex-col @4xl:flex", $visible ? "flex" : "hidden"),
+  cn("relative z-10 min-h-0 flex-col bg-white/20 @4xl:flex", $visible ? "flex" : "hidden"),
 );
-export const ChooseThreadNotice = tw(StatusNotice, "m-auto mt-8");
-export const ThreadHeader = tw("header", "flex items-center gap-2 border-b border-line px-4 py-3 font-semibold");
-export const ThreadBackButton = tw("button", "text-xl @4xl:hidden");
+export const EmptyThreadShell = tw(
+  "div",
+  "m-auto flex max-w-sm flex-col items-center gap-3 px-6 py-10 text-center",
+);
+export const EmptyThreadIcon = tw(
+  "span",
+  "flex size-14 items-center justify-center rounded-3xl border border-white/85 bg-brand-soft/85 text-brand shadow-xs",
+);
+export const EmptyThreadText = tw("p", "text-sm leading-relaxed text-muted");
+
+export const ThreadHeader = tw(
+  "header",
+  "flex items-center justify-between gap-3 border-b border-brand/12 bg-white/60 px-4 py-3 backdrop-blur-sm",
+);
+export const ThreadHeaderLeft = tw("div", "flex min-w-0 items-center gap-2.5");
+export const ThreadBackButton = tw(
+  "button",
+  "liquid-glass-pill flex size-9 shrink-0 items-center justify-center rounded-full text-brand @4xl:hidden",
+);
+export const ThreadGuestAvatar = tw(
+  "span",
+  "grid size-9 shrink-0 place-items-center rounded-full bg-brand font-serif text-sm font-semibold text-white uppercase",
+);
+export const ThreadGuestName = tw("p", "truncate font-serif text-lg leading-tight font-semibold text-ink");
+export const ThreadGuestSub = tw("p", "text-xs text-muted tabular-nums");
 
 export const EscalationBannerRoot = tw(
   "div",
-  "flex flex-wrap items-center gap-3 border-b border-danger-border bg-danger-surface px-4 py-3 text-sm text-danger-dark",
+  "flex flex-wrap items-center gap-3 border-b border-danger-border bg-danger-surface/95 px-4 py-3 text-sm text-danger-dark",
+);
+export const EscalationIconBox = tw(
+  "span",
+  "flex size-9 shrink-0 items-center justify-center rounded-xl bg-danger/12 text-danger-ink",
 );
 export const EscalationText = tw("p", "min-w-0 flex-1");
 export const EscalationReason = tw("span", "font-semibold");
-export const EscalationHint = tw("span", "block");
-export const HandBackButton = tw(Button, "min-h-0 py-1.5");
+export const EscalationHint = tw("span", "mt-0.5 block text-xs text-danger-ink");
+export const HandBackButton = tw(Button, "min-h-9 shrink-0 px-3.5 text-xs");
 
-export const ThreadMessages = tw("div", "flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto p-4");
+export const ThreadMessages = tw("div", "flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-5");
 
 export const BubbleWrapper = tw("div", ({ $fromGuest }: { $fromGuest: boolean }) =>
-  cn("flex max-w-[75%] flex-col gap-1.5", $fromGuest ? "self-start" : "self-end"),
+  cn("flex max-w-[82%] flex-col gap-1 @xl:max-w-[74%]", $fromGuest ? "self-start" : "self-end"),
+);
+export const BubbleCaption = tw("span", ({ $fromGuest }: { $fromGuest: boolean }) =>
+  cn(
+    "inline-flex items-center gap-1 px-1 text-[11px] font-medium text-muted tabular-nums",
+    $fromGuest ? "self-start" : "self-end",
+  ),
 );
 
 const BUBBLE_TONES = {
-  guest: "bg-line",
-  staff: "bg-brand text-white",
-  assistant: "bg-brand-soft",
+  guest: "border border-brand/12 bg-white/90 text-ink shadow-xs rounded-tl-md",
+  staff: "liquid-glass-accent text-white rounded-tr-md",
+  assistant: "border border-brand/15 bg-brand-soft/90 text-ink shadow-xs rounded-tr-md",
 } as const;
 
 export const ThreadBubble = tw("div", ({ $tone }: { $tone: keyof typeof BUBBLE_TONES }) =>
-  cn("flex flex-col gap-2 whitespace-pre-wrap break-words rounded-2xl px-3 py-2", BUBBLE_TONES[$tone]),
+  cn("flex flex-col gap-2 whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-[14px] leading-relaxed", BUBBLE_TONES[$tone]),
 );
 
-export const StaffComposerForm = tw("form", "border-t border-line p-3");
-export const StaffComposerRow = tw("div", "flex gap-2");
-export const StaffComposerInput = tw("input", "min-w-0 flex-1 rounded-full border border-line bg-bg px-4 py-2");
-export const StaffComposerSubmit = tw("button", "rounded-full bg-brand px-5 font-semibold text-white disabled:opacity-50");
+export const StaffComposerForm = tw("form", "border-t border-brand/12 bg-white/65 p-3 backdrop-blur-sm");
+export const StaffComposerRow = tw("div", "flex items-center gap-2");
+export const StaffComposerInput = tw(
+  "input",
+  "h-11 min-w-0 flex-1 rounded-full border border-brand/18 bg-white/90 px-4 text-sm text-ink placeholder:text-muted/80 focus:border-brand focus:bg-white focus:outline-none",
+);
+export const StaffComposerSubmit = tw(
+  "button",
+  getButtonClassName({
+    variant: "primary",
+    size: "sm",
+    className: "liquid-glass-accent min-h-11 shrink-0 px-5 text-sm",
+  }),
+);

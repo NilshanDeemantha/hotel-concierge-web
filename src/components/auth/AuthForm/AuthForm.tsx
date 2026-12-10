@@ -28,20 +28,21 @@ import { useAuthForm } from "./useAuthForm";
 
 export function AuthForm({ mode }: AuthFormProps) {
   const copy = AUTH_COPY[mode];
-  const { user, isAdmin, values, setters, busy, handleSubmit } = useAuthForm(mode);
+  const { user, isAdmin, isRestaurant, values, setters, busy, handleSubmit } = useAuthForm(mode);
   const router = useRouter();
 
-  // Signed-in admins belong on the dashboard rather than the public auth form.
+  // Signed-in staff belong on their console rather than the public auth form.
   useEffect(() => {
     if (isAdmin) router.replace(ROUTES.admin);
-  }, [isAdmin, router]);
+    else if (isRestaurant) router.replace(ROUTES.restaurant);
+  }, [isAdmin, isRestaurant, router]);
 
   return (
     <AuthMain>
       <AuthColumn>
         <AuthContainer>
-          {/* Wait for admin resolution so an admin never sees the guest card flash before redirect. */}
-          {user && isAdmin === false ? <SignedInCard user={user} /> : null}
+          {/* Wait for staff role resolution so staff never see the guest card flash before redirect. */}
+          {user && isAdmin === false && isRestaurant === false ? <SignedInCard user={user} /> : null}
 
           {!user ? (
             <>

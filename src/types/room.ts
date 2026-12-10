@@ -10,6 +10,13 @@ export type RoomData = {
   type: RoomType;
   amenities: Amenity[];
   price: number;
+  discountPercent: number;
+  discountedPrice: number;
+  halfBoardMealPrice: number;
+  fullBoardMealPrice: number;
+  halfBoardPrice: number;
+  fullBoardPrice: number;
+  maxGuests: number;
   checkIn: string;
   checkOut: string;
   notice: string;
@@ -23,6 +30,10 @@ export type RoomValidationErrorCode =
   | "badNumber"
   | "badName"
   | "badPrice"
+  | "badDiscount"
+  | "badHalfBoardPrice"
+  | "badFullBoardPrice"
+  | "badMaxGuests"
   | "badTimes"
   | "badNotice"
   | "badFeatures"

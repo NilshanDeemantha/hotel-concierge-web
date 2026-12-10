@@ -1,7 +1,6 @@
-import type { RoomShowcaseItem } from "@/content/home";
+import type { Room } from "@/models/Room";
 
-export type Room = RoomShowcaseItem;
 export type RoomCardProps = {
-  room: RoomShowcaseItem;
-  onOpenDetails: (room: RoomShowcaseItem) => void;
+  room: Room;
+  onOpenDetails: (room: Room) => void;
 };

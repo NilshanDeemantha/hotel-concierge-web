@@ -76,15 +76,21 @@ export const InquirySummaryPill = tw(
 );
 export const InquiryGrid = tw(
   "div",
-  "relative z-20 mt-4 grid gap-3.5 @xl:grid-cols-2 @4xl:grid-cols-[1fr_1fr_1.25fr_auto_auto] @4xl:items-end",
+  "relative z-20 mt-4 grid grid-cols-1 gap-3.5 @xl:grid-cols-6 @xl:items-end @6xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)_auto_auto]",
 );
-export const InquiryField = tw("label", "flex flex-col gap-1.5 text-[11px] font-bold tracking-wider text-ink/80 uppercase");
+export const InquiryField = tw(
+  "label",
+  "flex min-w-0 flex-col gap-1.5 text-[11px] font-bold tracking-wider text-ink/80 uppercase @xl:col-span-3 @3xl:col-span-2 @6xl:col-span-1",
+);
 export const InquiryInput = tw(
   "input",
-  "h-12 w-full rounded-xl border border-brand/18 bg-white/85 px-3.5 text-[15px] font-medium text-ink shadow-[inset_0_1px_2px_rgba(18,38,36,0.05)] backdrop-blur-sm transition-all hover:border-brand/45 focus:border-brand focus:bg-white focus:outline-none",
+  "h-12 w-full min-w-0 rounded-xl border border-brand/18 bg-white/85 px-3.5 text-[15px] font-medium text-ink shadow-[inset_0_1px_2px_rgba(18,38,36,0.05)] backdrop-blur-sm transition-all hover:border-brand/45 focus:border-brand focus:bg-white focus:outline-none",
 );
 export const InquirySelectWrap = tw("div", "relative");
-export const InquirySelectField = tw("div", "flex flex-col gap-1.5");
+export const InquirySelectField = tw(
+  "div",
+  "flex min-w-0 flex-col gap-1.5 @xl:col-span-6 @3xl:col-span-2 @6xl:col-span-1",
+);
 export const InquirySelectLabel = tw("span", "text-[11px] font-bold tracking-wider text-ink/80 uppercase");
 export const InquirySelectTrigger = tw("button", ({ $open }: { $open: boolean }) =>
   cn(
@@ -96,9 +102,17 @@ export const InquirySelectValue = tw("span", "truncate");
 export const InquirySelectChevron = tw(Icon, ({ $open }: { $open: boolean }) =>
   cn("shrink-0 text-muted transition-transform duration-200", $open && "rotate-180 text-brand"),
 );
+export const InquirySelectMenuPositioner = tw(
+  "div",
+  "absolute inset-x-0 top-full z-30 mt-2 @3xl:right-0 @3xl:left-auto @3xl:w-72 @6xl:right-auto @6xl:left-0",
+);
+export const InquirySelectMenuSurface = tw(
+  "div",
+  "liquid-glass-strong liquid-glass-border-strong overflow-hidden rounded-[22px]",
+);
 export const InquirySelectMenu = tw(
   "ul",
-  "liquid-glass-strong liquid-glass-border-strong absolute inset-x-0 top-full z-30 mt-2 max-h-80 min-w-68 overflow-y-auto rounded-[22px] p-1.5",
+  "relative z-10 max-h-80 overflow-y-auto p-1.5",
 );
 export const InquirySelectOption = tw("button", ({ $active }: { $active: boolean }) =>
   cn(
@@ -106,19 +120,28 @@ export const InquirySelectOption = tw("button", ({ $active }: { $active: boolean
     $active ? "bg-brand-soft/90 text-brand" : "text-ink hover:bg-white/75",
   ),
 );
-export const InquirySelectOptionHeader = tw("span", "flex items-center gap-2");
+export const InquirySelectOptionHeader = tw("span", "flex flex-wrap items-center gap-1.5");
 export const InquirySelectOptionTitle = tw("span", "text-sm font-semibold");
 export const InquirySelectOptionTag = tw(
   "span",
   "rounded-full bg-white/85 px-2 py-0.5 text-[10px] font-bold tracking-wider text-muted uppercase",
 );
-export const InquirySelectOptionSub = tw("span", "mt-0.5 block text-xs text-muted");
-export const InquiryGuestsRow = tw("div", "flex flex-wrap gap-3");
+export const InquirySelectOptionSub = tw("span", "mt-0.5 flex flex-wrap items-baseline gap-1.5 text-xs text-muted");
+export const InquirySelectOptionNewPrice = tw("span", "text-sm font-bold text-brand-deep tabular-nums");
+export const InquirySelectOptionOldPrice = tw("span", "text-[11px] font-medium text-muted line-through tabular-nums");
+export const InquirySelectOptionDiscount = tw(
+  "span",
+  "rounded-full bg-accent/12 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-accent uppercase tabular-nums",
+);
+export const InquiryGuestsRow = tw(
+  "div",
+  "grid grid-cols-2 gap-3 @xl:col-span-6 @3xl:col-span-4 @3xl:flex @3xl:flex-nowrap @3xl:items-end @6xl:col-span-1",
+);
 export const InquiryStepperGroup = tw("div", "flex flex-col gap-1.5");
 export const InquiryStepperLabel = tw("span", "text-[11px] font-bold tracking-wider text-ink/80 uppercase");
 export const InquiryStepperControl = tw(
   "div",
-  "inline-flex h-12 items-center gap-2 rounded-xl border border-brand/18 bg-white/85 px-2 shadow-[inset_0_1px_2px_rgba(18,38,36,0.05)] backdrop-blur-sm",
+  "inline-flex h-12 w-full items-center justify-between gap-2 rounded-xl border border-brand/18 bg-white/85 px-2 shadow-[inset_0_1px_2px_rgba(18,38,36,0.05)] backdrop-blur-sm @3xl:w-auto @3xl:justify-center",
 );
 export const InquiryStepperButton = tw(
   "button",
@@ -127,7 +150,12 @@ export const InquiryStepperButton = tw(
 export const InquiryStepperValue = tw("span", "min-w-5 text-center text-[15px] font-semibold text-ink tabular-nums");
 export const InquirySubmitButton = tw(
   "button",
-  getButtonClassName({ variant: "primary", size: "lg", className: "liquid-glass-accent h-12 min-h-12 w-full px-6 @4xl:w-auto" }),
+  getButtonClassName({
+    variant: "primary",
+    size: "lg",
+    className:
+      "liquid-glass-accent h-12 min-h-12 w-full shrink-0 px-6 whitespace-nowrap @xl:col-span-6 @3xl:col-span-2 @6xl:col-span-1 @6xl:w-auto",
+  }),
 );
 export const InquiryHint = tw("p", "relative z-10 mt-3.5 text-[13px] font-medium text-ink/75");
 

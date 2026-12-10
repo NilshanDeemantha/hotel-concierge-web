@@ -34,6 +34,7 @@ export const ICON_PATHS = {
   surf: ["M3 19c4 0 6-2 6-6 0-3-2-5-5-6 6-2 13 2 13 9 0 2-1 3-3 3H3z"],
   cooking: ["M7 11a4 4 0 1 1 2-7 4 4 0 0 1 6 0 4 4 0 1 1 2 7v8H7zM7 16h10"],
   bed: ["M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M5 10V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"],
+  user: ["M12 3a4 4 0 1 1 0 8a4 4 0 1 1 0-8", "M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"],
   users: [
     "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
     "M9 7a4 4 0 1 0 0-0.01",
@@ -50,6 +51,11 @@ export const ICON_PATHS = {
   chevronDown: ["M6 9l6 6 6-6"],
   grid: ["M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"],
   columns: ["M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 9h18M9 9v12"],
+  search: ["M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14", "M21 21l-4.35-4.35"],
+  plus: ["M12 5v14M5 12h14"],
+  externalLink: ["M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"],
+  logOut: ["M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"],
+  creditCard: ["M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20M6 15h4"],
 } as const;
 
 export type IconName = keyof typeof ICON_PATHS;
