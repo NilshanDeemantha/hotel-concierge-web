@@ -30,6 +30,11 @@ export const AUTH_TEXT = {
   phoneOptional: "(optional)",
   phonePlaceholder: "+94 77 123 4567",
   phoneHint: "6 to 20 digits. You can use +, spaces, brackets and dashes.",
+  inviteTitle: "Create your login",
+  inviteIntro:
+    "Your WhatsApp booking is confirmed. Create a login to chat with Xenia about dining and anything else during your stay.",
+  invitePhoneLabel: "WhatsApp number",
+  invitePhoneHint: "The WhatsApp number you booked with.",
   emailLabel: "Email",
   emailPlaceholder: "you@example.com",
   passwordLabel: "Password",

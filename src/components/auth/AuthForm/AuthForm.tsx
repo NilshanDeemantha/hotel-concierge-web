@@ -26,9 +26,9 @@ import type { AuthFormProps } from "./AuthForm.types";
 import { ProfileFields } from "./ProfileFields";
 import { useAuthForm } from "./useAuthForm";
 
-export function AuthForm({ mode }: AuthFormProps) {
+export function AuthForm({ mode, invite = "" }: AuthFormProps) {
   const copy = AUTH_COPY[mode];
-  const { user, isAdmin, isRestaurant, values, setters, busy, handleSubmit } = useAuthForm(mode);
+  const { user, isAdmin, isRestaurant, values, setters, busy, handleSubmit } = useAuthForm(mode, invite);
   const router = useRouter();
 
   // Signed-in staff belong on their console rather than the public auth form.
@@ -46,8 +46,8 @@ export function AuthForm({ mode }: AuthFormProps) {
 
           {!user ? (
             <>
-              <PageTitle>{copy.title}</PageTitle>
-              <AuthIntro>{copy.intro}</AuthIntro>
+              <PageTitle>{invite ? AUTH_TEXT.inviteTitle : copy.title}</PageTitle>
+              <AuthIntro>{invite ? AUTH_TEXT.inviteIntro : copy.intro}</AuthIntro>
 
               <AuthCardFrame variant="elevated">
                 <AuthFormFields onSubmit={handleSubmit}>
@@ -57,6 +57,7 @@ export function AuthForm({ mode }: AuthFormProps) {
                       phone={values.phone}
                       onNameChange={setters.setName}
                       onPhoneChange={setters.setPhone}
+                      phoneRequired={Boolean(invite)}
                     />
                   ) : null}
                   <TextField

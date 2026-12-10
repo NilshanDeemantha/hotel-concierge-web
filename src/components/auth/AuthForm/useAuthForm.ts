@@ -9,7 +9,7 @@ import type { AuthMode } from "@/types/auth";
 import { getErrorMessage } from "@/utils/errors";
 
 /** Encapsulates field state, validation submission, and post-auth routing for login and signup. */
-export function useAuthForm(mode: AuthMode) {
+export function useAuthForm(mode: AuthMode, invite = "") {
   const router = useRouter();
   const { user, isAdmin, isRestaurant } = useAuth();
   const [email, setEmail] = useState("");
@@ -25,7 +25,7 @@ export function useAuthForm(mode: AuthMode) {
 
     try {
       if (mode === "signup") {
-        await registerAccount({ name, phone, email, password });
+        await registerAccount({ name, phone, email, password, ...(invite ? { invite } : {}) });
       }
       const signedInUser = await signInWithEmail(email, password);
       // Fresh sign-in tokens already include current claims; AuthForm redirects admins to /adm and restaurant staff to /rst.

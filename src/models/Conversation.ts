@@ -19,6 +19,7 @@ export class Conversation extends Model<ConversationData> {
   readonly archived: boolean;
   readonly archivedAt: Date | null;
   readonly archivedReason: string;
+  readonly whatsapp: boolean;
 
   constructor(data: ConversationData) {
     super(data);
@@ -31,6 +32,7 @@ export class Conversation extends Model<ConversationData> {
     this.archived = data.archived;
     this.archivedAt = data.archivedAt;
     this.archivedReason = data.archivedReason;
+    this.whatsapp = data.whatsapp;
   }
 
   static fromSnapshot(snapshot: QueryDocumentSnapshot): Conversation {
@@ -45,6 +47,7 @@ export class Conversation extends Model<ConversationData> {
       archived: snapshot.get("archived") === true,
       archivedAt: Model.toDate(snapshot.get("archivedAt")),
       archivedReason: snapshot.get("archivedReason") ?? "",
+      whatsapp: snapshot.get("whatsapp") != null,
     });
   }
 
@@ -75,6 +78,7 @@ export class Conversation extends Model<ConversationData> {
       archived,
       archivedAt,
       archivedReason,
+      whatsapp,
     } = this;
     return {
       id,
@@ -87,6 +91,7 @@ export class Conversation extends Model<ConversationData> {
       archived,
       archivedAt,
       archivedReason,
+      whatsapp,
     };
   }
 
