@@ -1,6 +1,10 @@
 import { firebaseConfig } from "@/config/firebase";
 import { CHAT_LIMITS, GOOGLE_REVIEW_URL, REVIEW_LIMITS } from "@/constants/domain";
-import type { ChatDocument, ChatPayment, ChatReview } from "@/types/chat";
+import type { ChatChannel, ChatDocument, ChatPayment, ChatReview } from "@/types/chat";
+
+export function channelOf(value: unknown): ChatChannel | undefined {
+  return value === "whatsapp" ? value : undefined;
+}
 
 // Only photos from our own Storage bucket are shown; any other link in a message is ignored.
 const PHOTO_PREFIX = `https://firebasestorage.googleapis.com/v0/b/${firebaseConfig.storageBucket}/o/`;

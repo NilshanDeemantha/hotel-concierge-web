@@ -107,11 +107,14 @@ export type ConversationData = {
   archived: boolean;
   archivedAt: Date | null;
   archivedReason: string;
+  /** The guest wrote on WhatsApp (a booking-only chat that closes once the booking is paid). */
+  whatsapp: boolean;
 };
 
 export type MessageData = {
   id: string;
   role: string;
+  channel?: import("./chat").ChatChannel;
   content: string;
   createdAt: Date | null;
   images: string[];

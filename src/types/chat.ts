@@ -58,9 +58,13 @@ export type ReviewSubmissionResponse = {
   googleReviewUrl: string;
 };
 
+/** Set on messages that came from or were sent to the guest's WhatsApp. */
+export type ChatChannel = "whatsapp";
+
 export type ChatMessage = {
   id: string;
   role: ChatMessageRole;
+  channel?: ChatChannel;
   text: string;
   images: string[];
   payment?: ChatPayment;

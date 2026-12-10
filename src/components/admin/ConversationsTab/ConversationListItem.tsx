@@ -12,6 +12,7 @@ import {
   ListItemSubtext,
   ListItemTopRow,
   NeedsReplyBadge,
+  WhatsAppBadge,
 } from "./ConversationsTab.styles";
 import type { ConversationListItemProps } from "./ConversationsTab.types";
 
@@ -33,6 +34,11 @@ export function ConversationListItem({
         <ListItemMeta>
           <ListItemTopRow>
             <ListItemName>{guestName}</ListItemName>
+            {conversation.whatsapp ? (
+              <WhatsAppBadge variant="ok" size="xs">
+                {CONVERSATIONS_TEXT.whatsapp}
+              </WhatsAppBadge>
+            ) : null}
             {conversation.archived ? (
               <ArchivedBadge variant="muted" size="xs">
                 {CONVERSATIONS_TEXT.archivedBadge}

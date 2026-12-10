@@ -135,6 +135,12 @@ export function ConversationThread({
                 <BubbleCaption $fromGuest={message.isGuest}>
                   {tone === "assistant" ? <Icon name="sparkles" size={11} strokeWidth={2.2} className="text-brand" /> : null}
                   <span>{message.roleLabel}</span>
+                  {message.channel ? (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span>{CONVERSATIONS_TEXT.whatsapp}</span>
+                    </>
+                  ) : null}
                   <span aria-hidden="true">·</span>
                   <span>{formatShortDateTime(message.createdAt)}</span>
                 </BubbleCaption>
