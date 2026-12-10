@@ -4,7 +4,7 @@ import { AUTH_TEXT } from "@/content/auth";
 import type { ProfileFieldsProps } from "./AuthForm.types";
 
 /** Additional guest profile inputs shown during sign-up. */
-export function ProfileFields({ name, phone, onNameChange, onPhoneChange }: ProfileFieldsProps) {
+export function ProfileFields({ name, phone, onNameChange, onPhoneChange, phoneRequired = false }: ProfileFieldsProps) {
   return (
     <>
       <TextField
@@ -19,11 +19,17 @@ export function ProfileFields({ name, phone, onNameChange, onPhoneChange }: Prof
       />
       <TextField
         label={
-          <span>
-            {`${AUTH_TEXT.phoneLabel} `}
-            <span className="font-normal text-muted">{AUTH_TEXT.phoneOptional}</span>
-          </span>
+          phoneRequired ? (
+            AUTH_TEXT.invitePhoneLabel
+          ) : (
+            <span>
+              {`${AUTH_TEXT.phoneLabel} `}
+              <span className="font-normal text-muted">{AUTH_TEXT.phoneOptional}</span>
+            </span>
+          )
         }
+        hint={phoneRequired ? AUTH_TEXT.invitePhoneHint : undefined}
+        required={phoneRequired}
         type="tel"
         autoComplete="tel"
         placeholder={AUTH_TEXT.phonePlaceholder}

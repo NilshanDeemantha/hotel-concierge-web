@@ -15,6 +15,7 @@ export const CONVERSATIONS_TEXT = {
   statArchived: "Archived",
   xeniaActive: "Xenia active",
   archivedBadge: "Archived",
+  whatsapp: "WhatsApp",
   archiveAction: "Archive",
   unarchiveAction: "Unarchive",
   archivingAction: "Archiving…",

@@ -11,6 +11,7 @@ export const CHAT_TEXT = {
   greetingBody:
     "! I'm Xenia, the concierge at Thambili Bay. I can show you our rooms and photos, check dates, make a booking and help during your stay, right here.",
   typing: "Xenia is typing",
+  viaWhatsApp: "WhatsApp",
   payNow: "Pay now",
   payNote: "Secure one-time payment on Stripe's page",
   payExpires: (time: string) => `Link expires at ${time}`,

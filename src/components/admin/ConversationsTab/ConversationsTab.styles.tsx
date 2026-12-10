@@ -73,6 +73,7 @@ export const ListItemReason = tw(
 );
 export const NeedsReplyBadge = tw(Badge, "shrink-0 px-2 py-0.5 text-[10px] font-bold uppercase");
 export const ArchivedBadge = tw(Badge, "shrink-0 px-2 py-0.5 text-[10px] font-bold uppercase");
+export const WhatsAppBadge = tw(Badge, "shrink-0 px-2 py-0.5 text-[10px] font-bold uppercase");
 
 export const ThreadSection = tw("section", ({ $visible }: { $visible: boolean }) =>
   cn("relative z-10 min-h-0 flex-col bg-white/20 @4xl:flex", $visible ? "flex" : "hidden"),

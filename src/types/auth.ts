@@ -7,6 +7,8 @@ export type RegisterDetails = {
   phone: string;
   email: string;
   password: string;
+  /** One-time WhatsApp sign-up link token: adds this login to the guest's WhatsApp booking account. */
+  invite?: string;
 };
 
 export type StaffClaims = {

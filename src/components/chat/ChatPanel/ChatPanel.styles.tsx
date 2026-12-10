@@ -30,6 +30,7 @@ export const MessageBubble = tw("div", ({ $isUser }: { $isUser: boolean }) =>
     ? "max-w-[85%] self-end rounded-2xl rounded-br-sm bg-brand px-3.5 py-2.5 text-[15px] break-words whitespace-pre-wrap text-white"
     : "flex max-w-[85%] flex-col gap-2 self-start rounded-2xl rounded-bl-sm border border-line bg-surface px-3.5 py-2.5 text-[15px] break-words whitespace-pre-wrap",
 );
+export const ChannelTag = tw("span", "block text-[11px] font-semibold tracking-wide uppercase opacity-70");
 export const TypingIndicator = tw("p", "self-start px-1 text-[13px] text-muted");
 
 export const ComposerWrapper = tw(

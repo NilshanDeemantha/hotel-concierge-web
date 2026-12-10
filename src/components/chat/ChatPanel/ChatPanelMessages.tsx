@@ -1,6 +1,7 @@
 import { MessageAttachments } from "@/components/shared/MessageAttachments";
 import { CHAT_TEXT } from "@/content/chat";
 import {
+  ChannelTag,
   DemoBanner,
   GreetingBubble,
   MessageBubble,
@@ -20,6 +21,7 @@ export function ChatPanelMessages({ firstName, messages, typing }: ChatPanelMess
       </GreetingBubble>
       {messages.map((message) => (
         <MessageBubble key={message.id} $isUser={message.role === "user"}>
+          {message.channel ? <ChannelTag>{CHAT_TEXT.viaWhatsApp}</ChannelTag> : null}
           {message.text}
           <MessageAttachments
             payment={message.payment}
