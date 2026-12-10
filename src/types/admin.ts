@@ -113,4 +113,5 @@ export type MessageData = {
   images: string[];
   payment?: import("./chat").ChatPayment;
   document?: import("./chat").ChatDocument;
+  review?: import("./chat").ChatReview;
 };

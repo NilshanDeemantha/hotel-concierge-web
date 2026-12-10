@@ -100,8 +100,10 @@ export function ConversationThread({
                   <MessageAttachments
                     payment={message.payment}
                     document={message.document}
+                    review={message.review}
                     images={message.images}
                     readOnlyPayment
+                    readOnlyReview
                   />
                 </ThreadBubble>
               </BubbleWrapper>
