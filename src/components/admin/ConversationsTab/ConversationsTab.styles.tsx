@@ -8,7 +8,7 @@ export const ConversationsStack = tw("div", "flex flex-col gap-4");
 
 export const SplitShell = tw(
   "div",
-  "liquid-glass-strong liquid-glass-border-strong grid h-[calc(100dvh-17.5rem)] min-h-[520px] overflow-hidden rounded-[28px] @3xl:h-[calc(100dvh-15.5rem)] @4xl:grid-cols-[340px_1fr]",
+  "liquid-glass-strong liquid-glass-border-strong grid h-[calc(100dvh-12.5rem)] min-h-[520px] overflow-hidden rounded-[28px] @3xl:h-[calc(100dvh-11.5rem)] @4xl:grid-cols-[360px_1fr]",
 );
 
 export const ListColumn = tw("div", ({ $hiddenOnMobile }: { $hiddenOnMobile: boolean }) =>
@@ -17,15 +17,31 @@ export const ListColumn = tw("div", ({ $hiddenOnMobile }: { $hiddenOnMobile: boo
     $hiddenOnMobile ? "hidden" : "flex",
   ),
 );
-export const ListToolbar = tw("div", "flex flex-col gap-2.5 border-b border-brand/10 p-3.5");
-export const ListFilterRow = tw("div", "flex items-center gap-1.5");
-export const ListFilterButton = tw("button", ({ $active }: { $active: boolean }) =>
+export const ListToolbar = tw("div", "flex flex-col border-b border-brand/10");
+export const ListSearchWrap = tw("div", "px-3.5 pt-3.5 pb-2.5");
+export const ListTabBar = tw(
+  "div",
+  "flex items-center gap-0.5 overflow-x-auto px-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+);
+export const ListTabButton = tw("button", ({ $active }: { $active: boolean }) =>
   cn(
-    "inline-flex min-h-8 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-all",
+    "inline-flex flex-1 cursor-pointer items-center justify-center gap-1 border-b-2 px-2 py-2.5 text-xs font-semibold whitespace-nowrap transition-colors",
     $active
-      ? "liquid-glass-accent text-white"
-      : "border border-brand/12 bg-white/70 text-muted hover:bg-white hover:text-brand",
+      ? "border-brand text-brand"
+      : "border-transparent text-muted hover:border-brand/25 hover:text-ink",
   ),
+);
+export const ListTabCount = tw(
+  "span",
+  ({ $active, $alert }: { $active: boolean; $alert?: boolean }) =>
+    cn(
+      "rounded-full px-1.5 py-0.5 text-[10px] leading-none font-bold tabular-nums",
+      $alert
+        ? "bg-danger-solid text-white"
+        : $active
+          ? "bg-brand-soft text-brand"
+          : "bg-brand/8 text-muted",
+    ),
 );
 export const ConversationListRoot = tw("ul", "flex flex-1 flex-col gap-1.5 overflow-y-auto p-2.5");
 export const ListEmptyNote = tw("p", "px-3 py-8 text-center text-sm text-muted");
@@ -56,6 +72,7 @@ export const ListItemReason = tw(
   "mt-1.5 block truncate rounded-lg bg-danger-soft px-2 py-0.5 text-xs font-semibold text-danger-ink",
 );
 export const NeedsReplyBadge = tw(Badge, "shrink-0 px-2 py-0.5 text-[10px] font-bold uppercase");
+export const ArchivedBadge = tw(Badge, "shrink-0 px-2 py-0.5 text-[10px] font-bold uppercase");
 
 export const ThreadSection = tw("section", ({ $visible }: { $visible: boolean }) =>
   cn("relative z-10 min-h-0 flex-col bg-white/20 @4xl:flex", $visible ? "flex" : "hidden"),
@@ -75,6 +92,19 @@ export const ThreadHeader = tw(
   "flex items-center justify-between gap-3 border-b border-brand/12 bg-white/60 px-4 py-3 backdrop-blur-sm",
 );
 export const ThreadHeaderLeft = tw("div", "flex min-w-0 items-center gap-2.5");
+export const ThreadHeaderActions = tw("div", "flex shrink-0 items-center gap-2");
+export const ArchiveActionButton = tw("button", ({ $archived }: { $archived: boolean }) =>
+  cn(
+    "inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors disabled:pointer-events-none disabled:opacity-55",
+    $archived
+      ? "border-brand/30 bg-brand-soft/85 text-brand hover:bg-brand-soft"
+      : "border-brand/15 bg-white/80 text-ink/85 hover:border-brand/35 hover:bg-white hover:text-brand",
+  ),
+);
+export const ArchivedBannerRoot = tw(
+  "div",
+  "flex flex-wrap items-center gap-2.5 border-b border-brand/12 bg-brand-soft/45 px-4 py-2.5 text-xs font-medium text-muted",
+);
 export const ThreadBackButton = tw(
   "button",
   "liquid-glass-pill flex size-9 shrink-0 items-center justify-center rounded-full text-brand @4xl:hidden",

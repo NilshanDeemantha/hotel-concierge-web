@@ -7,6 +7,8 @@ import { ADMIN_TEXT } from "@/content/admin/common";
 import { CONVERSATIONS_TEXT } from "@/content/admin/conversations";
 import { formatShortDateTime } from "@/utils/format";
 import {
+  ArchiveActionButton,
+  ArchivedBannerRoot,
   BubbleCaption,
   BubbleWrapper,
   EmptyThreadIcon,
@@ -18,6 +20,7 @@ import {
   ThreadGuestName,
   ThreadGuestSub,
   ThreadHeader,
+  ThreadHeaderActions,
   ThreadHeaderLeft,
   ThreadMessages,
   ThreadSection,
@@ -33,10 +36,12 @@ export function ConversationThread({
   draft,
   sending,
   handingBack,
+  archiving,
   onBack,
   onDraftChange,
   onSend,
   onHandBack,
+  onToggleArchive,
 }: ConversationThreadProps) {
   const hasSelection = Boolean(conversation);
   const displayName = guestName ?? ADMIN_TEXT.loading;
@@ -64,13 +69,51 @@ export function ConversationThread({
               <ThreadGuestSub>{conversation.messageLabel}</ThreadGuestSub>
             </div>
           </ThreadHeaderLeft>
-          <Badge variant={conversation.needsAdmin ? "danger" : "brand"} size="xs">
-            {conversation.needsAdmin ? CONVERSATIONS_TEXT.needsReply : CONVERSATIONS_TEXT.xeniaActive}
-          </Badge>
+          <ThreadHeaderActions>
+            <Badge
+              variant={conversation.archived ? "muted" : conversation.needsAdmin ? "danger" : "brand"}
+              size="xs"
+            >
+              {conversation.archived
+                ? CONVERSATIONS_TEXT.archivedBadge
+                : conversation.needsAdmin
+                  ? CONVERSATIONS_TEXT.needsReply
+                  : CONVERSATIONS_TEXT.xeniaActive}
+            </Badge>
+            <ArchiveActionButton
+              type="button"
+              $archived={conversation.archived}
+              disabled={archiving || (!conversation.archived && conversation.needsAdmin)}
+              title={!conversation.archived && conversation.needsAdmin ? CONVERSATIONS_TEXT.archiveBlockedWaiting : undefined}
+              onClick={onToggleArchive}
+            >
+              <Icon name="archive" size={14} strokeWidth={2.1} />
+              <span>
+                {archiving
+                  ? conversation.archived
+                    ? CONVERSATIONS_TEXT.unarchivingAction
+                    : CONVERSATIONS_TEXT.archivingAction
+                  : conversation.archived
+                    ? CONVERSATIONS_TEXT.unarchiveAction
+                    : CONVERSATIONS_TEXT.archiveAction}
+              </span>
+            </ArchiveActionButton>
+          </ThreadHeaderActions>
         </ThreadHeader>
       ) : null}
 
-      {conversation?.needsAdmin ? (
+      {conversation?.archived ? (
+        <ArchivedBannerRoot role="status">
+          <Icon name="archive" size={14} strokeWidth={2.1} className="shrink-0 text-brand" />
+          <span>
+            {conversation.archivedReason === "auto_checkout"
+              ? CONVERSATIONS_TEXT.archivedBannerAuto
+              : CONVERSATIONS_TEXT.archivedBannerManual}
+          </span>
+        </ArchivedBannerRoot>
+      ) : null}
+
+      {conversation && !conversation.archived && conversation.needsAdmin ? (
         <EscalationBanner
           reason={conversation.escalationReason}
           handingBack={handingBack}
@@ -100,8 +143,10 @@ export function ConversationThread({
                   <MessageAttachments
                     payment={message.payment}
                     document={message.document}
+                    review={message.review}
                     images={message.images}
                     readOnlyPayment
+                    readOnlyReview
                   />
                 </ThreadBubble>
               </BubbleWrapper>

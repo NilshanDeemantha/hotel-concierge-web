@@ -1,4 +1,5 @@
 import type { User } from "firebase/auth";
+import type { ReviewCategoryEnum, ReviewOptionEnum } from "@/constants/domain";
 
 export type ChatMessageRole = "user" | "assistant" | "staff";
 
@@ -18,6 +19,45 @@ export type ChatDocument = {
   name: string;
 };
 
+export type ReviewCategory = `${ReviewCategoryEnum}`;
+export type ReviewOption = `${ReviewOptionEnum}`;
+export type ReviewRatings = Record<ReviewCategory, ReviewOption>;
+export type ChatReviewStatus = "pending" | "submitted";
+
+/** Check-out morning Google review invitation attachment written by the server. */
+export type ChatReview = {
+  bookingId: string;
+  reference: string;
+  roomName: string;
+  roomType: string;
+  roomNumber: string;
+  mealPlan: string;
+  checkIn: string;
+  checkOut: string;
+  nights: number;
+  googleReviewUrl: string;
+  status: ChatReviewStatus;
+  stars?: number;
+  reviewText?: string;
+};
+
+export type ReviewSubmissionInput = {
+  bookingId: string;
+  stars: number;
+  ratings: ReviewRatings;
+  note: string;
+  message: string;
+  acknowledgedGoogleReview: boolean;
+};
+
+export type ReviewSubmissionResponse = {
+  reviewId: string;
+  bookingId: string;
+  status: "submitted";
+  stars: number;
+  googleReviewUrl: string;
+};
+
 export type ChatMessage = {
   id: string;
   role: ChatMessageRole;
@@ -25,6 +65,7 @@ export type ChatMessage = {
   images: string[];
   payment?: ChatPayment;
   document?: ChatDocument;
+  review?: ChatReview;
 };
 
 export type ChatState = {

@@ -1,7 +1,7 @@
 import { orderBy, where, type QueryDocumentSnapshot } from "firebase/firestore";
 import { COLLECTION_LIMITS } from "@/constants/domain";
 import { CONVERSATIONS_TEXT } from "@/content/admin/conversations";
-import { handBackConversation, sendStaffMessage } from "@/services/admin.service";
+import { handBackConversation, sendStaffMessage, setConversationArchived } from "@/services/admin.service";
 import type { ConversationData } from "@/types/admin";
 import { Model } from "./Model";
 
@@ -16,6 +16,9 @@ export class Conversation extends Model<ConversationData> {
   readonly needsAdmin: boolean;
   readonly escalationReason: string;
   readonly escalatedAt: Date | null;
+  readonly archived: boolean;
+  readonly archivedAt: Date | null;
+  readonly archivedReason: string;
 
   constructor(data: ConversationData) {
     super(data);
@@ -25,6 +28,9 @@ export class Conversation extends Model<ConversationData> {
     this.needsAdmin = data.needsAdmin;
     this.escalationReason = data.escalationReason;
     this.escalatedAt = data.escalatedAt;
+    this.archived = data.archived;
+    this.archivedAt = data.archivedAt;
+    this.archivedReason = data.archivedReason;
   }
 
   static fromSnapshot(snapshot: QueryDocumentSnapshot): Conversation {
@@ -36,6 +42,9 @@ export class Conversation extends Model<ConversationData> {
       needsAdmin: snapshot.get("needsAdmin") === true,
       escalationReason: snapshot.get("escalationReason") ?? "",
       escalatedAt: Model.toDate(snapshot.get("escalatedAt")),
+      archived: snapshot.get("archived") === true,
+      archivedAt: Model.toDate(snapshot.get("archivedAt")),
+      archivedReason: snapshot.get("archivedReason") ?? "",
     });
   }
 
@@ -47,15 +56,38 @@ export class Conversation extends Model<ConversationData> {
     return this.listQuery(where("needsAdmin", "==", true));
   }
 
-  /** Escalated conversations first (longest-waiting on top); remaining conversations preserve recency order. */
+  /** Active conversations first (escalated longest-waiting on top), followed by archived threads. */
   static needsAdminFirst(a: Conversation, b: Conversation): number {
+    if (a.archived !== b.archived) return a.archived ? 1 : -1;
     if (a.needsAdmin !== b.needsAdmin) return a.needsAdmin ? -1 : 1;
     return a.needsAdmin ? (a.escalatedAt?.getTime() ?? 0) - (b.escalatedAt?.getTime() ?? 0) : 0;
   }
 
   toData(): ConversationData {
-    const { id, uid, messageCount, updatedAt, needsAdmin, escalationReason, escalatedAt } = this;
-    return { id, uid, messageCount, updatedAt, needsAdmin, escalationReason, escalatedAt };
+    const {
+      id,
+      uid,
+      messageCount,
+      updatedAt,
+      needsAdmin,
+      escalationReason,
+      escalatedAt,
+      archived,
+      archivedAt,
+      archivedReason,
+    } = this;
+    return {
+      id,
+      uid,
+      messageCount,
+      updatedAt,
+      needsAdmin,
+      escalationReason,
+      escalatedAt,
+      archived,
+      archivedAt,
+      archivedReason,
+    };
   }
 
   get messageLabel(): string {
@@ -68,5 +100,9 @@ export class Conversation extends Model<ConversationData> {
 
   handBack(): Promise<void> {
     return handBackConversation(this.id);
+  }
+
+  setArchived(archived: boolean): Promise<void> {
+    return setConversationArchived(this.id, archived);
   }
 }

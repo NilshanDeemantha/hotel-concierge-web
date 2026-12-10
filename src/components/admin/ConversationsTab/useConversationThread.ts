@@ -14,6 +14,7 @@ export function useConversationThread() {
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
   const [handingBack, setHandingBack] = useState(false);
+  const [archiving, setArchiving] = useState(false);
 
   const selectedConversation = useMemo(
     () => list.data?.find((conversation) => conversation.id === selectedId),
@@ -48,6 +49,20 @@ export function useConversationThread() {
     }
   }, [selectedConversation, handingBack]);
 
+  const toggleArchive = useCallback(async () => {
+    if (!selectedConversation || archiving) return;
+    const nextArchived = !selectedConversation.archived;
+    setArchiving(true);
+    try {
+      await selectedConversation.setArchived(nextArchived);
+      toast.success(nextArchived ? CONVERSATIONS_TEXT.archiveSuccess : CONVERSATIONS_TEXT.unarchiveSuccess);
+    } catch {
+      toast.error(CONVERSATIONS_TEXT.archiveFailed);
+    } finally {
+      setArchiving(false);
+    }
+  }, [selectedConversation, archiving]);
+
   const clearSelection = useCallback(() => setSelectedId(undefined), []);
 
   return {
@@ -60,10 +75,12 @@ export function useConversationThread() {
     draft,
     sending,
     handingBack,
+    archiving,
     setSelectedId,
     clearSelection,
     setDraft,
     sendReply,
     handBack,
+    toggleArchive,
   };
 }

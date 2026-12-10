@@ -41,6 +41,7 @@ export const BOOKINGS_TEXT = {
   refund: (amount: string, percent: number) => `Refund ${amount} (${percent}%)`,
   refundFailed: "Refund failed: refund by hand in Stripe",
   reasons: {
+    payment_not_received: "Not paid by the deadline",
     payment_link_expired: "Payment time ran out",
     payment_failed: "Payment failed",
     guest_request: "Cancelled by the guest",

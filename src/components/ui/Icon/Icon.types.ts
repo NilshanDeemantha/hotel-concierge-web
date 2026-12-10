@@ -7,6 +7,7 @@ export type IconProps = {
   size?: number;
   strokeWidth?: number;
   stroke?: string;
+  fill?: string;
   className?: string;
   /** Round line joins. Off only where the icon design expects sharp joins. */
   roundJoin?: boolean;

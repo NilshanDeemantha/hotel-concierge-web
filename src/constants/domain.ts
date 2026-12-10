@@ -557,6 +557,49 @@ export const CHAT_LIMITS = {
   maxFileNameChars: 120,
 } as const;
 
+/** Official Google Maps direct Write-a-Review URL for Thambili Bay Hotel (must match server config.py). */
+export const GOOGLE_PLACE_ID = "ChIJiR-8v89z4ToRi-o8ocE9STY";
+export const GOOGLE_REVIEW_URL = `https://search.google.com/local/writereview?placeid=${GOOGLE_PLACE_ID}`;
+
+/** Stay aspects rated in the check-out Google review modal (must match server ReviewCategory). */
+export enum ReviewCategoryEnum {
+  ROOM = "room",
+  FOOD = "food",
+  PLACE = "place",
+  VALUE = "value",
+  SERVICE = "service",
+}
+
+/** Per-category quality choices in the check-out review modal (must match server ReviewOption). */
+export enum ReviewOptionEnum {
+  EXCELLENT = "excellent",
+  GOOD = "good",
+  NORMAL = "normal",
+  BAD = "bad",
+}
+
+export const REVIEW_CATEGORIES = [
+  ReviewCategoryEnum.ROOM,
+  ReviewCategoryEnum.FOOD,
+  ReviewCategoryEnum.PLACE,
+  ReviewCategoryEnum.VALUE,
+  ReviewCategoryEnum.SERVICE,
+] as const;
+
+export const REVIEW_OPTIONS = [
+  ReviewOptionEnum.EXCELLENT,
+  ReviewOptionEnum.GOOD,
+  ReviewOptionEnum.NORMAL,
+  ReviewOptionEnum.BAD,
+] as const;
+
+export const REVIEW_LIMITS = {
+  minStars: 1,
+  maxStars: 5,
+  maxNoteChars: 500,
+  maxMessageChars: 1500,
+} as const;
+
 export const AUTH_LIMITS = {
   minPasswordLength: 8,
   maxNameLength: 80,

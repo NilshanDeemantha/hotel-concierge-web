@@ -6,19 +6,27 @@ import {
   ConversationListRoot,
   ListColumn,
   ListEmptyNote,
-  ListFilterButton,
-  ListFilterRow,
+  ListSearchWrap,
+  ListTabBar,
+  ListTabButton,
+  ListTabCount,
   ListToolbar,
 } from "./ConversationsTab.styles";
-import type { ConversationListProps } from "./ConversationsTab.types";
+import type { ConversationFilter, ConversationListProps } from "./ConversationsTab.types";
+
+const FILTER_OPTIONS: ReadonlyArray<{ value: ConversationFilter; label: string }> = [
+  { value: "needs_reply", label: CONVERSATIONS_TEXT.filterNeedsReply },
+  { value: "active", label: CONVERSATIONS_TEXT.filterActive },
+  { value: "all", label: CONVERSATIONS_TEXT.filterAll },
+  { value: "archive", label: CONVERSATIONS_TEXT.filterArchive },
+];
 
 export function ConversationList({
   conversations,
   guestNames,
   selectedId,
   filter,
-  waitingCount,
-  totalCount,
+  counts,
   search,
   onFilterChange,
   onSearchChange,
@@ -27,33 +35,36 @@ export function ConversationList({
   return (
     <ListColumn $hiddenOnMobile={Boolean(selectedId)}>
       <ListToolbar>
-        <AdminSearchInput
-          value={search}
-          placeholder={CONVERSATIONS_TEXT.searchPlaceholder}
-          ariaLabel={CONVERSATIONS_TEXT.searchLabel}
-          onChange={onSearchChange}
-          className="h-10 @3xl:w-full"
-        />
-        <ListFilterRow role="group" aria-label={CONVERSATIONS_TEXT.listLabel}>
-          <ListFilterButton
-            type="button"
-            aria-pressed={filter === "all"}
-            $active={filter === "all"}
-            onClick={() => onFilterChange("all")}
-          >
-            <span>{CONVERSATIONS_TEXT.filterAll}</span>
-            <span className="tabular-nums opacity-80">({totalCount})</span>
-          </ListFilterButton>
-          <ListFilterButton
-            type="button"
-            aria-pressed={filter === "waiting"}
-            $active={filter === "waiting"}
-            onClick={() => onFilterChange("waiting")}
-          >
-            <span>{CONVERSATIONS_TEXT.filterWaiting}</span>
-            <span className="tabular-nums opacity-80">({waitingCount})</span>
-          </ListFilterButton>
-        </ListFilterRow>
+        <ListSearchWrap>
+          <AdminSearchInput
+            value={search}
+            placeholder={CONVERSATIONS_TEXT.searchPlaceholder}
+            ariaLabel={CONVERSATIONS_TEXT.searchLabel}
+            onChange={onSearchChange}
+            className="h-10 @3xl:w-full"
+          />
+        </ListSearchWrap>
+        <ListTabBar role="tablist" aria-label={CONVERSATIONS_TEXT.filterLabel}>
+          {FILTER_OPTIONS.map((option) => {
+            const active = filter === option.value;
+            const count = counts[option.value];
+            return (
+              <ListTabButton
+                key={option.value}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                $active={active}
+                onClick={() => onFilterChange(option.value)}
+              >
+                <span>{option.label}</span>
+                <ListTabCount $active={active} $alert={option.value === "needs_reply" && count > 0}>
+                  {count}
+                </ListTabCount>
+              </ListTabButton>
+            );
+          })}
+        </ListTabBar>
       </ListToolbar>
 
       <ConversationListRoot aria-label={CONVERSATIONS_TEXT.listLabel}>

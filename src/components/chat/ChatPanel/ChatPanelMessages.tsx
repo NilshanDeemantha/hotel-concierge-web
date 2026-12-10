@@ -24,6 +24,7 @@ export function ChatPanelMessages({ firstName, messages, typing }: ChatPanelMess
           <MessageAttachments
             payment={message.payment}
             document={message.document}
+            review={message.review}
             images={message.images}
           />
         </MessageBubble>
