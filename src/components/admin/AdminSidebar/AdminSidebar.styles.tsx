@@ -6,7 +6,7 @@ import { cn } from "@/utils/cn";
 
 export const SidebarRoot = tw(
   "aside",
-  "sticky top-2.5 z-30 px-3 pt-2.5 @3xl:top-4 @3xl:h-[calc(100dvh-2rem)] @3xl:w-68 @3xl:shrink-0 @3xl:p-0",
+  "sticky top-2.5 z-30 px-3 pt-2.5 @3xl:top-0 @3xl:h-dvh @3xl:w-68 @3xl:shrink-0 @3xl:p-0",
 );
 
 export const MobileHeaderPill = tw(
@@ -34,7 +34,7 @@ export const SidebarDrawer = tw("div", ({ $open }: { $open: boolean }) =>
 );
 export const SidebarDrawerSurface = tw(
   "div",
-  "liquid-glass-strong liquid-glass-sheen liquid-glass-border-strong flex h-full w-full flex-col gap-5 overflow-y-auto rounded-r-[30px] px-4 py-5 @3xl:rounded-[28px] @3xl:p-4",
+  "liquid-glass-strong liquid-glass-sheen liquid-glass-border-strong flex h-full w-full flex-col gap-5 overflow-y-auto rounded-r-[30px] px-4 py-5 @3xl:rounded-none @3xl:rounded-r-[28px] @3xl:p-4",
 );
 
 export const SidebarHeader = tw("div", "relative z-10 flex items-center justify-between gap-2 px-1.5 pt-1");

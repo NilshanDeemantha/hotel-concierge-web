@@ -78,7 +78,7 @@ export const RoomAvailabilityButton = tw(
 
 export const RoomFormCard = tw(
   "div",
-  "liquid-glass-strong liquid-glass-sheen liquid-glass-border-strong max-w-4xl rounded-[28px] p-5 @xl:p-7",
+  "liquid-glass-strong liquid-glass-sheen liquid-glass-border-strong w-full rounded-[28px] p-5 @xl:p-7",
 );
 export const RoomFormRoot = tw("form", "relative z-10 flex flex-col gap-6");
 export const RoomFormHeader = tw(

@@ -2,11 +2,11 @@ import { tw } from "@/styles/tw";
 
 export const AdminShell = tw(
   "div",
-  "relative mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col @3xl:flex-row @3xl:gap-2 @3xl:px-4 @3xl:py-4",
+  "relative flex min-h-dvh w-full flex-col @3xl:flex-row",
 );
 export const AdminMain = tw(
   "main",
-  "@container relative z-10 flex min-w-0 flex-1 flex-col gap-5 px-3 pt-3 pb-8 @xl:px-6 @3xl:px-4 @3xl:pt-0",
+  "@container relative z-10 flex min-w-0 flex-1 flex-col gap-5 px-3 pt-3 pb-8 @xl:px-6 @3xl:px-6 @3xl:py-5",
 );
 export const AdminHeaderCard = tw(
   "header",
