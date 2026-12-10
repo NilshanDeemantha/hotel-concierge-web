@@ -83,7 +83,8 @@ export function ConversationThread({
             <ArchiveActionButton
               type="button"
               $archived={conversation.archived}
-              disabled={archiving}
+              disabled={archiving || (!conversation.archived && conversation.needsAdmin)}
+              title={!conversation.archived && conversation.needsAdmin ? CONVERSATIONS_TEXT.archiveBlockedWaiting : undefined}
               onClick={onToggleArchive}
             >
               <Icon name="archive" size={14} strokeWidth={2.1} />

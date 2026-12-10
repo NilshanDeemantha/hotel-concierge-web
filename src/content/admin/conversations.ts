@@ -22,6 +22,7 @@ export const CONVERSATIONS_TEXT = {
   archiveSuccess: "Conversation archived.",
   unarchiveSuccess: "Conversation restored to Active.",
   archiveFailed: "Could not update archive status. Try again.",
+  archiveBlockedWaiting: "Reply to the guest or hand the chat back to Xenia before archiving it.",
   archivedBannerAuto:
     "This chat was archived automatically 2 days after check-out. Click Unarchive or send a reply to make it active again.",
   archivedBannerManual:
