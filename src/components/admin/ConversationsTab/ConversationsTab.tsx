@@ -30,7 +30,7 @@ export function ConversationsTab() {
     handBack,
     toggleArchive,
   } = useConversationThread();
-  const [filter, setFilter] = useState<ConversationFilter>("active");
+  const [filter, setFilter] = useState<ConversationFilter>("needs_reply");
   const [search, setSearch] = useState("");
 
   if (list.error) return <LoadError message={list.error} onRetry={list.retry} />;
