@@ -1,6 +1,6 @@
 import { firebaseConfig } from "@/config/firebase";
-import { CHAT_LIMITS } from "@/constants/domain";
-import type { ChatDocument, ChatPayment } from "@/types/chat";
+import { CHAT_LIMITS, GOOGLE_REVIEW_URL, REVIEW_LIMITS } from "@/constants/domain";
+import type { ChatDocument, ChatPayment, ChatReview } from "@/types/chat";
 
 // Only photos from our own Storage bucket are shown; any other link in a message is ignored.
 const PHOTO_PREFIX = `https://firebasestorage.googleapis.com/v0/b/${firebaseConfig.storageBucket}/o/`;
@@ -46,4 +46,44 @@ export function documentOf(value: unknown): ChatDocument | undefined {
     return { url, name };
   }
   return undefined;
+}
+
+function stringField(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+// Only our official Google Maps review URL is ever offered on a review card, whatever a message says.
+export function reviewOf(value: unknown): ChatReview | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const raw = value as Partial<ChatReview>;
+  const bookingId = stringField(raw.bookingId);
+  const googleReviewUrl = stringField(raw.googleReviewUrl);
+  if (!bookingId || googleReviewUrl !== GOOGLE_REVIEW_URL) return undefined;
+
+  const status = raw.status === "submitted" ? "submitted" : "pending";
+  const stars =
+    typeof raw.stars === "number" &&
+    Number.isInteger(raw.stars) &&
+    raw.stars >= REVIEW_LIMITS.minStars &&
+    raw.stars <= REVIEW_LIMITS.maxStars
+      ? raw.stars
+      : undefined;
+  const reviewText = stringField(raw.reviewText) || undefined;
+  const nights = typeof raw.nights === "number" && Number.isFinite(raw.nights) && raw.nights > 0 ? Math.round(raw.nights) : 0;
+
+  return {
+    bookingId,
+    reference: stringField(raw.reference),
+    roomName: stringField(raw.roomName),
+    roomType: stringField(raw.roomType),
+    roomNumber: stringField(raw.roomNumber),
+    mealPlan: stringField(raw.mealPlan),
+    checkIn: stringField(raw.checkIn),
+    checkOut: stringField(raw.checkOut),
+    nights,
+    googleReviewUrl,
+    status,
+    stars,
+    reviewText,
+  };
 }

@@ -2,15 +2,15 @@ import type { LiveQueryResult } from "@/hooks/admin/useLiveQuery";
 import type { Conversation } from "@/models/Conversation";
 import type { Message } from "@/models/Message";
 
-export type ConversationFilter = "all" | "waiting";
+export type ConversationFilter = "needs_reply" | "active" | "all" | "archive";
+export type ConversationFilterCounts = Record<ConversationFilter, number>;
 
 export type ConversationListProps = {
   conversations: Conversation[];
   guestNames: Record<string, string>;
   selectedId: string | undefined;
   filter: ConversationFilter;
-  waitingCount: number;
-  totalCount: number;
+  counts: ConversationFilterCounts;
   search: string;
   onFilterChange: (filter: ConversationFilter) => void;
   onSearchChange: (search: string) => void;
@@ -44,8 +44,10 @@ export type ConversationThreadProps = {
   draft: string;
   sending: boolean;
   handingBack: boolean;
+  archiving: boolean;
   onBack: () => void;
   onDraftChange: (value: string) => void;
   onSend: () => void;
   onHandBack: () => void;
+  onToggleArchive: () => void;
 };

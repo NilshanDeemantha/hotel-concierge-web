@@ -7,6 +7,7 @@ export function Icon({
   size = 20,
   strokeWidth = 2,
   stroke = "currentColor",
+  fill = "none",
   className,
   roundJoin = true,
   children,
@@ -17,7 +18,7 @@ export function Icon({
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="none"
+      fill={fill}
       stroke={stroke}
       strokeWidth={strokeWidth}
       strokeLinecap="round"

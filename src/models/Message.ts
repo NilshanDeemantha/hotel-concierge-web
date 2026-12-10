@@ -2,8 +2,8 @@ import { where, type QueryDocumentSnapshot } from "firebase/firestore";
 import { COLLECTION_LIMITS } from "@/constants/domain";
 import { CONVERSATIONS_TEXT } from "@/content/admin/conversations";
 import type { MessageData } from "@/types/admin";
-import type { ChatDocument, ChatPayment } from "@/types/chat";
-import { documentOf, paymentOf, photosOf } from "@/utils/chat-media";
+import type { ChatDocument, ChatPayment, ChatReview } from "@/types/chat";
+import { documentOf, paymentOf, photosOf, reviewOf } from "@/utils/chat-media";
 import { Model } from "./Model";
 
 /** One message in a conversation (guest, Xenia, or staff). Written by the server only. */
@@ -17,6 +17,7 @@ export class Message extends Model<MessageData> {
   readonly images: string[];
   readonly payment?: ChatPayment;
   readonly document?: ChatDocument;
+  readonly review?: ChatReview;
 
   constructor(data: MessageData) {
     super(data);
@@ -26,6 +27,7 @@ export class Message extends Model<MessageData> {
     this.images = data.images;
     this.payment = data.payment;
     this.document = data.document;
+    this.review = data.review;
   }
 
   static fromSnapshot(snapshot: QueryDocumentSnapshot): Message {
@@ -37,6 +39,7 @@ export class Message extends Model<MessageData> {
       images: photosOf(snapshot.get("images")),
       payment: paymentOf(snapshot.get("payment")),
       document: documentOf(snapshot.get("document")),
+      review: reviewOf(snapshot.get("review")),
     });
   }
 
@@ -50,8 +53,8 @@ export class Message extends Model<MessageData> {
   }
 
   toData(): MessageData {
-    const { id, role, content, createdAt, images, payment, document } = this;
-    return { id, role, content, createdAt, images, payment, document };
+    const { id, role, content, createdAt, images, payment, document, review } = this;
+    return { id, role, content, createdAt, images, payment, document, review };
   }
 
   get isGuest(): boolean {

@@ -1,6 +1,7 @@
 import { CONVERSATIONS_TEXT } from "@/content/admin/conversations";
 import { formatShortDateTime } from "@/utils/format";
 import {
+  ArchivedBadge,
   ListItemAlertDot,
   ListItemAvatar,
   ListItemAvatarWrap,
@@ -20,17 +21,23 @@ export function ConversationListItem({
   selected,
   onSelect,
 }: ConversationListItemProps) {
+  const showNeedsReply = !conversation.archived && conversation.needsAdmin;
+
   return (
     <li>
       <ListItemButton type="button" aria-pressed={selected} $selected={selected} onClick={onSelect}>
         <ListItemAvatarWrap aria-hidden="true">
           <ListItemAvatar>{guestName[0] ?? "?"}</ListItemAvatar>
-          {conversation.needsAdmin ? <ListItemAlertDot /> : null}
+          {showNeedsReply ? <ListItemAlertDot /> : null}
         </ListItemAvatarWrap>
         <ListItemMeta>
           <ListItemTopRow>
             <ListItemName>{guestName}</ListItemName>
-            {conversation.needsAdmin ? (
+            {conversation.archived ? (
+              <ArchivedBadge variant="muted" size="xs">
+                {CONVERSATIONS_TEXT.archivedBadge}
+              </ArchivedBadge>
+            ) : showNeedsReply ? (
               <NeedsReplyBadge variant="danger" size="xs">
                 {CONVERSATIONS_TEXT.needsReply}
               </NeedsReplyBadge>
@@ -39,7 +46,7 @@ export function ConversationListItem({
           <ListItemSubtext>
             {conversation.messageLabel} · {formatShortDateTime(conversation.updatedAt)}
           </ListItemSubtext>
-          {conversation.needsAdmin && conversation.escalationReason ? (
+          {showNeedsReply && conversation.escalationReason ? (
             <ListItemReason>{conversation.escalationReason}</ListItemReason>
           ) : null}
         </ListItemMeta>

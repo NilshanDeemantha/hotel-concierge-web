@@ -11,7 +11,7 @@ const DAY_FREE_CLASS = "border-white/85 bg-white/80 text-ink hover:border-brand/
 
 export const AvailabilityCard = tw(
   "div",
-  "liquid-glass-strong liquid-glass-sheen liquid-glass-border-strong flex max-w-5xl flex-col gap-5 rounded-[28px] p-5 @xl:p-7",
+  "liquid-glass-strong liquid-glass-sheen liquid-glass-border-strong flex w-full flex-col gap-5 rounded-[28px] p-5 @xl:p-7",
 );
 export const AvailabilityHeader = tw(
   "div",

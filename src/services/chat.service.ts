@@ -2,7 +2,7 @@ import { collection, limit, onSnapshot, orderBy, query, where, type Unsubscribe 
 import { COLLECTION_LIMITS } from "@/constants/domain";
 import { db } from "@/lib/firebase";
 import type { ChatMessage, ChatMessageRole } from "@/types/chat";
-import { documentOf, paymentOf, photosOf } from "@/utils/chat-media";
+import { documentOf, paymentOf, photosOf, reviewOf } from "@/utils/chat-media";
 import { authenticatedPost } from "./http.service";
 
 /** Posts a guest chat message to the server, which persists it and queues Xenia's reply. */
@@ -34,6 +34,7 @@ export function subscribeToGuestMessages(
           images: photosOf(docSnap.get("images")),
           payment: paymentOf(docSnap.get("payment")),
           document: documentOf(docSnap.get("document")),
+          review: reviewOf(docSnap.get("review")),
         }))
         .reverse();
       onMessages(messages);

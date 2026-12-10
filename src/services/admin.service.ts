@@ -9,3 +9,8 @@ export function sendStaffMessage(conversationId: string, text: string): Promise<
 export function handBackConversation(conversationId: string): Promise<void> {
   return authenticatedPost("admin_hand_back", { conversationId });
 }
+
+/** Archives or restores (unarchives) a guest conversation manually from the staff console. */
+export function setConversationArchived(conversationId: string, archived: boolean): Promise<void> {
+  return authenticatedPost("admin_archive_conversation", { conversationId, archived });
+}
