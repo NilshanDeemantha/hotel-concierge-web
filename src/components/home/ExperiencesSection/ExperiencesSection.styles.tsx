@@ -5,7 +5,7 @@ import { tw } from "@/styles/tw";
 
 export const ExperiencesFilterBar = tw("div", "mt-6 flex flex-wrap items-center justify-between gap-3");
 export const ExperiencesCount = tw("p", "text-sm text-muted");
-export const ExperiencesGrid = tw("ul", "mt-6 grid gap-5 @xl:grid-cols-2 @4xl:grid-cols-4");
+export const ExperiencesGrid = tw("ul", "mt-6 grid grid-cols-1 gap-5 @xl:grid-cols-2 @4xl:grid-cols-4");
 
 export const ExperienceCardItem = tw(
   "li",

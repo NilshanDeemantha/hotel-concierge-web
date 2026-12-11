@@ -4,7 +4,7 @@ import { SITE } from "@/content/site";
 import { AccountNav } from "./AccountNav";
 import { MainNav } from "./MainNav";
 import { MobileNav } from "./MobileNav";
-import { BrandLink, HeaderBar, HeaderInner, HeaderRightGroup } from "./SiteHeader.styles";
+import { BrandLink, BrandName, HeaderBar, HeaderInner, HeaderRightGroup } from "./SiteHeader.styles";
 
 export function SiteHeader() {
   return (
@@ -12,7 +12,7 @@ export function SiteHeader() {
       <HeaderInner>
         <BrandLink href={ROUTES.home}>
           <Logo height={40} alt="" />
-          {SITE.name}
+          <BrandName>{SITE.name}</BrandName>
         </BrandLink>
         <MainNav />
         <HeaderRightGroup>

@@ -12,7 +12,7 @@ export const AdminHeaderCard = tw(
   "header",
   "liquid-glass liquid-glass-sheen liquid-glass-border flex flex-wrap items-center justify-between gap-4 rounded-[26px] px-5 py-4 @xl:px-6 @xl:py-5",
 );
-export const AdminHeaderMeta = tw("div", "relative z-10 min-w-0 flex-1");
+export const AdminHeaderMeta = tw("div", "relative z-10 min-w-64 flex-1");
 export const AdminHeaderEyebrow = tw(
   "p",
   "text-[11px] font-bold tracking-widest text-brand uppercase",

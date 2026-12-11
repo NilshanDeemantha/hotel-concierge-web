@@ -6,7 +6,7 @@ import { getButtonClassName } from "@/styles/primitives";
 import { tw } from "@/styles/tw";
 import { cn } from "@/utils/cn";
 
-export const DiningLayout = tw("div", "mt-7 grid gap-6 @4xl:grid-cols-[0.88fr_1.12fr] @4xl:items-stretch");
+export const DiningLayout = tw("div", "mt-7 grid grid-cols-1 gap-6 @4xl:grid-cols-[0.88fr_1.12fr] @4xl:items-stretch");
 
 export const DiningMediaColumn = tw("div", "flex flex-col gap-4");
 export const DiningPhotoFrame = tw(

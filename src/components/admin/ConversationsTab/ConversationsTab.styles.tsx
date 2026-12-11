@@ -8,7 +8,7 @@ export const ConversationsStack = tw("div", "flex flex-col gap-4");
 
 export const SplitShell = tw(
   "div",
-  "liquid-glass-strong liquid-glass-border-strong grid h-[calc(100dvh-12.5rem)] min-h-[520px] overflow-hidden rounded-[28px] @3xl:h-[calc(100dvh-11.5rem)] @4xl:grid-cols-[360px_1fr]",
+  "liquid-glass-strong liquid-glass-border-strong grid h-[calc(100dvh-12.5rem)] min-h-[520px] grid-cols-1 overflow-hidden rounded-[28px] @3xl:h-[calc(100dvh-11.5rem)] @4xl:grid-cols-[360px_minmax(0,1fr)]",
 );
 
 export const ListColumn = tw("div", ({ $hiddenOnMobile }: { $hiddenOnMobile: boolean }) =>
@@ -64,8 +64,8 @@ export const ListItemAlertDot = tw(
   "absolute -top-0.5 -right-0.5 size-3 rounded-full border-2 border-white bg-danger-solid",
 );
 export const ListItemMeta = tw("span", "min-w-0 flex-1");
-export const ListItemTopRow = tw("span", "flex items-center justify-between gap-2");
-export const ListItemName = tw("span", "truncate text-sm font-semibold text-ink");
+export const ListItemTopRow = tw("span", "flex flex-wrap items-center gap-x-2 gap-y-1");
+export const ListItemName = tw("span", "min-w-0 grow truncate text-sm font-semibold text-ink");
 export const ListItemSubtext = tw("span", "mt-0.5 block truncate text-xs text-muted tabular-nums");
 export const ListItemReason = tw(
   "span",
@@ -90,9 +90,9 @@ export const EmptyThreadText = tw("p", "text-sm leading-relaxed text-muted");
 
 export const ThreadHeader = tw(
   "header",
-  "flex items-center justify-between gap-3 border-b border-brand/12 bg-white/60 px-4 py-3 backdrop-blur-sm",
+  "flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-brand/12 bg-white/60 px-4 py-3 backdrop-blur-sm",
 );
-export const ThreadHeaderLeft = tw("div", "flex min-w-0 items-center gap-2.5");
+export const ThreadHeaderLeft = tw("div", "flex min-w-0 grow items-center gap-2.5");
 export const ThreadHeaderActions = tw("div", "flex shrink-0 items-center gap-2");
 export const ArchiveActionButton = tw("button", ({ $archived }: { $archived: boolean }) =>
   cn(
@@ -115,7 +115,7 @@ export const ThreadGuestAvatar = tw(
   "grid size-9 shrink-0 place-items-center rounded-full bg-brand font-serif text-sm font-semibold text-white uppercase",
 );
 export const ThreadGuestName = tw("p", "truncate font-serif text-lg leading-tight font-semibold text-ink");
-export const ThreadGuestSub = tw("p", "text-xs text-muted tabular-nums");
+export const ThreadGuestSub = tw("p", "text-xs whitespace-nowrap text-muted tabular-nums");
 
 export const EscalationBannerRoot = tw(
   "div",
@@ -125,9 +125,9 @@ export const EscalationIconBox = tw(
   "span",
   "flex size-9 shrink-0 items-center justify-center rounded-xl bg-danger/12 text-danger-ink",
 );
-export const EscalationText = tw("p", "min-w-0 flex-1");
+export const EscalationText = tw("p", "min-w-48 flex-1");
 export const EscalationReason = tw("span", "font-semibold");
-export const EscalationHint = tw("span", "mt-0.5 block text-xs text-danger-ink");
+export const EscalationHint = tw("span", "mt-0.5 hidden text-xs text-danger-ink @xl:block");
 export const HandBackButton = tw(Button, "min-h-9 shrink-0 px-3.5 text-xs");
 
 export const ThreadMessages = tw("div", "flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-5");

@@ -1,6 +1,6 @@
 import { firebaseConfig } from "@/config/firebase";
 import { CHAT_LIMITS, GOOGLE_REVIEW_URL, REVIEW_LIMITS } from "@/constants/domain";
-import type { ChatChannel, ChatDocument, ChatPayment, ChatReview } from "@/types/chat";
+import type { ChatChannel, ChatDocument, ChatPayment, ChatReview, ChatVoice } from "@/types/chat";
 
 export function channelOf(value: unknown): ChatChannel | undefined {
   return value === "whatsapp" ? value : undefined;
@@ -50,6 +50,15 @@ export function documentOf(value: unknown): ChatDocument | undefined {
     return { url, name };
   }
   return undefined;
+}
+
+// Only a voice note from the voice folder of our own bucket is ever played, whatever a message says.
+const VOICE_PREFIX = `${PHOTO_PREFIX}voice%2F`;
+
+export function voiceOf(value: unknown): ChatVoice | undefined {
+  const { url, transcript } = (value ?? {}) as Partial<ChatVoice>;
+  if (typeof url !== "string" || !url.startsWith(VOICE_PREFIX)) return undefined;
+  return { url, transcript: typeof transcript === "string" ? transcript.trim() || undefined : undefined };
 }
 
 function stringField(value: unknown): string {

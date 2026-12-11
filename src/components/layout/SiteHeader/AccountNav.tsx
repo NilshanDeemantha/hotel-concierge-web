@@ -27,13 +27,13 @@ export function AccountNav() {
         <>
           {isAdmin === true ? (
             <AdminPanelLink href={ROUTES.admin} aria-label={HEADER_TEXT.backToAdmin}>
-              <Icon name="shield" size={15} strokeWidth={2.2} />
+              <Icon name="shield" size={15} strokeWidth={2.2} className="@max-sm:hidden" />
               <AdminLabelFull>{HEADER_TEXT.adminPanel}</AdminLabelFull>
               <AdminLabelShort>{HEADER_TEXT.adminShort}</AdminLabelShort>
             </AdminPanelLink>
           ) : isRestaurant === true ? (
             <AdminPanelLink href={ROUTES.restaurant} aria-label={HEADER_TEXT.backToRestaurant}>
-              <Icon name="dining" size={15} strokeWidth={2.2} />
+              <Icon name="dining" size={15} strokeWidth={2.2} className="@max-sm:hidden" />
               <AdminLabelFull>{HEADER_TEXT.restaurantPanel}</AdminLabelFull>
               <AdminLabelShort>{HEADER_TEXT.restaurantShort}</AdminLabelShort>
             </AdminPanelLink>
@@ -42,7 +42,7 @@ export function AccountNav() {
           <Button
             variant="outline"
             size="sm"
-            className={hasPortal ? "hidden whitespace-nowrap @lg:inline-flex" : "whitespace-nowrap"}
+            className={hasPortal ? "whitespace-nowrap @max-lg:hidden" : "whitespace-nowrap"}
             onClick={() => void signOutUser()}
           >
             {HEADER_TEXT.signOut}

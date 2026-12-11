@@ -22,12 +22,13 @@ export function ChatPanelMessages({ firstName, messages, typing }: ChatPanelMess
       {messages.map((message) => (
         <MessageBubble key={message.id} $isUser={message.role === "user"}>
           {message.channel ? <ChannelTag>{CHAT_TEXT.viaWhatsApp}</ChannelTag> : null}
-          {message.text}
+          {message.voice ? null : message.text}
           <MessageAttachments
             payment={message.payment}
             document={message.document}
             review={message.review}
             images={message.images}
+            voice={message.voice}
           />
         </MessageBubble>
       ))}

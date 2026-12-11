@@ -21,7 +21,7 @@ export const AvailabilityTitleGroup = tw("div", "min-w-0");
 export const AvailabilitySubtitle = tw("p", "mt-0.5 text-xs font-medium text-muted");
 export const AvailabilityBody = tw(
   "div",
-  "relative z-10 grid gap-6 @4xl:grid-cols-[1.15fr_1fr] @4xl:items-start",
+  "relative z-10 grid grid-cols-1 gap-6 @4xl:grid-cols-[1.15fr_1fr] @4xl:items-start",
 );
 export const CalendarColumn = tw(
   "div",
@@ -67,5 +67,5 @@ export const AvailabilityFormRoot = tw(
   "form",
   "flex flex-col gap-4 rounded-2xl border border-brand/12 bg-white/60 p-4 backdrop-blur-xs @xl:p-5",
 );
-export const AvailabilityFieldsGrid = tw("div", "grid gap-4 @xl:grid-cols-2");
+export const AvailabilityFieldsGrid = tw("div", "grid grid-cols-1 gap-4 @xl:grid-cols-2");
 export const ApplyAvailabilityButton = tw(Button, "liquid-glass-accent @xl:w-auto");
