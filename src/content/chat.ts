@@ -26,6 +26,12 @@ export const CHAT_TEXT = {
   messageLabel: "Type your message",
   messagePlaceholder: "Write to Xenia",
   send: "Send",
+  recordVoice: "Record a voice message",
+  sendVoice: "Send voice message",
+  cancelVoice: "Cancel voice message",
+  recording: (time: string) => `Recording ${time}`,
+  micUnavailable: "Allow microphone access in your browser to send a voice message.",
+  voiceNote: "Voice message",
   staffUnavailable: "Xenia guest chat is not available for internal staff accounts.",
   disclaimer: "Xenia is an AI and can make mistakes. Demo data only.",
 } as const;

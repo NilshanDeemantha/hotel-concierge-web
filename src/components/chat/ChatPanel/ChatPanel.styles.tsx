@@ -46,4 +46,12 @@ export const ComposerSendButton = tw(
   "button",
   "flex size-11 flex-none items-center justify-center rounded-full bg-brand text-white disabled:opacity-50",
 );
+export const ComposerRecording = tw(
+  "p",
+  "flex h-11 min-w-0 flex-1 items-center rounded-full border border-line bg-bg px-4 text-base text-ink",
+);
+export const ComposerCancelButton = tw(
+  "button",
+  "flex size-11 flex-none items-center justify-center rounded-full border border-line bg-bg text-ink",
+);
 export const ComposerDisclaimer = tw("p", "mt-1.5 text-center text-[11.5px] text-muted");

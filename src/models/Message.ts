@@ -2,8 +2,8 @@ import { where, type QueryDocumentSnapshot } from "firebase/firestore";
 import { COLLECTION_LIMITS } from "@/constants/domain";
 import { CONVERSATIONS_TEXT } from "@/content/admin/conversations";
 import type { MessageData } from "@/types/admin";
-import type { ChatChannel, ChatDocument, ChatPayment, ChatReview } from "@/types/chat";
-import { channelOf, documentOf, paymentOf, photosOf, reviewOf } from "@/utils/chat-media";
+import type { ChatChannel, ChatDocument, ChatPayment, ChatReview, ChatVoice } from "@/types/chat";
+import { channelOf, documentOf, paymentOf, photosOf, reviewOf, voiceOf } from "@/utils/chat-media";
 import { Model } from "./Model";
 
 /** One message in a conversation (guest, Xenia, or staff). Written by the server only. */
@@ -19,6 +19,7 @@ export class Message extends Model<MessageData> {
   readonly payment?: ChatPayment;
   readonly document?: ChatDocument;
   readonly review?: ChatReview;
+  readonly voice?: ChatVoice;
 
   constructor(data: MessageData) {
     super(data);
@@ -30,6 +31,7 @@ export class Message extends Model<MessageData> {
     this.payment = data.payment;
     this.document = data.document;
     this.review = data.review;
+    this.voice = data.voice;
   }
 
   static fromSnapshot(snapshot: QueryDocumentSnapshot): Message {
@@ -43,6 +45,7 @@ export class Message extends Model<MessageData> {
       payment: paymentOf(snapshot.get("payment")),
       document: documentOf(snapshot.get("document")),
       review: reviewOf(snapshot.get("review")),
+      voice: voiceOf(snapshot.get("voice")),
     });
   }
 
@@ -56,8 +59,8 @@ export class Message extends Model<MessageData> {
   }
 
   toData(): MessageData {
-    const { id, role, channel, content, createdAt, images, payment, document, review } = this;
-    return { id, role, channel, content, createdAt, images, payment, document, review };
+    const { id, role, channel, content, createdAt, images, payment, document, review, voice } = this;
+    return { id, role, channel, content, createdAt, images, payment, document, review, voice };
   }
 
   get isGuest(): boolean {

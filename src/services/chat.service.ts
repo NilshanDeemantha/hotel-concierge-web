@@ -2,12 +2,18 @@ import { collection, limit, onSnapshot, orderBy, query, where, type Unsubscribe 
 import { COLLECTION_LIMITS } from "@/constants/domain";
 import { db } from "@/lib/firebase";
 import type { ChatMessage, ChatMessageRole } from "@/types/chat";
-import { channelOf, documentOf, paymentOf, photosOf, reviewOf } from "@/utils/chat-media";
+import { channelOf, documentOf, paymentOf, photosOf, reviewOf, voiceOf } from "@/utils/chat-media";
 import { authenticatedPost } from "./http.service";
+import { uploadVoiceNote } from "./storage.service";
 
 /** Posts a guest chat message to the server, which persists it and queues Xenia's reply. */
 export async function sendGuestMessage(text: string): Promise<void> {
   await authenticatedPost("send_message", { text });
+}
+
+/** Uploads a guest's recorded voice note, then posts it so the server transcribes it and queues Xenia's reply. */
+export async function sendGuestVoiceNote(uid: string, audio: Blob): Promise<void> {
+  await authenticatedPost("send_message", { voiceUrl: await uploadVoiceNote(uid, audio) });
 }
 
 /** Subscribes to live chat messages belonging to a guest user (ordered oldest to newest). */
@@ -36,6 +42,7 @@ export function subscribeToGuestMessages(
           payment: paymentOf(docSnap.get("payment")),
           document: documentOf(docSnap.get("document")),
           review: reviewOf(docSnap.get("review")),
+          voice: voiceOf(docSnap.get("voice")),
         }))
         .reverse();
       onMessages(messages);

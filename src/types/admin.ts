@@ -121,4 +121,5 @@ export type MessageData = {
   payment?: import("./chat").ChatPayment;
   document?: import("./chat").ChatDocument;
   review?: import("./chat").ChatReview;
+  voice?: import("./chat").ChatVoice;
 };

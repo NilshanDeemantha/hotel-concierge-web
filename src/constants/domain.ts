@@ -555,6 +555,9 @@ export const CHAT_LIMITS = {
   // Same limit as the server, which is the authoritative check.
   maxMessageChars: 1000,
   maxFileNameChars: 120,
+  // Voice notes stop recording after this long; 32 kbps keeps two minutes well under the 5 MB upload limit.
+  maxVoiceSeconds: 120,
+  voiceBitsPerSecond: 32_000,
 } as const;
 
 /** Official Google Maps direct Write-a-Review URL for Thambili Bay Hotel (must match server config.py). */

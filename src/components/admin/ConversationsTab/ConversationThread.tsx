@@ -145,14 +145,16 @@ export function ConversationThread({
                   <span>{formatShortDateTime(message.createdAt)}</span>
                 </BubbleCaption>
                 <ThreadBubble $tone={tone}>
-                  {message.content}
+                  {message.voice ? null : message.content}
                   <MessageAttachments
                     payment={message.payment}
                     document={message.document}
                     review={message.review}
                     images={message.images}
+                    voice={message.voice}
                     readOnlyPayment
                     readOnlyReview
+                    showVoiceTranscript
                   />
                 </ThreadBubble>
               </BubbleWrapper>
