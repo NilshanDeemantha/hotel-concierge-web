@@ -12,7 +12,7 @@ export const HeaderInner = tw(
 );
 export const BrandLink = tw(
   Link,
-  "relative z-10 flex shrink-0 items-center gap-2 font-serif text-base font-semibold tracking-tight whitespace-nowrap text-brand transition-opacity hover:opacity-90 @sm:text-lg @xl:gap-2.5 @xl:text-[20px] @6xl:text-[22px]",
+  "relative z-10 flex min-w-0 items-center gap-2 font-serif text-base font-semibold tracking-tight whitespace-nowrap text-brand transition-opacity hover:opacity-90 @sm:text-lg @xl:gap-2.5 @xl:text-[20px] @6xl:text-[22px]",
 );
 export const MainNavBar = tw(
   "nav",
@@ -22,6 +22,7 @@ export const MainNavLink = tw(
   Link,
   "rounded-full px-2.5 py-1.5 whitespace-nowrap text-ink/85 transition-all hover:bg-white/80 hover:text-brand hover:shadow-xs @6xl:px-3.5",
 );
+export const BrandName = tw("span", "truncate");
 export const HeaderRightGroup = tw("div", "flex shrink-0 items-center gap-2");
 export const AccountNavBar = tw("nav", "relative z-10 flex min-h-11 items-center gap-2");
 export const AccountUserLabel = tw("span", "hidden max-w-36 truncate text-sm text-muted @7xl:inline");

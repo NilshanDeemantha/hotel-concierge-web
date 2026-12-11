@@ -5,7 +5,7 @@ import { getButtonClassName } from "@/styles/primitives";
 import { tw } from "@/styles/tw";
 import { cn } from "@/utils/cn";
 
-export const ContactGrid = tw("ul", "mt-7 grid gap-5 @xl:grid-cols-2 @5xl:grid-cols-4");
+export const ContactGrid = tw("ul", "mt-7 grid grid-cols-1 gap-5 @xl:grid-cols-2 @5xl:grid-cols-4");
 export const ContactCardFrame = tw(
   Card,
   "liquid-glass-interactive hover:-translate-y-0.5",

@@ -2,7 +2,7 @@ import { Badge } from "@/components/ui/Badge";
 import { tw } from "@/styles/tw";
 
 export const BookingsStack = tw("div", "flex flex-col gap-5");
-export const BookingsGrid = tw("ul", "grid gap-4 @3xl:grid-cols-2 @6xl:grid-cols-3");
+export const BookingsGrid = tw("ul", "grid grid-cols-1 gap-4 @3xl:grid-cols-2 @6xl:grid-cols-3");
 
 export const BookingCardFrame = tw(
   "li",

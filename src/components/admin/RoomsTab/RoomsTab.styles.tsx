@@ -6,7 +6,7 @@ import { getButtonClassName } from "@/styles/primitives";
 import { tw } from "@/styles/tw";
 
 export const RoomsStack = tw("div", "flex flex-col gap-5");
-export const RoomGrid = tw("ul", "grid gap-5 @2xl:grid-cols-2 @6xl:grid-cols-3");
+export const RoomGrid = tw("ul", "grid grid-cols-1 gap-5 @2xl:grid-cols-2 @6xl:grid-cols-3");
 
 export const AddRoomButton = tw(
   "button",
@@ -90,7 +90,7 @@ export const RoomFormSectionTitle = tw(
   "h3",
   "text-xs font-bold tracking-widest text-brand uppercase",
 );
-export const RoomFormGrid = tw("div", "grid gap-4 @xl:grid-cols-2");
+export const RoomFormGrid = tw("div", "grid grid-cols-1 gap-4 @xl:grid-cols-2");
 export const DiscountPreviewField = tw("label", "flex flex-col gap-1.5 text-sm font-semibold");
 export const DiscountPreviewBox = tw(
   "div",
@@ -124,7 +124,7 @@ export const AmenitiesHeaderBar = tw(
 export const RoomLegend = tw("legend", "text-sm font-semibold text-ink");
 export const AmenitiesHint = tw("p", "mt-0.5 text-xs leading-relaxed text-muted");
 export const AmenitiesHeaderActions = tw("div", "flex flex-wrap items-center gap-2");
-export const AmenitiesGroupsList = tw("div", "grid gap-3 @2xl:grid-cols-2");
+export const AmenitiesGroupsList = tw("div", "grid grid-cols-1 gap-3 @2xl:grid-cols-2");
 export const AmenitiesGroupCard = tw(
   "div",
   "flex flex-col gap-2.5 rounded-2xl border border-brand/12 bg-white/55 p-3.5 backdrop-blur-xs",

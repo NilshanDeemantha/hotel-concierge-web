@@ -3,7 +3,7 @@ import { tw } from "@/styles/tw";
 import { cn } from "@/utils/cn";
 
 export const PaymentsStack = tw("div", "flex flex-col gap-5");
-export const PaymentsGrid = tw("ul", "grid gap-4 @3xl:grid-cols-2 @6xl:grid-cols-3");
+export const PaymentsGrid = tw("ul", "grid grid-cols-1 gap-4 @3xl:grid-cols-2 @6xl:grid-cols-3");
 
 export const PaymentCardFrame = tw(
   "li",
