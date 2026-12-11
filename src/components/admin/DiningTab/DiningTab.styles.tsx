@@ -3,7 +3,7 @@ import { tw } from "@/styles/tw";
 import { cn } from "@/utils/cn";
 
 export const DiningStack = tw("div", "flex flex-col gap-5");
-export const DiningGrid = tw("ul", "grid gap-4 @3xl:grid-cols-2 @6xl:grid-cols-3");
+export const DiningGrid = tw("ul", "grid grid-cols-1 gap-4 @3xl:grid-cols-2 @6xl:grid-cols-3");
 
 export const DiningCardFrame = tw(
   "article",

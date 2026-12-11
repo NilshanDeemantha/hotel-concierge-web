@@ -25,20 +25,20 @@ export type StatTone = keyof typeof STAT_ICON_TONES;
 
 const StatCardFrame = tw(
   "li",
-  "liquid-glass liquid-glass-border flex items-center gap-3.5 rounded-[22px] px-4 py-3.5",
+  "liquid-glass liquid-glass-border flex flex-col items-start gap-2.5 rounded-[22px] px-4 py-3.5 @xl:flex-row @xl:items-center @xl:gap-3.5",
 );
 const StatIconBox = tw("span", ({ $tone }: { $tone: StatTone }) =>
   cn("flex size-11 shrink-0 items-center justify-center rounded-2xl border shadow-xs", STAT_ICON_TONES[$tone]),
 );
-const StatBody = tw("div", "min-w-0");
+const StatBody = tw("div", "w-full min-w-0");
 const StatValue = tw("p", ({ $compact }: { $compact?: boolean }) =>
   cn(
-    "truncate font-serif leading-tight font-semibold text-ink tabular-nums",
+    "font-serif leading-tight font-semibold break-words text-ink tabular-nums",
     $compact ? "text-base @xl:text-lg" : "text-xl @xl:text-2xl",
   ),
 );
-const StatLabel = tw("p", "mt-0.5 truncate text-xs font-medium text-muted");
-const StatHint = tw("p", "mt-0.5 truncate text-[11px] font-medium text-muted/80 tabular-nums");
+const StatLabel = tw("p", "mt-0.5 text-xs font-medium text-muted");
+const StatHint = tw("p", "mt-0.5 text-[11px] font-medium text-muted/80 tabular-nums");
 
 export function AdminStatCard({
   icon,
@@ -128,10 +128,11 @@ const DateBarShell = tw(
 );
 const DateBarLabel = tw(
   "span",
-  "inline-flex items-center gap-1.5 text-xs font-bold tracking-wider whitespace-nowrap text-brand uppercase",
+  "inline-flex w-full items-center gap-1.5 text-xs font-bold tracking-wider whitespace-nowrap text-brand uppercase @2xl:w-auto",
 );
 const DateInputsGroup = tw("div", "flex flex-1 flex-wrap items-center gap-2.5");
 const DateFieldLabel = tw("label", "inline-flex items-center gap-2 text-xs font-semibold text-muted");
+const DateFieldName = tw("span", "w-9 shrink-0 @2xl:w-auto");
 const DateFieldInput = tw(
   "input",
   "h-9 rounded-xl border border-brand/18 bg-white/85 px-3 text-xs font-medium text-ink tabular-nums focus:border-brand focus:bg-white focus:outline-none",
@@ -171,7 +172,7 @@ export function AdminDateRangeFilter({
       </DateBarLabel>
       <DateInputsGroup>
         <DateFieldLabel>
-          <span>{fromLabel}</span>
+          <DateFieldName>{fromLabel}</DateFieldName>
           <DateFieldInput
             type="date"
             value={from}
@@ -181,7 +182,7 @@ export function AdminDateRangeFilter({
           />
         </DateFieldLabel>
         <DateFieldLabel>
-          <span>{toLabel}</span>
+          <DateFieldName>{toLabel}</DateFieldName>
           <DateFieldInput
             type="date"
             value={to}

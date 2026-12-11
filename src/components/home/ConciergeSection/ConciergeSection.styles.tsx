@@ -13,7 +13,7 @@ export const ConciergeHeader = tw("div", "flex flex-col gap-3 @4xl:flex-row @4xl
 export const ConciergeEyebrow = tw(Eyebrow, "text-brand-tint");
 export const ConciergeTitle = tw(SectionTitle, "max-w-[20ch]");
 export const ConciergeSubtitle = tw("p", "max-w-[44ch] text-base leading-relaxed text-brand-pale");
-export const ConciergeGrid = tw("ul", "mt-8 grid gap-5 @3xl:grid-cols-3");
+export const ConciergeGrid = tw("ul", "mt-8 grid grid-cols-1 gap-5 @3xl:grid-cols-3");
 export const ConciergeCardFrame = tw(
   Card,
   "transition-all duration-300 hover:-translate-y-1 hover:border-gold/55 hover:bg-white/15",

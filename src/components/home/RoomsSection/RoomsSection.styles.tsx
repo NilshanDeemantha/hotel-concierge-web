@@ -25,7 +25,7 @@ export const ViewModeButton = tw("button", ({ $active }: { $active: boolean }) =
   ),
 );
 
-export const RoomsGrid = tw("ul", "mt-6 grid gap-6 @2xl:grid-cols-2 @4xl:grid-cols-3");
+export const RoomsGrid = tw("ul", "mt-6 grid grid-cols-1 gap-6 @2xl:grid-cols-2 @4xl:grid-cols-3");
 
 export const RoomsStateCard = tw(
   "div",
