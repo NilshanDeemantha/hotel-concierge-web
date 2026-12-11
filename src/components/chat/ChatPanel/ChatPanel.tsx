@@ -10,13 +10,13 @@ import { useChatMessages } from "./useChatMessages";
 
 export function ChatPanel({ user, onClose }: ChatPanelProps) {
   const firstName = user.displayName?.split(" ")[0];
-  const { messages, typing, sending, send } = useChatMessages(user);
+  const { messages, typing, sending, send, sendVoice } = useChatMessages(user);
 
   return (
     <PanelAside aria-label={CHAT_TEXT.panelLabel}>
       <ChatPanelHeader onClose={onClose} />
       <ChatPanelMessages firstName={firstName} messages={messages} typing={typing} />
-      <ChatPanelComposer sending={sending} onSend={send} />
+      <ChatPanelComposer sending={sending} onSend={send} onSendVoice={sendVoice} />
     </PanelAside>
   );
 }

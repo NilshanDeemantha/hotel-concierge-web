@@ -1,13 +1,18 @@
 import type { User } from "firebase/auth";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { sendGuestMessage, subscribeToGuestMessages, subscribeToGuestTyping } from "@/services/chat.service";
+import {
+  sendGuestMessage,
+  sendGuestVoiceNote,
+  subscribeToGuestMessages,
+  subscribeToGuestTyping,
+} from "@/services/chat.service";
 import type { ChatMessage } from "@/types/chat";
 import { getErrorMessage } from "@/utils/errors";
 
 /**
  * Live guest concierge conversation: subscribes to Firestore messages and typing status,
- * and exposes a `send` handler that posts through the server API.
+ * and exposes `send` / `sendVoice` handlers that post through the server API.
  */
 export function useChatMessages(user: User) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -39,5 +44,19 @@ export function useChatMessages(user: User) {
     }
   }, []);
 
-  return { messages, typing, sending, send };
+  const sendVoice = useCallback(
+    async (audio: Blob): Promise<void> => {
+      setSending(true);
+      try {
+        await sendGuestVoiceNote(user.uid, audio);
+      } catch (error) {
+        toast.error(getErrorMessage(error));
+      } finally {
+        setSending(false);
+      }
+    },
+    [user.uid],
+  );
+
+  return { messages, typing, sending, send, sendVoice };
 }

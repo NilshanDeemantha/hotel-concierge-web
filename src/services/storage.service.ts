@@ -18,3 +18,11 @@ export async function uploadRoomPhotos(roomId: string, files: File[]): Promise<s
 
   return results.flatMap((result) => (result.status === "fulfilled" ? [result.value] : []));
 }
+
+/** Uploads a guest's voice note to `voice/<uid>/` (storage.rules allows only their own folder) and returns its URL. */
+export async function uploadVoiceNote(uid: string, audio: Blob): Promise<string> {
+  // shortcut: a note whose send then fails stays in Storage until the bucket's 30-day lifecycle rule removes it.
+  const fileRef = ref(storage, `voice/${uid}/${crypto.randomUUID()}`);
+  await uploadBytes(fileRef, audio, { contentType: audio.type });
+  return getDownloadURL(fileRef);
+}

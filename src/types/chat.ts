@@ -19,6 +19,12 @@ export type ChatDocument = {
   name: string;
 };
 
+/** A guest's voice note in our own Storage bucket; `transcript` is set by the server and shown to staff only. */
+export type ChatVoice = {
+  url: string;
+  transcript?: string;
+};
+
 export type ReviewCategory = `${ReviewCategoryEnum}`;
 export type ReviewOption = `${ReviewOptionEnum}`;
 export type ReviewRatings = Record<ReviewCategory, ReviewOption>;
@@ -70,6 +76,7 @@ export type ChatMessage = {
   payment?: ChatPayment;
   document?: ChatDocument;
   review?: ChatReview;
+  voice?: ChatVoice;
 };
 
 export type ChatState = {
