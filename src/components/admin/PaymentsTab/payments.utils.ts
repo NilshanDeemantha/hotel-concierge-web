@@ -76,7 +76,9 @@ export const PAYMENT_FILTER_OPTIONS: ReadonlyArray<FilterOption> = [
 ];
 
 function isStayCompleted(booking: BookingData | undefined, todayIso: string): boolean {
-  return Boolean(booking && todayIso && booking.checkOut && booking.checkOut < todayIso);
+  if (!booking) return false;
+  if (booking.status === "checked_out") return true;
+  return Boolean(todayIso && booking.checkOut && booking.checkOut < todayIso);
 }
 
 function classifyPayment(
