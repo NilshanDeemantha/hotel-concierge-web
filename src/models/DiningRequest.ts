@@ -33,17 +33,23 @@ export class DiningRequest extends Model<DiningRequestData> {
 
   static fromSnapshot(snapshot: QueryDocumentSnapshot): DiningRequest {
     const rawItems: unknown[] = Array.isArray(snapshot.get("items")) ? snapshot.get("items") : [];
+    const rawIncluded = snapshot.get("includedInMealPlan");
+    const rawBillable = snapshot.get("billableLKR");
     return new DiningRequest({
       id: snapshot.id,
       reference: asString(snapshot.get("reference")),
       status: asString(snapshot.get("status")),
       guestName: asString(snapshot.get("guestName")),
       roomNumber: asString(snapshot.get("roomNumber")),
+      bookingId: asString(snapshot.get("bookingId")),
       bookingReference: asString(snapshot.get("bookingReference")),
       meal: asString(snapshot.get("meal")),
       service: asString(snapshot.get("service")),
       items: rawItems.map(parseDiningItem),
       totalLKR: asNumber(snapshot.get("totalLKR")),
+      mealPlan: asString(snapshot.get("mealPlan")),
+      includedInMealPlan: typeof rawIncluded === "boolean" ? rawIncluded : null,
+      billableLKR: typeof rawBillable === "number" ? rawBillable : null,
       prepMinutes: asNumber(snapshot.get("prepMinutes")),
       changeWindowMinutes: asNumber(snapshot.get("changeWindowMinutes")),
       requestedFor: Model.toDate(snapshot.get("requestedFor")),

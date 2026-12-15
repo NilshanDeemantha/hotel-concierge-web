@@ -22,11 +22,84 @@ export type AvailabilityData = {
 
 export type AvailabilityRangeErrorCode = "badDates" | "badRange" | "tooLong" | "badNote";
 
+export type GuestIdType = "nic" | "passport" | "driving_license";
+
+export type AdultGuestRegistration = {
+  id: string;
+  fullName: string;
+  idType: GuestIdType;
+  idNumber: string;
+  nationality: string;
+  passportExpiry: string;
+  phone: string;
+  email: string;
+  address: string;
+};
+
+export type ChildGuestRegistration = {
+  id: string;
+  fullName: string;
+  ageOrNote: string;
+};
+
+export type CheckInRegistration = {
+  primaryGuestName: string;
+  idType: GuestIdType;
+  idNumber: string;
+  nationality: string;
+  passportExpiry: string;
+  phone: string;
+  email: string;
+  address: string;
+  vehicleNumber: string;
+  adultsCount: number;
+  childrenCount: number;
+  adultGuests: AdultGuestRegistration[];
+  childGuests: ChildGuestRegistration[];
+  keyCardsIssued: number;
+  notes: string;
+  policyAccepted: boolean;
+};
+
+/** Front-desk incidental categories (excluding property damages). */
+export type FolioCategory = "minibar" | "laundry" | "extra_service";
+
+export type FrontDeskPaymentMethod = "none" | "cash" | "card_pos";
+
+export type FolioLineItem = {
+  id: string;
+  category: FolioCategory;
+  code: string;
+  label: string;
+  quantity: number;
+  unitPriceLKR: number;
+  totalLKR: number;
+  paid: boolean;
+  paymentMethod: FrontDeskPaymentMethod;
+  addedAt: string;
+};
+
+export type CheckoutSettlement = {
+  extraDiningLKR: number;
+  incidentalsLKR: number;
+  discountLKR: number;
+  discountReason: string;
+  totalExtrasLKR: number;
+  paidMidStayLKR: number;
+  collectedAtCheckoutLKR: number;
+  paymentMethod: FrontDeskPaymentMethod;
+  paymentReference: string;
+  keysReturned: boolean;
+  notes: string;
+  allPaid: boolean;
+};
+
 export type BookingData = {
   id: string;
   reference: string;
   status: string;
   uid: string;
+  roomId: string;
   guestName: string;
   roomNumber: string;
   roomName: string;
@@ -35,6 +108,8 @@ export type BookingData = {
   checkIn: string;
   checkOut: string;
   nights: number;
+  adults: number;
+  children: number;
   totalLKR: number;
   paymentDeadline: Date | null;
   paidAt: Date | null;
@@ -42,6 +117,15 @@ export type BookingData = {
   refundStatus: string;
   refundLKR: number;
   refundPercent: number;
+  checkInRegistration: CheckInRegistration | null;
+  checkedInAt: Date | null;
+  checkedInBy: string;
+  folioItems: FolioLineItem[];
+  settledDiningIds: string[];
+  checkoutSettlement: CheckoutSettlement | null;
+  checkedOutAt: Date | null;
+  checkedOutBy: string;
+  actualCheckOutDate: string;
   createdAt: Date | null;
 };
 
@@ -79,11 +163,15 @@ export type DiningRequestData = {
   status: string;
   guestName: string;
   roomNumber: string;
+  bookingId: string;
   bookingReference: string;
   meal: string;
   service: string;
   items: DiningItem[];
   totalLKR: number;
+  mealPlan: string;
+  includedInMealPlan: boolean | null;
+  billableLKR: number | null;
   prepMinutes: number;
   changeWindowMinutes: number;
   requestedFor: Date | null;

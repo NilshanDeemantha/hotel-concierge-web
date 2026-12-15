@@ -23,7 +23,8 @@ export const ADMIN_TEXT = {
   },
   sectionDescriptions: {
     conversations: "Monitor live guest chats, step in when Xenia escalates, or hand threads back anytime.",
-    bookings: "Track confirmed, completed, pending, and cancelled stays with date range filtering.",
+    bookings:
+      "Register guests at check-in, manage minibar, laundry & extra dining folios, and settle check-outs.",
     payments: "Review received revenue, completed & upcoming stay payments, pending links, and Stripe refunds.",
     dining: "Track prep start times, start kitchen preparation once the change window passes, and mark meals completed.",
     rooms: "Manage room rates, discounts, Half Board & Full Board add-ons, head counts, photos, and availability.",
