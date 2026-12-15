@@ -636,3 +636,65 @@ export const HERO_IMAGE = {
 } as const;
 
 export const ADMIN_HEADER_SLOT_ID = "admin-header-slot";
+
+/** Front-desk check-in registration & folio settlement limits (must match firestore.rules). */
+export const FRONT_DESK_LIMITS = {
+  maxPrimaryNameChars: 80,
+  minIdNumberChars: 2,
+  maxIdNumberChars: 32,
+  minNationalityChars: 2,
+  maxNationalityChars: 60,
+  minPhoneChars: 6,
+  maxPhoneChars: 20,
+  maxEmailChars: 120,
+  maxAddressChars: 200,
+  maxVehicleNumberChars: 20,
+  maxAdultsCount: 12,
+  maxChildrenCount: 12,
+  minKeyCards: 1,
+  maxKeyCards: 12,
+  maxNotesChars: 300,
+  maxFolioItems: 50,
+  maxItemLabelChars: 80,
+  maxItemQuantity: 50,
+  maxItemUnitPriceLKR: 5_000_000,
+  maxDiscountReasonChars: 200,
+  maxPaymentRefChars: 80,
+} as const;
+
+export type IncidentalCatalogEntry = {
+  readonly code: string;
+  readonly category: "minibar" | "laundry" | "extra_service";
+  readonly label: string;
+  readonly unitPriceLKR: number;
+};
+
+/** Built-in hotel price catalog for Minibar, Laundry & Pressing, and Extra Services (no damages). */
+export const INCIDENTAL_CATALOG: ReadonlyArray<IncidentalCatalogEntry> = [
+  // Minibar
+  { code: "mb-water", category: "minibar", label: "Mineral Water (500 ml)", unitPriceLKR: 350 },
+  { code: "mb-sparkling", category: "minibar", label: "Sparkling Water (330 ml)", unitPriceLKR: 650 },
+  { code: "mb-soda", category: "minibar", label: "Soft Drink / Ginger Beer", unitPriceLKR: 550 },
+  { code: "mb-juice", category: "minibar", label: "King Coconut / Fresh Juice", unitPriceLKR: 750 },
+  { code: "mb-lager", category: "minibar", label: "Lion Lager Can (330 ml)", unitPriceLKR: 1200 },
+  { code: "mb-cashews", category: "minibar", label: "Roasted Sri Lankan Cashews (100 g)", unitPriceLKR: 1450 },
+  { code: "mb-crisps", category: "minibar", label: "Potato Crisps / Pringles", unitPriceLKR: 1100 },
+  { code: "mb-chocolate", category: "minibar", label: "Artisan Chocolate Bar", unitPriceLKR: 1250 },
+
+  // Laundry & Pressing
+  { code: "ld-shirt", category: "laundry", label: "Shirt / Blouse (Wash & Iron)", unitPriceLKR: 750 },
+  { code: "ld-trousers", category: "laundry", label: "Trousers / Skirt (Wash & Iron)", unitPriceLKR: 950 },
+  { code: "ld-dress", category: "laundry", label: "Dress / Kurta (Wash & Iron)", unitPriceLKR: 1200 },
+  { code: "ld-press", category: "laundry", label: "Express Pressing Only (Per Item)", unitPriceLKR: 500 },
+  { code: "ld-suit", category: "laundry", label: "Suit / Jacket (Dry Clean)", unitPriceLKR: 2500 },
+  { code: "ld-bag", category: "laundry", label: "Wash & Fold Laundry Bag (Per kg)", unitPriceLKR: 1400 },
+
+  // Extra Services
+  { code: "sv-extrabed", category: "extra_service", label: "Extra Bed / Rollaway (Per Night)", unitPriceLKR: 6500 },
+  { code: "sv-early-in", category: "extra_service", label: "Early Check-In Fee", unitPriceLKR: 7500 },
+  { code: "sv-late-out", category: "extra_service", label: "Late Check-Out Fee", unitPriceLKR: 7500 },
+  { code: "sv-airport", category: "extra_service", label: "Airport Transfer (Colombo BIA)", unitPriceLKR: 28000 },
+  { code: "sv-local-ride", category: "extra_service", label: "Galle Fort / Local Transfer", unitPriceLKR: 3500 },
+  { code: "sv-spa", category: "extra_service", label: "Spa Treatment (Reception Booking)", unitPriceLKR: 12000 },
+  { code: "sv-excursion", category: "extra_service", label: "Guided Excursion / Boat Ride", unitPriceLKR: 9500 },
+] as const;
