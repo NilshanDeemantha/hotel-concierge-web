@@ -16,8 +16,8 @@ import {
 } from "./SiteHeader.styles";
 
 export function AccountNav() {
-  const { user, isAdmin, isRestaurant } = useAuth();
-  const hasPortal = isAdmin === true || isRestaurant === true;
+  const { user, isAdmin, isRestaurant, isRoomService } = useAuth();
+  const hasPortal = isAdmin === true || isRestaurant === true || isRoomService === true;
 
   return (
     // Empty while checking so "Log in" never flashes for a signed-in visitor.
@@ -36,6 +36,12 @@ export function AccountNav() {
               <Icon name="dining" size={15} strokeWidth={2.2} className="@max-sm:hidden" />
               <AdminLabelFull>{HEADER_TEXT.restaurantPanel}</AdminLabelFull>
               <AdminLabelShort>{HEADER_TEXT.restaurantShort}</AdminLabelShort>
+            </AdminPanelLink>
+          ) : isRoomService === true ? (
+            <AdminPanelLink href={ROUTES.roomService} aria-label={HEADER_TEXT.backToRoomService}>
+              <Icon name="bell" size={15} strokeWidth={2.2} className="@max-sm:hidden" />
+              <AdminLabelFull>{HEADER_TEXT.roomServicePanel}</AdminLabelFull>
+              <AdminLabelShort>{HEADER_TEXT.roomServiceShort}</AdminLabelShort>
             </AdminPanelLink>
           ) : null}
           <AccountUserLabel>{user.displayName ?? user.email}</AccountUserLabel>

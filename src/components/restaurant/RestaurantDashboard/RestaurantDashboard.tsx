@@ -43,7 +43,7 @@ import {
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { ROUTES } from "@/constants/routes";
-import { ADMIN_TEXT, RESTAURANT_TEXT } from "@/content/admin/common";
+import { ADMIN_TEXT, RESTAURANT_TEXT, ROOM_SERVICE_TEXT } from "@/content/admin/common";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 import { useAuth } from "@/providers/AuthProvider";
 import { signOutUser } from "@/services/auth.service";
@@ -62,7 +62,7 @@ function RestaurantAmbientBackdrop() {
 
 /** Liquid Glass shell for the `/rst` restaurant kitchen console (accessible to restaurant staff and admins). */
 export function RestaurantDashboard({ children }: { children: ReactNode }) {
-  const { user, isAdmin, isRestaurant } = useAuth();
+  const { user, isAdmin, isRestaurant, isRoomService } = useAuth();
   const router = useRouter();
   const [open, setOpen] = useState(false);
 
@@ -70,11 +70,12 @@ export function RestaurantDashboard({ children }: { children: ReactNode }) {
   useEscapeKey(open, closeMenu);
 
   const authorized = isAdmin === true || isRestaurant === true;
-  const resolved = isAdmin !== undefined && isRestaurant !== undefined;
+  const resolved = isAdmin !== undefined && isRestaurant !== undefined && isRoomService !== undefined;
 
   useEffect(() => {
     if (resolved && !authorized && !user) router.replace(ROUTES.login);
-  }, [resolved, authorized, user, router]);
+    else if (resolved && !authorized && isRoomService === true) router.replace(ROUTES.roomService);
+  }, [resolved, authorized, isRoomService, user, router]);
 
   function handleSignOut() {
     signOutUser().then(
@@ -84,7 +85,7 @@ export function RestaurantDashboard({ children }: { children: ReactNode }) {
   }
 
   if (!authorized) {
-    const denied = resolved && Boolean(user);
+    const denied = resolved && isRoomService === false && Boolean(user);
     return (
       <>
         <RestaurantAmbientBackdrop />
@@ -97,6 +98,10 @@ export function RestaurantDashboard({ children }: { children: ReactNode }) {
               denied ? (
                 <Link href={ROUTES.home} className={getButtonClassName({ variant: "outline", size: "sm" })}>
                   {ADMIN_TEXT.viewLiveSite}
+                </Link>
+              ) : isRoomService === true ? (
+                <Link href={ROUTES.roomService} className={getButtonClassName({ variant: "primary", size: "sm" })}>
+                  {ROOM_SERVICE_TEXT.openRoomServicePortal}
                 </Link>
               ) : undefined
             }

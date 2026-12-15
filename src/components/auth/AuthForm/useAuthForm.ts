@@ -11,7 +11,7 @@ import { getErrorMessage } from "@/utils/errors";
 /** Encapsulates field state, validation submission, and post-auth routing for login and signup. */
 export function useAuthForm(mode: AuthMode, invite = "") {
   const router = useRouter();
-  const { user, isAdmin, isRestaurant } = useAuth();
+  const { user, isAdmin, isRestaurant, isRoomService } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -28,9 +28,9 @@ export function useAuthForm(mode: AuthMode, invite = "") {
         await registerAccount({ name, phone, email, password, ...(invite ? { invite } : {}) });
       }
       const signedInUser = await signInWithEmail(email, password);
-      // Fresh sign-in tokens already include current claims; AuthForm redirects admins to /adm and restaurant staff to /rst.
+      // Fresh sign-in tokens already include current claims; AuthForm redirects staff to their respective portal.
       const claims = await resolveStaffClaims(signedInUser, false);
-      if (!claims.isAdmin && !claims.isRestaurant) router.push(ROUTES.home);
+      if (!claims.isAdmin && !claims.isRestaurant && !claims.isRoomService) router.push(ROUTES.home);
       toast.success(mode === "signup" ? AUTH_TEXT.signedUp : AUTH_TEXT.signedIn);
       setPassword("");
     } catch (error) {
@@ -44,6 +44,7 @@ export function useAuthForm(mode: AuthMode, invite = "") {
     user,
     isAdmin,
     isRestaurant,
+    isRoomService,
     values: { email, password, name, phone },
     setters: { setEmail, setPassword, setName, setPhone },
     busy,

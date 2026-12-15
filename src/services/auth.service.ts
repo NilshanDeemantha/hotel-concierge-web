@@ -24,16 +24,17 @@ export function subscribeToAuthState(callback: (user: User | null) => void): Uns
   return onAuthStateChanged(auth, callback);
 }
 
-/** Reads both `admin` and `restaurant` custom claims from the user's Firebase ID token. */
+/** Reads `admin`, `restaurant`, and `roomService` custom claims from the user's Firebase ID token. */
 export async function resolveStaffClaims(user: User, forceRefresh = false): Promise<StaffClaims> {
   try {
     const tokenResult = await user.getIdTokenResult(forceRefresh);
     return {
       isAdmin: tokenResult.claims.admin === true,
       isRestaurant: tokenResult.claims.restaurant === true,
+      isRoomService: tokenResult.claims.roomService === true,
     };
   } catch {
-    return { isAdmin: false, isRestaurant: false };
+    return { isAdmin: false, isRestaurant: false, isRoomService: false };
   }
 }
 

@@ -14,6 +14,7 @@ export type RegisterDetails = {
 export type StaffClaims = {
   isAdmin: boolean;
   isRestaurant: boolean;
+  isRoomService: boolean;
 };
 
 export type AuthState = {
@@ -23,4 +24,6 @@ export type AuthState = {
   isAdmin: boolean | undefined;
   /** undefined while the restaurant claim is being checked, false when signed out or non-restaurant. */
   isRestaurant: boolean | undefined;
+  /** undefined while the roomService claim is being checked, false when signed out or non-room-service. */
+  isRoomService: boolean | undefined;
 };

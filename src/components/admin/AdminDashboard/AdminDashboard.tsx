@@ -7,7 +7,7 @@ import { AdminStatePanel } from "@/components/admin/AdminPrimitives";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { ADMIN_HEADER_SLOT_ID } from "@/constants/domain";
 import { ADMIN_PATHS, ROUTES } from "@/constants/routes";
-import { ADMIN_TEXT, RESTAURANT_TEXT } from "@/content/admin/common";
+import { ADMIN_TEXT, RESTAURANT_TEXT, ROOM_SERVICE_TEXT } from "@/content/admin/common";
 import { useAuth } from "@/providers/AuthProvider";
 import { getButtonClassName } from "@/styles/primitives";
 import type { AdminSection } from "@/types/admin";
@@ -40,7 +40,7 @@ function AdminAmbientBackdrop() {
 
 /** Persistent Liquid Glass admin shell: verifies admin claim, renders navigation rail, and hosts section content. */
 export function AdminDashboard({ children }: { children: ReactNode }) {
-  const { user, isAdmin, isRestaurant } = useAuth();
+  const { user, isAdmin, isRestaurant, isRoomService } = useAuth();
   const router = useRouter();
   const section = sectionOf(usePathname());
 
@@ -48,11 +48,13 @@ export function AdminDashboard({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (isAdmin === false && !user) router.replace(ROUTES.login);
     else if (isAdmin === false && isRestaurant === true) router.replace(ROUTES.restaurant);
-  }, [isAdmin, isRestaurant, user, router]);
+    else if (isAdmin === false && isRoomService === true) router.replace(ROUTES.roomService);
+  }, [isAdmin, isRestaurant, isRoomService, user, router]);
 
   // Mount section queries only after admin claim is confirmed.
   if (!isAdmin) {
-    const denied = isAdmin === false && isRestaurant === false && Boolean(user);
+    const denied =
+      isAdmin === false && isRestaurant === false && isRoomService === false && Boolean(user);
     return (
       <>
         <AdminAmbientBackdrop />
@@ -69,6 +71,10 @@ export function AdminDashboard({ children }: { children: ReactNode }) {
               ) : isRestaurant === true ? (
                 <Link href={ROUTES.restaurant} className={getButtonClassName({ variant: "primary", size: "sm" })}>
                   {RESTAURANT_TEXT.openRestaurantPortal}
+                </Link>
+              ) : isRoomService === true ? (
+                <Link href={ROUTES.roomService} className={getButtonClassName({ variant: "primary", size: "sm" })}>
+                  {ROOM_SERVICE_TEXT.openRoomServicePortal}
                 </Link>
               ) : undefined
             }
