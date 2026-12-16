@@ -7,10 +7,12 @@ import { readChatDraft, rememberChatDraft, rememberChatState, wasChatClosed } fr
 
 /** Combines shared auth state with per-tab chat panel visibility, prompt drafts, and Escape dismissal. */
 export function useChatPanelState() {
-  const { user, isAdmin, isRestaurant, isRoomService } = useAuth();
-  const isStaff = isAdmin === true || isRestaurant === true || isRoomService === true;
-  // Internal staff (admin, restaurant & roomService) do not use Xenia: hide launcher and panel for staff or while claims resolve.
-  const chatAllowed = isAdmin === false && isRestaurant === false && isRoomService === false;
+  const { user, isAdmin, isRestaurant, isRoomService, permissions } = useAuth();
+  const isStaff =
+    isAdmin === true || isRestaurant === true || isRoomService === true || permissions.length > 0;
+  // Internal staff (roles or granular permissions) do not use Xenia: hide launcher and panel for staff or while claims resolve.
+  const chatAllowed =
+    isAdmin === false && isRestaurant === false && isRoomService === false && permissions.length === 0;
 
   const sessionKey = user ? `${user.uid}:${user.metadata.lastSignInTime ?? ""}` : null;
   const [preference, setPreference] = useState<{ sessionKey: string; open: boolean } | null>(null);

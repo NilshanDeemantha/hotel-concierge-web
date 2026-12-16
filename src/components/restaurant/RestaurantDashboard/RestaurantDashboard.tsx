@@ -62,14 +62,14 @@ function RestaurantAmbientBackdrop() {
 
 /** Liquid Glass shell for the `/rst` restaurant kitchen console (accessible to restaurant staff and admins). */
 export function RestaurantDashboard({ children }: { children: ReactNode }) {
-  const { user, isAdmin, isRestaurant, isRoomService } = useAuth();
+  const { user, isAdmin, isRestaurant, isRoomService, permissions } = useAuth();
   const router = useRouter();
   const [open, setOpen] = useState(false);
 
   const closeMenu = useCallback(() => setOpen(false), []);
   useEscapeKey(open, closeMenu);
 
-  const authorized = isAdmin === true || isRestaurant === true;
+  const authorized = isAdmin === true || isRestaurant === true || permissions.includes("dining.manage");
   const resolved = isAdmin !== undefined && isRestaurant !== undefined && isRoomService !== undefined;
 
   useEffect(() => {

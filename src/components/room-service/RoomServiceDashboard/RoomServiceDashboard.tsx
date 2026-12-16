@@ -68,16 +68,16 @@ function RoomServiceAmbientBackdrop() {
   );
 }
 
-/** Liquid Glass shell for the `/rms` Room Service & Minibar portal (restricted strictly to roomService staff). */
+/** Liquid Glass shell for the `/rms` Room Service & Minibar portal (restricted strictly to roomService role or room_service.charges permission). */
 export function RoomServiceDashboard({ children }: { children: ReactNode }) {
-  const { user, isAdmin, isRestaurant, isRoomService } = useAuth();
+  const { user, isAdmin, isRestaurant, isRoomService, permissions } = useAuth();
   const router = useRouter();
   const [open, setOpen] = useState(false);
 
   const closeMenu = useCallback(() => setOpen(false), []);
   useEscapeKey(open, closeMenu);
 
-  const authorized = isRoomService === true;
+  const authorized = isRoomService === true || permissions.includes("room_service.charges");
   const resolved = isAdmin !== undefined && isRestaurant !== undefined && isRoomService !== undefined;
 
   useEffect(() => {

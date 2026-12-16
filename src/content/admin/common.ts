@@ -20,6 +20,7 @@ export const ADMIN_TEXT = {
     payments: "Payments",
     dining: "Dining",
     rooms: "Rooms",
+    access: "User Access",
   },
   sectionDescriptions: {
     conversations: "Monitor live guest chats, step in when Xenia escalates, or hand threads back anytime.",
@@ -28,6 +29,8 @@ export const ADMIN_TEXT = {
     payments: "Review received revenue, completed & upcoming stay payments, pending links, and Stripe refunds.",
     dining: "Track prep start times, start kitchen preparation once the change window passes, and mark meals completed.",
     rooms: "Manage room rates, discounts, Half Board & Full Board add-ons, head counts, photos, and availability.",
+    access:
+      "Send role-based sign-up links by email and manage user roles and granular permissions separately.",
   },
 } as const;
 

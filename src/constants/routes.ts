@@ -17,6 +17,7 @@ export const ADMIN_PATHS = {
   payments: "/adm/payments",
   dining: "/adm/dining",
   rooms: "/adm/rooms",
+  access: "/adm/access",
 } as const;
 
 /** Anchor ids of the home page sections, shared by the sections and the header links. */
