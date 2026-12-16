@@ -68,7 +68,7 @@ function RoomServiceAmbientBackdrop() {
   );
 }
 
-/** Liquid Glass shell for the `/rms` Room Service & Minibar portal (accessible to roomService staff and admins). */
+/** Liquid Glass shell for the `/rms` Room Service & Minibar portal (restricted strictly to roomService staff). */
 export function RoomServiceDashboard({ children }: { children: ReactNode }) {
   const { user, isAdmin, isRestaurant, isRoomService } = useAuth();
   const router = useRouter();
@@ -77,13 +77,14 @@ export function RoomServiceDashboard({ children }: { children: ReactNode }) {
   const closeMenu = useCallback(() => setOpen(false), []);
   useEscapeKey(open, closeMenu);
 
-  const authorized = isAdmin === true || isRoomService === true;
+  const authorized = isRoomService === true;
   const resolved = isAdmin !== undefined && isRestaurant !== undefined && isRoomService !== undefined;
 
   useEffect(() => {
     if (resolved && !authorized && !user) router.replace(ROUTES.login);
+    else if (resolved && !authorized && isAdmin === true) router.replace(ROUTES.admin);
     else if (resolved && !authorized && isRestaurant === true) router.replace(ROUTES.restaurant);
-  }, [resolved, authorized, isRestaurant, user, router]);
+  }, [resolved, authorized, isAdmin, isRestaurant, user, router]);
 
   function handleSignOut() {
     signOutUser().then(
@@ -93,7 +94,7 @@ export function RoomServiceDashboard({ children }: { children: ReactNode }) {
   }
 
   if (!authorized) {
-    const denied = resolved && isRestaurant === false && Boolean(user);
+    const denied = resolved && isAdmin === false && isRestaurant === false && Boolean(user);
     return (
       <>
         <RoomServiceAmbientBackdrop />
@@ -106,6 +107,10 @@ export function RoomServiceDashboard({ children }: { children: ReactNode }) {
               denied ? (
                 <Link href={ROUTES.home} className={getButtonClassName({ variant: "outline", size: "sm" })}>
                   {ADMIN_TEXT.viewLiveSite}
+                </Link>
+              ) : isAdmin === true ? (
+                <Link href={ROUTES.admin} className={getButtonClassName({ variant: "primary", size: "sm" })}>
+                  {ROOM_SERVICE_TEXT.adminConsole}
                 </Link>
               ) : isRestaurant === true ? (
                 <Link href={ROUTES.restaurant} className={getButtonClassName({ variant: "primary", size: "sm" })}>
