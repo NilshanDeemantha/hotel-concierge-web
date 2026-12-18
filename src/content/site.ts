@@ -33,13 +33,12 @@ export const HEADER_TEXT = {
   backToRoomService: "Back to Room Service",
 } as const;
 
-// Placeholder details for a fictional hotel: the phone number and email are not real.
 export const CONTACT = {
   addressLines: ["12 Beach Road", "Galle 80000", "Sri Lanka"],
-  phone: "+94 91 000 0000",
-  phoneHref: "tel:+94910000000",
-  email: "reception@thambilibay.example",
-  emailHref: "mailto:reception@thambilibay.example",
+  phone: "+94 71 774 9582",
+  phoneHref: "tel:+94717749582",
+  email: "thambilibay@gmail.com",
+  emailHref: "mailto:thambilibay@gmail.com",
   mapsHref: "https://www.google.com/maps/search/?api=1&query=Galle+Fort+Sri+Lanka",
   checkIn: "From 2:00 pm",
   checkOut: "Until 11:00 am",
