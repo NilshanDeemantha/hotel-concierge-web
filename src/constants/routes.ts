@@ -6,6 +6,8 @@ export const ROUTES = {
   admin: "/adm/conversation",
   // Dedicated kitchen & dining portal for restaurant staff.
   restaurant: "/rst",
+  // Dedicated room service & minibar portal for room service staff.
+  roomService: "/rms",
 } as const;
 
 /** One page per admin menu item. A new section is its page, an entry here, and its label in ADMIN_TEXT.sections. */
@@ -15,6 +17,7 @@ export const ADMIN_PATHS = {
   payments: "/adm/payments",
   dining: "/adm/dining",
   rooms: "/adm/rooms",
+  access: "/adm/access",
 } as const;
 
 /** Anchor ids of the home page sections, shared by the sections and the header links. */

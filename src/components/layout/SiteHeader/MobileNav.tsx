@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { hasAdminPortalAccess } from "@/constants/permissions";
 import { ROUTES } from "@/constants/routes";
 import { HEADER_TEXT, NAV_LINKS } from "@/content/site";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
@@ -22,8 +23,12 @@ import {
 
 /** Responsive dropdown navigation drawer for mobile and narrow screens. */
 export function MobileNav() {
-  const { user, isAdmin, isRestaurant } = useAuth();
-  const hasPortal = isAdmin === true || isRestaurant === true;
+  const { user, isAdmin, isRestaurant, isRoomService, permissions } = useAuth();
+  const showAdmin = hasAdminPortalAccess({ isAdmin: isAdmin === true, permissions });
+  const showRestaurant = !showAdmin && (isRestaurant === true || permissions.includes("dining.manage"));
+  const showRoomService =
+    !showAdmin && !showRestaurant && (isRoomService === true || permissions.includes("room_service.charges"));
+  const hasPortal = showAdmin || showRestaurant || showRoomService;
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
@@ -57,7 +62,7 @@ export function MobileNav() {
       {open ? (
         <MobileNavDrawer ref={drawerRef} id="mobile-site-nav" aria-label={HEADER_TEXT.mainNavLabel}>
           <MobileNavSurface>
-            {isAdmin === true ? (
+            {showAdmin ? (
               <MobileAdminBannerLink href={ROUTES.admin} onClick={() => setOpen(false)}>
                 <MobileAdminBannerLeft>
                   <Icon name="shield" size={17} strokeWidth={2.2} />
@@ -65,11 +70,19 @@ export function MobileNav() {
                 </MobileAdminBannerLeft>
                 <Icon name="arrowRight" size={16} strokeWidth={2.2} />
               </MobileAdminBannerLink>
-            ) : isRestaurant === true ? (
+            ) : showRestaurant ? (
               <MobileAdminBannerLink href={ROUTES.restaurant} onClick={() => setOpen(false)}>
                 <MobileAdminBannerLeft>
                   <Icon name="dining" size={17} strokeWidth={2.2} />
                   <span>{HEADER_TEXT.backToRestaurant}</span>
+                </MobileAdminBannerLeft>
+                <Icon name="arrowRight" size={16} strokeWidth={2.2} />
+              </MobileAdminBannerLink>
+            ) : showRoomService ? (
+              <MobileAdminBannerLink href={ROUTES.roomService} onClick={() => setOpen(false)}>
+                <MobileAdminBannerLeft>
+                  <Icon name="bell" size={17} strokeWidth={2.2} />
+                  <span>{HEADER_TEXT.backToRoomService}</span>
                 </MobileAdminBannerLeft>
                 <Icon name="arrowRight" size={16} strokeWidth={2.2} />
               </MobileAdminBannerLink>

@@ -1,3 +1,4 @@
+import type { AccessListResponse, InviteStaffResponse, Permission, StaffRole } from "@/types/auth";
 import { authenticatedPost } from "./http.service";
 
 /** Posts a staff reply into a guest conversation. */
@@ -13,4 +14,32 @@ export function handBackConversation(conversationId: string): Promise<void> {
 /** Archives or restores (unarchives) a guest conversation manually from the staff console. */
 export function setConversationArchived(conversationId: string, archived: boolean): Promise<void> {
   return authenticatedPost("admin_archive_conversation", { conversationId, archived });
+}
+
+/** Lists Firebase Auth users (with roles & separate permissions) and recent staff invites. */
+export function listAccessUsersAndInvites(): Promise<AccessListResponse> {
+  return authenticatedPost("admin_list_access", {});
+}
+
+/** Sends a one-time role & permission sign-up invite link to an email address. */
+export function inviteStaffUser(payload: {
+  email: string;
+  roles: StaffRole[];
+  permissions: Permission[];
+}): Promise<InviteStaffResponse> {
+  return authenticatedPost("admin_invite_staff", payload);
+}
+
+/** Updates a user's roles and granular permissions independently. */
+export function updateUserAccess(payload: {
+  uid: string;
+  roles: StaffRole[];
+  permissions: Permission[];
+}): Promise<{ status: string; uid: string; roles: StaffRole[]; permissions: Permission[] }> {
+  return authenticatedPost("admin_update_user_access", payload);
+}
+
+/** Revokes a pending staff sign-up invite link. */
+export function revokeStaffInvite(inviteId: string): Promise<{ status: string; inviteId: string }> {
+  return authenticatedPost("admin_revoke_invite", { inviteId });
 }

@@ -6,12 +6,13 @@ import { toast } from "react-toastify";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import type { IconName } from "@/constants/icons";
+import { ADMIN_SECTION_PERMISSIONS, hasPermission } from "@/constants/permissions";
 import { ADMIN_PATHS, ROUTES } from "@/constants/routes";
 import { ADMIN_TEXT } from "@/content/admin/common";
 import { CONVERSATIONS_TEXT } from "@/content/admin/conversations";
 import { useNeedsAdminCount } from "@/hooks/admin/useAdminData";
-import { useAuthUser } from "@/hooks/useAuthUser";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
+import { useAuth } from "@/providers/AuthProvider";
 import { signOutUser } from "@/services/auth.service";
 import type { AdminSection } from "@/types/admin";
 import {
@@ -50,12 +51,17 @@ const SECTION_ICONS: Record<AdminSection, IconName> = {
   payments: "creditCard",
   dining: "dining",
   rooms: "bed",
+  access: "users",
 };
 
 /** Liquid Glass admin navigation: floating sticky rail on desktop, floating header pill + glass drawer on mobile. */
 export function AdminSidebar({ section }: AdminSidebarProps) {
-  const user = useAuthUser();
-  const waitingCount = useNeedsAdminCount(true);
+  const { user, isAdmin, permissions } = useAuth();
+  const canViewConversations = hasPermission({ isAdmin: isAdmin === true, permissions }, "conversations.manage");
+  const visibleSections = ADMIN_SECTIONS.filter((key) =>
+    hasPermission({ isAdmin: isAdmin === true, permissions }, ADMIN_SECTION_PERMISSIONS[key]),
+  );
+  const waitingCount = useNeedsAdminCount(canViewConversations);
   const router = useRouter();
   const [open, setOpen] = useState(false);
 
@@ -119,7 +125,7 @@ export function AdminSidebar({ section }: AdminSidebarProps) {
         </SidebarHeader>
 
         <SidebarNav aria-label={ADMIN_TEXT.navLabel}>
-          {ADMIN_SECTIONS.map((key) => {
+          {visibleSections.map((key) => {
             const active = section === key;
             return (
               <SidebarNavLink

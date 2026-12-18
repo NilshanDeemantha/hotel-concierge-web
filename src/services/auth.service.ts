@@ -1,6 +1,7 @@
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut, type Unsubscribe, type User } from "firebase/auth";
+import { PERMISSION_SET } from "@/constants/permissions";
 import { auth } from "@/lib/firebase";
-import type { RegisterDetails, StaffClaims } from "@/types/auth";
+import type { Permission, RegisterDetails, StaffClaims } from "@/types/auth";
 import { apiPost } from "./http.service";
 
 /** Creates a user account and guest profile via the backend API. */
@@ -24,16 +25,22 @@ export function subscribeToAuthState(callback: (user: User | null) => void): Uns
   return onAuthStateChanged(auth, callback);
 }
 
-/** Reads both `admin` and `restaurant` custom claims from the user's Firebase ID token. */
+/** Reads `admin`, `restaurant`, `roomService`, and granular `permissions` claims from the Firebase ID token. */
 export async function resolveStaffClaims(user: User, forceRefresh = false): Promise<StaffClaims> {
   try {
     const tokenResult = await user.getIdTokenResult(forceRefresh);
+    const rawPerms = tokenResult.claims.permissions;
+    const permissions = Array.isArray(rawPerms)
+      ? rawPerms.filter((item): item is Permission => typeof item === "string" && PERMISSION_SET.has(item as Permission))
+      : [];
     return {
       isAdmin: tokenResult.claims.admin === true,
       isRestaurant: tokenResult.claims.restaurant === true,
+      isRoomService: tokenResult.claims.roomService === true,
+      permissions,
     };
   } catch {
-    return { isAdmin: false, isRestaurant: false };
+    return { isAdmin: false, isRestaurant: false, isRoomService: false, permissions: [] };
   }
 }
 

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { PasswordField } from "@/components/ui/PasswordField";
 import { TextField } from "@/components/ui/TextField";
 import { AUTH_LIMITS } from "@/constants/domain";
-import { ROUTES } from "@/constants/routes";
+import { defaultStaffLandingRoute } from "@/constants/permissions";
 import { AUTH_COPY, AUTH_TEXT } from "@/content/auth";
 import { PageTitle } from "@/styles/elements";
 import {
@@ -26,28 +26,44 @@ import type { AuthFormProps } from "./AuthForm.types";
 import { ProfileFields } from "./ProfileFields";
 import { useAuthForm } from "./useAuthForm";
 
-export function AuthForm({ mode, invite = "" }: AuthFormProps) {
+export function AuthForm({ mode, invite = "", staffInvite = "", invitedEmail = "" }: AuthFormProps) {
   const copy = AUTH_COPY[mode];
-  const { user, isAdmin, isRestaurant, values, setters, busy, handleSubmit } = useAuthForm(mode, invite);
+  const { user, isAdmin, isRestaurant, isRoomService, permissions, values, setters, busy, handleSubmit } = useAuthForm(
+    mode,
+    invite,
+    staffInvite,
+    invitedEmail,
+  );
   const router = useRouter();
 
   // Signed-in staff belong on their console rather than the public auth form.
   useEffect(() => {
-    if (isAdmin) router.replace(ROUTES.admin);
-    else if (isRestaurant) router.replace(ROUTES.restaurant);
-  }, [isAdmin, isRestaurant, router]);
+    if (isAdmin === undefined || isRestaurant === undefined || isRoomService === undefined) return;
+    const staffRoute = defaultStaffLandingRoute({
+      isAdmin,
+      isRestaurant,
+      isRoomService,
+      permissions,
+    });
+    if (staffRoute) router.replace(staffRoute);
+  }, [isAdmin, isRestaurant, isRoomService, permissions, router]);
+
+  const title = staffInvite ? AUTH_TEXT.staffInviteTitle : invite ? AUTH_TEXT.inviteTitle : copy.title;
+  const intro = staffInvite ? AUTH_TEXT.staffInviteIntro : invite ? AUTH_TEXT.inviteIntro : copy.intro;
 
   return (
     <AuthMain>
       <AuthColumn>
         <AuthContainer>
           {/* Wait for staff role resolution so staff never see the guest card flash before redirect. */}
-          {user && isAdmin === false && isRestaurant === false ? <SignedInCard user={user} /> : null}
+          {user && isAdmin === false && isRestaurant === false && isRoomService === false && permissions.length === 0 ? (
+            <SignedInCard user={user} />
+          ) : null}
 
           {!user ? (
             <>
-              <PageTitle>{invite ? AUTH_TEXT.inviteTitle : copy.title}</PageTitle>
-              <AuthIntro>{invite ? AUTH_TEXT.inviteIntro : copy.intro}</AuthIntro>
+              <PageTitle>{title}</PageTitle>
+              <AuthIntro>{intro}</AuthIntro>
 
               <AuthCardFrame variant="elevated">
                 <AuthFormFields onSubmit={handleSubmit}>

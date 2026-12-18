@@ -28,6 +28,9 @@ export const HEADER_TEXT = {
   restaurantPanel: "Restaurant",
   restaurantShort: "Kitchen",
   backToRestaurant: "Back to Restaurant",
+  roomServicePanel: "Room Service",
+  roomServiceShort: "Rooms",
+  backToRoomService: "Back to Room Service",
 } as const;
 
 // Placeholder details for a fictional hotel: the phone number and email are not real.
