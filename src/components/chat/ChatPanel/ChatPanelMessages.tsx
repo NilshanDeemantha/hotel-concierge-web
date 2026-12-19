@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { MessageAttachments } from "@/components/shared/MessageAttachments";
 import { CHAT_TEXT } from "@/content/chat";
 import { formatShortDateTime } from "@/utils/format";
@@ -14,6 +17,12 @@ import {
 import type { ChatPanelMessagesProps } from "./ChatPanel.types";
 
 export function ChatPanelMessages({ firstName, messages, typing }: ChatPanelMessagesProps) {
+  const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, typing]);
+
   return (
     <MessagesViewport aria-live="polite">
       <DemoBanner>{CHAT_TEXT.demoNote}</DemoBanner>
@@ -44,6 +53,7 @@ export function ChatPanelMessages({ firstName, messages, typing }: ChatPanelMess
         );
       })}
       {typing ? <TypingIndicator>{CHAT_TEXT.typing}…</TypingIndicator> : null}
+      <div ref={bottomRef} aria-hidden="true" />
     </MessagesViewport>
   );
 }
