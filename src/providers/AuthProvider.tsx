@@ -3,17 +3,24 @@
 import type { User } from "firebase/auth";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { resolveStaffClaims, subscribeToAuthState } from "@/services/auth.service";
-import type { AuthState } from "@/types/auth";
+import type { AuthState, Permission } from "@/types/auth";
 
 const AuthContext = createContext<AuthState | null>(null);
+const EMPTY_PERMISSIONS: Permission[] = [];
 
 /**
- * Single root-level Firebase Auth subscription and staff-claim resolver (`admin` & `restaurant`).
+ * Single root-level Firebase Auth subscription and staff-claim resolver (`admin`, `restaurant`, `roomService`, `permissions`).
  * Prevents duplicate `onAuthStateChanged` listeners and redundant token checks across components.
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null | undefined>(undefined);
-  const [claimState, setClaimState] = useState<{ uid: string; admin: boolean; restaurant: boolean }>();
+  const [claimState, setClaimState] = useState<{
+    uid: string;
+    admin: boolean;
+    restaurant: boolean;
+    roomService: boolean;
+    permissions: Permission[];
+  }>();
 
   useEffect(() => subscribeToAuthState(setUser), []);
 
@@ -21,8 +28,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!user) return;
     let active = true;
     // Force refresh so freshly granted staff claims take effect immediately.
-    resolveStaffClaims(user, true).then(({ isAdmin, isRestaurant }) => {
-      if (active) setClaimState({ uid: user.uid, admin: isAdmin, restaurant: isRestaurant });
+    resolveStaffClaims(user, true).then(({ isAdmin, isRestaurant, isRoomService, permissions }) => {
+      if (active) {
+        setClaimState({
+          uid: user.uid,
+          admin: isAdmin,
+          restaurant: isRestaurant,
+          roomService: isRoomService,
+          permissions,
+        });
+      }
     });
     return () => {
       active = false;
@@ -41,7 +56,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return claimState?.uid === user.uid ? claimState.restaurant : undefined;
   }, [user, claimState]);
 
-  const value = useMemo<AuthState>(() => ({ user, isAdmin, isRestaurant }), [user, isAdmin, isRestaurant]);
+  const isRoomService = useMemo<boolean | undefined>(() => {
+    if (user === undefined) return undefined;
+    if (user === null) return false;
+    return claimState?.uid === user.uid ? claimState.roomService : undefined;
+  }, [user, claimState]);
+
+  const permissions = useMemo<Permission[]>(() => {
+    if (!user || claimState?.uid !== user.uid) return EMPTY_PERMISSIONS;
+    return claimState.permissions;
+  }, [user, claimState]);
+
+  const value = useMemo<AuthState>(
+    () => ({ user, isAdmin, isRestaurant, isRoomService, permissions }),
+    [user, isAdmin, isRestaurant, isRoomService, permissions],
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

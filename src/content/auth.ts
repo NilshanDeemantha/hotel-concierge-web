@@ -33,6 +33,9 @@ export const AUTH_TEXT = {
   inviteTitle: "Create your login",
   inviteIntro:
     "Your WhatsApp booking is confirmed. Create a login to chat with Xenia about dining and anything else during your stay.",
+  staffInviteTitle: "Accept staff invitation",
+  staffInviteIntro:
+    "You were invited to join Thambili Bay staff. Set your name and password below to activate your assigned role and permissions.",
   invitePhoneLabel: "WhatsApp number",
   invitePhoneHint: "The WhatsApp number you booked with.",
   emailLabel: "Email",

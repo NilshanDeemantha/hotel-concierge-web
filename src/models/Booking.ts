@@ -150,9 +150,9 @@ function parseCheckoutSettlement(raw: unknown): CheckoutSettlement | null {
   };
 }
 
-function requireAdminUid(): string {
+function requireStaffUid(): string {
   const uid = auth.currentUser?.uid;
-  if (!uid) throw new ServerError("Please sign in as an admin to continue.");
+  if (!uid) throw new ServerError("Please sign in with a staff account to continue.");
   return uid;
 }
 
@@ -417,7 +417,7 @@ export class Booking extends Model<BookingData> {
 
   /** Completes front-desk guest registration (all adults' NIC/Passport cards) and transitions `confirmed` -> `checked_in`. */
   static async checkIn(bookingId: string, registration: CheckInRegistration): Promise<void> {
-    const adminUid = requireAdminUid();
+    const adminUid = requireStaffUid();
     const cleanReg = sanitizeRegistration(registration);
     const ref = doc(db, Booking.collection, bookingId);
 
@@ -450,7 +450,7 @@ export class Booking extends Model<BookingData> {
     folioItems: FolioLineItem[],
     settledDiningIds: string[],
   ): Promise<void> {
-    requireAdminUid();
+    requireStaffUid();
     const cleanItems = sanitizeFolioItems(folioItems);
     const cleanDiningIds = sanitizeSettledDiningIds(settledDiningIds);
     const ref = doc(db, Booking.collection, bookingId);
@@ -464,6 +464,37 @@ export class Booking extends Model<BookingData> {
       tx.update(ref, {
         folioItems: cleanItems,
         settledDiningIds: cleanDiningIds,
+        updatedAt: serverTimestamp(),
+      });
+    });
+  }
+
+  /**
+   * Saves minibar, laundry, and room-service charges from the `/rms` Room Service portal.
+   * Preserves any items already marked `paid` at reception untouched and writes only `folioItems` + `updatedAt`
+   * (matching `validRoomServiceFolioUpdate` in `firestore.rules`).
+   */
+  static async saveRoomServiceCharges(bookingId: string, draftUnpaidItems: FolioLineItem[]): Promise<void> {
+    requireStaffUid();
+    const cleanUnpaid = sanitizeFolioItems(
+      draftUnpaidItems
+        .filter((item) => !item.paid)
+        .map((item) => ({ ...item, paid: false, paymentMethod: "none" as const })),
+    );
+    const ref = doc(db, Booking.collection, bookingId);
+
+    await runTransaction(db, async (tx) => {
+      const snap = await tx.get(ref);
+      if (!snap.exists()) throw new ServerError("This booking could not be found.");
+      if (snap.get("status") !== "checked_in") {
+        throw new ServerError("Room service & minibar charges can only be updated while the guest is checked in.");
+      }
+      const existingRaw: unknown[] = Array.isArray(snap.get("folioItems")) ? snap.get("folioItems") : [];
+      const lockedPaidItems = existingRaw.map(parseFolioItem).filter((item) => item.paid);
+      const mergedItems = sanitizeFolioItems([...lockedPaidItems, ...cleanUnpaid]);
+
+      tx.update(ref, {
+        folioItems: mergedItems,
         updatedAt: serverTimestamp(),
       });
     });
@@ -491,7 +522,7 @@ export class Booking extends Model<BookingData> {
       todayIso: string;
     },
   ): Promise<void> {
-    const adminUid = requireAdminUid();
+    const adminUid = requireStaffUid();
     if (!params.keysReturned) {
       throw new ServerError("Confirm that room key cards were returned and the room was checked.");
     }

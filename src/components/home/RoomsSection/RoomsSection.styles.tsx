@@ -107,11 +107,11 @@ export const RoomBoardLabel = tw(
 );
 export const RoomBoardStrip = tw(
   "div",
-  "mt-1.5 grid grid-cols-2 gap-2 border-t border-brand/10 pt-2",
+  "mt-1.5 flex flex-col gap-1.5 border-t border-brand/10 pt-2",
 );
-export const RoomBoardItem = tw("div", "flex flex-col gap-0.5");
-export const RoomBoardName = tw("span", "text-[11px] font-medium whitespace-nowrap text-muted");
-export const RoomBoardPrice = tw("span", "text-[13px] font-bold whitespace-nowrap text-ink tabular-nums");
+export const RoomBoardItem = tw("div", "flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5");
+export const RoomBoardName = tw("span", "text-[11px] font-medium text-muted");
+export const RoomBoardPrice = tw("span", "text-[12.5px] font-bold whitespace-nowrap text-ink tabular-nums");
 export const RoomSpecsRow = tw("div", "mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-ink");
 export const RoomSpecItem = tw("span", "inline-flex items-center gap-1.5");
 export const RoomSpecIcon = tw(Icon, "text-brand");
@@ -125,11 +125,15 @@ export const RoomTagBadge = tw(Badge, "px-2.5 py-1 text-xs backdrop-blur-xs");
 export const RoomActionsRow = tw("div", "mt-auto flex flex-wrap items-center gap-2.5 pt-5");
 export const RoomDetailsButton = tw(
   "button",
-  getButtonClassName({ variant: "outline", size: "sm", className: "flex-1 bg-white/55 backdrop-blur-xs hover:bg-brand-soft/80" }),
+  getButtonClassName({
+    variant: "outline",
+    size: "sm",
+    className: "min-w-fit flex-1 whitespace-nowrap bg-white/55 backdrop-blur-xs hover:bg-brand-soft/80",
+  }),
 );
 export const RoomAskButton = tw(
   ChatCta,
-  getButtonClassName({ variant: "primary", size: "sm", className: "liquid-glass-accent flex-1" }),
+  getButtonClassName({ variant: "primary", size: "sm", className: "liquid-glass-accent min-w-fit flex-1 whitespace-nowrap" }),
 );
 
 /* Side-by-side live room comparison (compact stacked sheet on mobile/tablet, full table on desktop) */
