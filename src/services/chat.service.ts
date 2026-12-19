@@ -1,4 +1,4 @@
-import { collection, limit, onSnapshot, orderBy, query, where, type Unsubscribe } from "firebase/firestore";
+import { collection, limit, onSnapshot, orderBy, query, Timestamp, where, type Unsubscribe } from "firebase/firestore";
 import { COLLECTION_LIMITS } from "@/constants/domain";
 import { db } from "@/lib/firebase";
 import type { ChatMessage, ChatMessageRole } from "@/types/chat";
@@ -33,17 +33,21 @@ export function subscribeToGuestMessages(
     messagesQuery,
     (snapshot) => {
       const messages: ChatMessage[] = snapshot.docs
-        .map((docSnap) => ({
-          id: docSnap.id,
-          role: docSnap.get("role") as ChatMessageRole,
-          channel: channelOf(docSnap.get("channel")),
-          text: docSnap.get("content") as string,
-          images: photosOf(docSnap.get("images")),
-          payment: paymentOf(docSnap.get("payment")),
-          document: documentOf(docSnap.get("document")),
-          review: reviewOf(docSnap.get("review")),
-          voice: voiceOf(docSnap.get("voice")),
-        }))
+        .map((docSnap) => {
+          const rawCreatedAt = docSnap.get("createdAt");
+          return {
+            id: docSnap.id,
+            role: docSnap.get("role") as ChatMessageRole,
+            channel: channelOf(docSnap.get("channel")),
+            text: docSnap.get("content") as string,
+            createdAt: rawCreatedAt instanceof Timestamp ? rawCreatedAt.toDate() : null,
+            images: photosOf(docSnap.get("images")),
+            payment: paymentOf(docSnap.get("payment")),
+            document: documentOf(docSnap.get("document")),
+            review: reviewOf(docSnap.get("review")),
+            voice: voiceOf(docSnap.get("voice")),
+          };
+        })
         .reverse();
       onMessages(messages);
     },
