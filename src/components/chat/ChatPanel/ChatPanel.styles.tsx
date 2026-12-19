@@ -28,7 +28,7 @@ export const PanelAgentSubtitle = tw("p", "text-[12.5px] text-white/85");
 
 export const MessagesViewport = tw(
   "div",
-  "flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-gradient-to-b from-white/25 via-transparent to-brand-soft/20 p-4",
+  "flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain bg-gradient-to-b from-white/25 via-transparent to-brand-soft/20 p-4",
 );
 export const DemoBanner = tw(
   "p",
