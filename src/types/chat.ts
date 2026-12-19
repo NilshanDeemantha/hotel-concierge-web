@@ -72,6 +72,7 @@ export type ChatMessage = {
   role: ChatMessageRole;
   channel?: ChatChannel;
   text: string;
+  createdAt: Date | null;
   images: string[];
   payment?: ChatPayment;
   document?: ChatDocument;
