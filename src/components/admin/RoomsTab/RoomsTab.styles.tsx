@@ -94,7 +94,7 @@ export const RoomFormGrid = tw("div", "grid grid-cols-1 gap-4 @xl:grid-cols-2");
 export const DiscountPreviewField = tw("label", "flex flex-col gap-1.5 text-sm font-semibold");
 export const DiscountPreviewBox = tw(
   "div",
-  "relative flex h-12 w-full items-center justify-between gap-2 rounded-xl border border-brand/18 bg-brand-soft/40 px-3.5",
+  "relative flex h-12 w-full items-center justify-between gap-2 rounded-xl border border-brand/18 bg-brand-soft/40 px-3.5 focus-within:border-brand",
 );
 export const DiscountPreviewInput = tw(
   "input",
