@@ -75,7 +75,7 @@ export const AdminToolbar = tw("div", ({ $stacked }: { $stacked?: boolean }) =>
 
 const SearchShell = tw("div", ({ $fullWidth }: { $fullWidth?: boolean }) =>
   cn(
-    "liquid-glass-pill relative flex h-10 w-full items-center gap-2 rounded-full px-3.5",
+    "liquid-glass-pill relative flex h-10 w-full items-center gap-2 rounded-full px-3.5 focus-within:border-brand!",
     !$fullWidth && "@3xl:w-72 @3xl:shrink-0",
   ),
 );
