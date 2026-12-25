@@ -39,9 +39,27 @@
   --color-warning-ink: #9a6410;
 }
 
-:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 2px;
+/* In the base layer so a component's own `focus:outline-none` wins. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Form fields mark focus with a thin brand border instead of the accent ring.
+   Unlayered so it also beats the .liquid-glass-pill border. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  border-color: var(--color-brand);
+  outline: none;
+}
+
+/* Checkboxes ignore border-color and radio buttons use it for their state, so both get a brand ring. */
+input[type="checkbox"]:focus-visible,
+[role="radio"]:focus-visible {
+  outline: 2px solid var(--color-brand);
 }
 
 html {
