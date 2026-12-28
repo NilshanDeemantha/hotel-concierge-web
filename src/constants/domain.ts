@@ -17,6 +17,7 @@ export const COLLECTION_LIMITS = {
   payments: 200,
   diningRequests: 200,
   roomCleanings: 200,
+  cleaningAssignments: 200,
 } as const;
 
 /** Canonical room type enum (must match RoomType in server enums.py and firestore.rules). */

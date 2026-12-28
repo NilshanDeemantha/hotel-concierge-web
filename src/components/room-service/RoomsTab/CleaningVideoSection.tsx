@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { CLEANING_LIMITS } from "@/constants/domain";
 import { CLEANING_TEXT } from "@/content/admin/cleaning";
-import type { CleaningUpload } from "./RoomCleaningTab.types";
+import type { CleaningUpload } from "./RoomsTab.types";
 import {
   ButtonRow,
   DoneText,
@@ -14,7 +14,7 @@ import {
   UploadBar,
   VideoFrame,
   VideoPicture,
-} from "./RoomCleaningTab.styles";
+} from "./RoomsTab.styles";
 import type { RecordedVideo, useVideoRecorder } from "./useVideoRecorder";
 
 function LiveCamera({ stream, seconds }: { stream: MediaStream; seconds: number }) {

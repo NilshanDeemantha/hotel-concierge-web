@@ -229,3 +229,6 @@ export type RoomCleaningData = {
   reviewedByName: string;
   reviewedAt: Date | null;
 };
+
+/** Who cleans a room next; `id` is the room id. */
+export type CleaningAssignmentData = { id: string; uid: string; name: string };

@@ -1,6 +1,7 @@
 import type { QuerySnapshot } from "firebase/firestore";
 import { Availability } from "@/models/Availability";
 import { Booking } from "@/models/Booking";
+import { CleaningAssignment } from "@/models/CleaningAssignment";
 import { Conversation } from "@/models/Conversation";
 import { DiningRequest } from "@/models/DiningRequest";
 import { Message } from "@/models/Message";
@@ -48,6 +49,13 @@ const mapRoomCleanings = (snapshot: QuerySnapshot) => snapshot.docs.map((docSnap
 
 /** Cleaning submissions, newest first. */
 export const useRoomCleanings = () => useLiveQuery("all", roomCleaningsQuery, mapRoomCleanings);
+
+const cleaningAssignmentsQuery = () => CleaningAssignment.listQuery();
+const mapCleaningAssignments = (snapshot: QuerySnapshot) =>
+  snapshot.docs.map((docSnap) => CleaningAssignment.fromSnapshot(docSnap));
+
+/** Who cleans which room next. */
+export const useCleaningAssignments = () => useLiveQuery("all", cleaningAssignmentsQuery, mapCleaningAssignments);
 
 const availabilityQuery = (roomId: string) => Availability.ofRoomQuery(roomId);
 const mapAvailability = (snapshot: QuerySnapshot) =>

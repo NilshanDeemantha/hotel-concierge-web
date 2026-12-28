@@ -10,7 +10,7 @@ import { submitCleaning } from "@/services/admin.service";
 import { uploadCleaningVideo } from "@/services/storage.service";
 import { getErrorMessage } from "@/utils/errors";
 import { CleaningVideoSection } from "./CleaningVideoSection";
-import type { CleaningRoom } from "./roomCleaning.utils";
+import type { StaffRoom } from "./rooms.utils";
 import {
   AdminNoteBox,
   AdminNoteLabel,
@@ -24,14 +24,14 @@ import {
   SectionHead,
   SectionHeading,
   SectionProgress,
-} from "./RoomCleaningTab.styles";
-import type { CleaningUpload } from "./RoomCleaningTab.types";
+} from "./RoomsTab.styles";
+import type { CleaningUpload } from "./RoomsTab.types";
 import { useVideoRecorder, type RecordedVideo } from "./useVideoRecorder";
 
 const UPLOAD_STALL_MS = 30_000;
 
 /** Cleans one room: tick every item, film and upload the video, then send both to the admin. */
-export function CleaningForm({ room, onClose }: { room: CleaningRoom; onClose: () => void }) {
+export function CleaningForm({ room, onClose }: { room: StaffRoom; onClose: () => void }) {
   const { user } = useAuth();
   const recorder = useVideoRecorder();
   const [ticked, setTicked] = useState<string[]>([]);

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { toast } from "react-toastify";
 import {
@@ -72,8 +72,6 @@ function RoomServiceAmbientBackdrop() {
 export function RoomServiceDashboard({ children }: { children: ReactNode }) {
   const { user, isAdmin, isRestaurant, isRoomService, permissions } = useAuth();
   const router = useRouter();
-  const onCleaning = usePathname().startsWith(ROUTES.roomServiceCleaning);
-  const sectionTitle = onCleaning ? ROOM_SERVICE_TEXT.cleaningTitle : ROOM_SERVICE_TEXT.sectionTitle;
   const [open, setOpen] = useState(false);
 
   const closeMenu = useCallback(() => setOpen(false), []);
@@ -136,7 +134,7 @@ export function RoomServiceDashboard({ children }: { children: ReactNode }) {
           <MobileHeaderPill>
             <MobileBrandGroup>
               <Logo height={30} alt="" />
-              <MobileSectionLabel>{sectionTitle}</MobileSectionLabel>
+              <MobileSectionLabel>{ROOM_SERVICE_TEXT.sectionTitle}</MobileSectionLabel>
             </MobileBrandGroup>
             <MobileActionsGroup>
               <SidebarMenuToggle
@@ -169,28 +167,11 @@ export function RoomServiceDashboard({ children }: { children: ReactNode }) {
               </SidebarHeader>
 
               <SidebarNav aria-label={ROOM_SERVICE_TEXT.navLabel}>
-                <SidebarNavLink
-                  href={ROUTES.roomService}
-                  aria-current={onCleaning ? undefined : "page"}
-                  $active={!onCleaning}
-                  onClick={closeMenu}
-                >
-                  <SidebarNavIcon $active={!onCleaning} aria-hidden="true">
-                    <Icon name="bell" size={18} strokeWidth={2} />
+                <SidebarNavLink href={ROUTES.roomService} aria-current="page" $active onClick={closeMenu}>
+                  <SidebarNavIcon $active aria-hidden="true">
+                    <Icon name="bed" size={18} strokeWidth={2} />
                   </SidebarNavIcon>
                   <span>{ROOM_SERVICE_TEXT.sectionTitle}</span>
-                </SidebarNavLink>
-
-                <SidebarNavLink
-                  href={ROUTES.roomServiceCleaning}
-                  aria-current={onCleaning ? "page" : undefined}
-                  $active={onCleaning}
-                  onClick={closeMenu}
-                >
-                  <SidebarNavIcon $active={onCleaning} aria-hidden="true">
-                    <Icon name="video" size={18} strokeWidth={2} />
-                  </SidebarNavIcon>
-                  <span>{ROOM_SERVICE_TEXT.cleaningTitle}</span>
                 </SidebarNavLink>
 
                 {isAdmin === true ? (
@@ -231,10 +212,8 @@ export function RoomServiceDashboard({ children }: { children: ReactNode }) {
               <AdminHeaderEyebrow>
                 {ADMIN_TEXT.title} · {ROOM_SERVICE_TEXT.consoleBadge}
               </AdminHeaderEyebrow>
-              <AdminHeaderTitle>{sectionTitle}</AdminHeaderTitle>
-              <AdminHeaderSubtitle>
-                {onCleaning ? ROOM_SERVICE_TEXT.cleaningDescription : ROOM_SERVICE_TEXT.sectionDescription}
-              </AdminHeaderSubtitle>
+              <AdminHeaderTitle>{ROOM_SERVICE_TEXT.sectionTitle}</AdminHeaderTitle>
+              <AdminHeaderSubtitle>{ROOM_SERVICE_TEXT.sectionDescription}</AdminHeaderSubtitle>
             </AdminHeaderMeta>
           </AdminHeaderCard>
           {children}

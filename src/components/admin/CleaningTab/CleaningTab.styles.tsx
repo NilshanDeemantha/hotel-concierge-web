@@ -21,5 +21,8 @@ export const CleaningNote = tw(
   "p",
   "rounded-2xl border border-danger/25 bg-danger-soft/70 px-3.5 py-2.5 text-sm font-medium text-danger-ink",
 );
+export const CleaningHint = tw("p", "text-sm font-medium text-muted");
+export const AssignCard = tw("li", "liquid-glass liquid-glass-border relative rounded-[26px] p-5");
+export const AssignMeta = tw("div", "mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1");
 export const CleaningActions = tw("div", "flex gap-2 *:flex-1");
 export const SendBackForm = tw("form", "flex flex-col gap-3");

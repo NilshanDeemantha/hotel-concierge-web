@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { RoomServiceBookingsTab } from "@/components/room-service/RoomServiceBookingsTab";
+import { RoomsTab } from "@/components/room-service/RoomsTab";
 import { ROOM_SERVICE_TEXT } from "@/content/admin";
 
-export const metadata: Metadata = { title: ROOM_SERVICE_TEXT.pageTitle };
+export const metadata: Metadata = { title: ROOM_SERVICE_TEXT.sectionTitle };
 
 export default function Page() {
-  return <RoomServiceBookingsTab />;
+  return <RoomsTab />;
 }
