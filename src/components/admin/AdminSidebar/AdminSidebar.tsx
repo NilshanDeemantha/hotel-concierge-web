@@ -51,6 +51,7 @@ const SECTION_ICONS: Record<AdminSection, IconName> = {
   payments: "creditCard",
   dining: "dining",
   rooms: "bed",
+  cleaning: "video",
   access: "users",
 };
 

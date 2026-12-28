@@ -43,3 +43,18 @@ export function updateUserAccess(payload: {
 export function revokeStaffInvite(inviteId: string): Promise<{ status: string; inviteId: string }> {
   return authenticatedPost("admin_revoke_invite", { inviteId });
 }
+
+/** Submits a cleaned room: the ticked checklist and the video already uploaded under `videoId`. */
+export function submitCleaning(payload: {
+  roomId: string;
+  videoId: string;
+  checklist: string[];
+  durationSeconds: number;
+}): Promise<{ cleaningId: string }> {
+  return authenticatedPost("submit_cleaning", payload);
+}
+
+/** Approves a cleaned room, or sends it back with a note saying what to clean and film again. */
+export function reviewCleaning(cleaningId: string, approved: boolean, note = ""): Promise<void> {
+  return authenticatedPost("admin_review_cleaning", { cleaningId, approved, note });
+}

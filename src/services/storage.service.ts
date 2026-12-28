@@ -1,4 +1,4 @@
-import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
+import { getDownloadURL, ref, uploadBytes, uploadBytesResumable, type UploadTask } from "firebase/storage";
 import { storage } from "@/lib/firebase";
 
 /**
@@ -25,4 +25,17 @@ export async function uploadVoiceNote(uid: string, audio: Blob): Promise<string>
   const fileRef = ref(storage, `voice/${uid}/${crypto.randomUUID()}`);
   await uploadBytes(fileRef, audio, { contentType: audio.type });
   return getDownloadURL(fileRef);
+}
+
+/**
+ * Starts a resumable upload of a room cleaning video to `cleaning/<uid>/<videoId>` (storage.rules allows only the
+ * staff member's own folder). The caller follows its progress and may cancel it.
+ */
+export function uploadCleaningVideo(uid: string, videoId: string, video: Blob): UploadTask {
+  return uploadBytesResumable(ref(storage, `cleaning/${uid}/${videoId}`), video, { contentType: video.type });
+}
+
+/** Link that plays a cleaning video. Only an admin may ask for it, but it then works for anyone who has it. */
+export function getCleaningVideoUrl(path: string): Promise<string> {
+  return getDownloadURL(ref(storage, path));
 }

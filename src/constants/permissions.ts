@@ -31,7 +31,7 @@ export const STAFF_ROLES: {
   {
     id: "roomService",
     label: "Room Service",
-    description: "Dedicated /rms portal for minibar, laundry, and room charges.",
+    description: "Dedicated /rms portal for minibar, laundry, room charges, and room cleaning.",
     defaultPermissions: ["room_service.charges"],
   },
 ];
@@ -68,8 +68,8 @@ export const GRANULAR_PERMISSIONS: {
   },
   {
     id: "room_service.charges",
-    label: "Room Service Charges (/rms)",
-    description: "Log minibar, laundry, and extra room charges on in-house stays.",
+    label: "Room Service (/rms)",
+    description: "Log minibar, laundry, and extra room charges on in-house stays, and submit cleaned rooms.",
   },
   {
     id: "access.manage",
@@ -80,12 +80,14 @@ export const GRANULAR_PERMISSIONS: {
 
 export const PERMISSION_SET = new Set<Permission>(GRANULAR_PERMISSIONS.map((p) => p.id));
 
-export const ADMIN_SECTION_PERMISSIONS: Record<AdminSection, Permission> = {
+/** The permission that opens each admin section; null means admins only. */
+export const ADMIN_SECTION_PERMISSIONS: Record<AdminSection, Permission | null> = {
   conversations: "conversations.manage",
   bookings: "bookings.manage",
   payments: "payments.view",
   dining: "dining.manage",
   rooms: "rooms.manage",
+  cleaning: null,
   access: "access.manage",
 };
 
@@ -95,26 +97,27 @@ const ADMIN_SECTION_ORDER: AdminSection[] = [
   "payments",
   "dining",
   "rooms",
+  "cleaning",
   "access",
 ];
 
 /** True when the signed-in account holds any admin section permission (other than standalone /rst or /rms). */
 export function hasAdminPortalAccess(claims: Pick<StaffClaims, "isAdmin" | "permissions">): boolean {
-  if (claims.isAdmin) return true;
-  return ADMIN_SECTION_ORDER.some((section) => claims.permissions.includes(ADMIN_SECTION_PERMISSIONS[section]));
+  return ADMIN_SECTION_ORDER.some((section) => hasPermission(claims, ADMIN_SECTION_PERMISSIONS[section]));
 }
 
-/** Checks whether the account holds a specific granular permission (admins implicitly hold all). */
-export function hasPermission(claims: Pick<StaffClaims, "isAdmin" | "permissions">, permission: Permission): boolean {
-  return claims.isAdmin || claims.permissions.includes(permission);
+/** Checks whether the account holds a specific granular permission (admins implicitly hold all; null is admins only). */
+export function hasPermission(
+  claims: Pick<StaffClaims, "isAdmin" | "permissions">,
+  permission: Permission | null,
+): boolean {
+  return claims.isAdmin || (permission !== null && claims.permissions.includes(permission));
 }
 
 /** First `/adm/*` route this user is allowed to open, or null if none. */
 export function firstPermittedAdminPath(claims: Pick<StaffClaims, "isAdmin" | "permissions">): string | null {
   if (claims.isAdmin) return ROUTES.admin;
-  const match = ADMIN_SECTION_ORDER.find((section) =>
-    claims.permissions.includes(ADMIN_SECTION_PERMISSIONS[section]),
-  );
+  const match = ADMIN_SECTION_ORDER.find((section) => hasPermission(claims, ADMIN_SECTION_PERMISSIONS[section]));
   return match ? ADMIN_PATHS[match] : null;
 }
 

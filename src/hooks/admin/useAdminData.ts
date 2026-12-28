@@ -6,6 +6,7 @@ import { DiningRequest } from "@/models/DiningRequest";
 import { Message } from "@/models/Message";
 import { Payment } from "@/models/Payment";
 import { Room } from "@/models/Room";
+import { RoomCleaning } from "@/models/RoomCleaning";
 import { useLiveQuery } from "./useLiveQuery";
 
 export { useGuestNames } from "./useGuestNames";
@@ -36,6 +37,17 @@ const mapRooms = (snapshot: QuerySnapshot) =>
   snapshot.docs.map((docSnap) => Room.fromSnapshot(docSnap)).sort(Room.byNumber);
 
 export const useRooms = () => useLiveQuery("all", roomsQuery, mapRooms);
+
+const activeRoomsQuery = () => Room.activeListQuery();
+
+/** Active rooms only: all that room service staff may read. */
+export const useActiveRooms = () => useLiveQuery("active", activeRoomsQuery, mapRooms);
+
+const roomCleaningsQuery = () => RoomCleaning.recentQuery();
+const mapRoomCleanings = (snapshot: QuerySnapshot) => snapshot.docs.map((docSnap) => RoomCleaning.fromSnapshot(docSnap));
+
+/** Cleaning submissions, newest first. */
+export const useRoomCleanings = () => useLiveQuery("all", roomCleaningsQuery, mapRoomCleanings);
 
 const availabilityQuery = (roomId: string) => Availability.ofRoomQuery(roomId);
 const mapAvailability = (snapshot: QuerySnapshot) =>
