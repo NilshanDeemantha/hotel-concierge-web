@@ -28,13 +28,12 @@ export class RoomCleaning extends Model<RoomCleaningData> {
       checklist: snapshot.get("checklist"),
       videoPath: snapshot.get("videoPath"),
       durationSeconds: snapshot.get("durationSeconds"),
-      status: snapshot.get("status"),
+      // Missing on records from before guest requests were kept.
+      bookingReference: snapshot.get("bookingReference") ?? "",
+      guestName: snapshot.get("guestName") ?? "",
+      requests: snapshot.get("requests") ?? [],
       submittedByName: snapshot.get("submittedByName"),
       submittedAt: Model.toDate(snapshot.get("submittedAt")),
-      // Set only once an admin has checked it.
-      reviewNote: snapshot.get("reviewNote") ?? "",
-      reviewedByName: snapshot.get("reviewedByName") ?? "",
-      reviewedAt: Model.toDate(snapshot.get("reviewedAt")),
     });
   }
 

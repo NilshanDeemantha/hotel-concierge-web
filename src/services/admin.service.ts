@@ -44,19 +44,24 @@ export function revokeStaffInvite(inviteId: string): Promise<{ status: string; i
   return authenticatedPost("admin_revoke_invite", { inviteId });
 }
 
-/** Submits a cleaned room: the ticked checklist and the video already uploaded under `videoId`. */
+/**
+ * Saves a cleaned room: the ticked checklist, the video already uploaded under `videoId`, and the booking the room is
+ * ready for with its ticked requests.
+ */
 export function submitCleaning(payload: {
   roomId: string;
   videoId: string;
   checklist: string[];
   durationSeconds: number;
+  bookingId?: string;
+  requests: string[];
 }): Promise<{ cleaningId: string }> {
   return authenticatedPost("submit_cleaning", payload);
 }
 
-/** Approves a cleaned room, or sends it back with a note saying what to clean and film again. */
-export function reviewCleaning(cleaningId: string, approved: boolean, note = ""): Promise<void> {
-  return authenticatedPost("admin_review_cleaning", { cleaningId, approved, note });
+/** Adds or removes one thing the guest wants ready in the room. */
+export function changeRoomRequest(bookingId: string, request: string, add: boolean): Promise<void> {
+  return authenticatedPost("admin_change_room_request", { bookingId, request, add });
 }
 
 /** Gives a room's next cleaning to one room service staff member, or to nobody when `uid` is null. */

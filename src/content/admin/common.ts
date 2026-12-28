@@ -30,7 +30,7 @@ export const ADMIN_TEXT = {
     payments: "Review received revenue, completed & upcoming stay payments, pending links, and Stripe refunds.",
     dining: "Track prep start times, start kitchen preparation once the change window passes, and mark meals completed.",
     rooms: "Manage room rates, discounts, Half Board & Full Board add-ons, head counts, photos, and availability.",
-    cleaning: "Give rooms to your staff, then watch each video and approve it or send it back to be cleaned again.",
+    cleaning: "Give rooms to your staff, and look up the checklist and video of any cleaned room.",
     access:
       "Send role-based sign-up links by email and manage user roles and granular permissions separately.",
   },

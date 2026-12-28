@@ -38,26 +38,33 @@ export function RoomsTab() {
   const [todayIso] = useState(() => dateKey(new Date()));
   const [search, setSearch] = useState("");
   const [picked, setPicked] = useState<RoomView | null>(null);
-  // Keeps the room as it was when opened, so a live update never takes the form away.
   const [cleaning, setCleaning] = useState<StaffRoom | null>(null);
   const [stayId, setStayId] = useState<string | null>(null);
 
-  if (cleaning) return <CleaningForm room={cleaning} onClose={() => setCleaning(null)} />;
+  const all =
+    rooms.data && bookings.data && cleanings.data && assignments.data
+      ? listStaffRooms(
+          rooms.data,
+          bookings.data.map(({ data }) => data),
+          cleanings.data.map(({ data }) => data),
+          assignments.data.map(({ data }) => data),
+          todayIso,
+        )
+      : null;
+
+  if (cleaning) {
+    // Live, so a request added meanwhile shows up. Falls back to the room as opened, so nothing takes the form away.
+    const room = all?.find(({ id }) => id === cleaning.id) ?? cleaning;
+    return <CleaningForm room={room} todayIso={todayIso} onClose={() => setCleaning(null)} />;
+  }
 
   const failed = [rooms, bookings, cleanings, assignments].find((list) => list.error);
   if (failed) return <LoadError message={failed.error} onRetry={failed.retry} />;
-  if (!rooms.data || !bookings.data || !cleanings.data || !assignments.data) {
+  if (!all) {
     return <AdminStatePanel icon="bed" role="status" message={ADMIN_TEXT.loading} />;
   }
 
-  const stay = bookings.data.find(({ id }) => id === stayId)?.data;
-  const all = listStaffRooms(
-    rooms.data,
-    bookings.data.map(({ data }) => data),
-    cleanings.data.map(({ data }) => data),
-    assignments.data.map(({ data }) => data),
-    todayIso,
-  );
+  const stay = bookings.data?.find(({ id }) => id === stayId)?.data;
   if (all.length === 0) return <AdminStatePanel icon="bed" message={CLEANING_TEXT.noRooms} />;
 
   const isMine = (room: StaffRoom) => room.assignment !== undefined && room.assignment.uid === user?.uid;
@@ -96,6 +103,7 @@ export function RoomsTab() {
               key={room.id}
               room={room}
               mine={isMine(room)}
+              todayIso={todayIso}
               onClean={() => setCleaning(room)}
               onCharges={(target) => setStayId(target.id)}
             />

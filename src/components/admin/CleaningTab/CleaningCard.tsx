@@ -1,35 +1,25 @@
 import { FirebaseError } from "firebase/app";
-import { useState, type FormEvent } from "react";
-import { toast } from "react-toastify";
+import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { TextareaField } from "@/components/ui/TextareaField";
-import { CLEANING_LIMITS } from "@/constants/domain";
+import { CLEANING_CHECKLIST } from "@/constants/domain";
 import { CLEANING_TEXT, formatVideoClock } from "@/content/admin/cleaning";
-import { reviewCleaning } from "@/services/admin.service";
 import { getCleaningVideoUrl } from "@/services/storage.service";
-import type { BadgeVariant } from "@/styles/primitives";
-import type { CleaningStatus, RoomCleaningData } from "@/types/admin";
-import { getErrorMessage } from "@/utils/errors";
+import type { RoomCleaningData } from "@/types/admin";
 import { formatShortDateTime } from "@/utils/format";
 import {
-  CleaningActions,
+  ChecklistNames,
+  ChecklistSummary,
   CleaningBody,
   CleaningCardFrame,
   CleaningFacts,
-  CleaningHeaderRow,
-  CleaningNote,
   CleaningProblem,
-  CleaningStatusBadge,
   CleaningSubline,
   CleaningTitle,
   CleaningTitleBox,
   CleaningVideoFrame,
   CleaningVideoPlayer,
-  SendBackForm,
 } from "./CleaningTab.styles";
-
-const STATUS_BADGE: Record<CleaningStatus, BadgeVariant> = { submitted: "accent", approved: "ok", sent_back: "danger" };
 
 function CleaningVideo({ path, roomLabel }: { path: string; roomLabel: string }) {
   const [url, setUrl] = useState("");
@@ -78,96 +68,37 @@ function CleaningVideo({ path, roomLabel }: { path: string; roomLabel: string })
   );
 }
 
-/** One cleaned room: who sent it, its video, and the admin's decision. */
+/** One cleaned room, kept as proof: who cleaned it and when, for which guest, what was ticked, and the video. */
 export function CleaningCard({ cleaning }: { cleaning: RoomCleaningData }) {
-  const [busy, setBusy] = useState(false);
-  const [sendingBack, setSendingBack] = useState(false);
-  const [note, setNote] = useState("");
-  const { roomNumber, status } = cleaning;
+  const { roomNumber, roomName, checklist, requests } = cleaning;
   const roomLabel = CLEANING_TEXT.room(roomNumber);
-
-  async function review(approved: boolean) {
-    setBusy(true);
-    try {
-      await reviewCleaning(cleaning.id, approved, note);
-      toast.success(approved ? CLEANING_TEXT.approvedToast(roomNumber) : CLEANING_TEXT.sentBackToast(roomNumber));
-    } catch (error) {
-      toast.error(getErrorMessage(error, CLEANING_TEXT.reviewFailed));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  function handleSendBack(event: FormEvent) {
-    event.preventDefault();
-    void review(false);
-  }
-
   return (
     <CleaningCardFrame>
-      <CleaningHeaderRow>
-        <CleaningTitleBox>
-          <CleaningTitle>
-            {roomLabel}
-            {cleaning.roomName ? ` · ${cleaning.roomName}` : null}
-          </CleaningTitle>
-          <CleaningSubline>
-            {CLEANING_TEXT.sentBy(cleaning.submittedByName, formatShortDateTime(cleaning.submittedAt))}
-          </CleaningSubline>
-        </CleaningTitleBox>
-        <CleaningStatusBadge variant={STATUS_BADGE[status]} size="xs">
-          {CLEANING_TEXT.statuses[status]}
-        </CleaningStatusBadge>
-      </CleaningHeaderRow>
+      <CleaningTitleBox>
+        <CleaningTitle>{[roomLabel, roomName].filter(Boolean).join(" · ")}</CleaningTitle>
+        <CleaningSubline>
+          {CLEANING_TEXT.cleanedBy(cleaning.submittedByName, formatShortDateTime(cleaning.submittedAt))}
+        </CleaningSubline>
+      </CleaningTitleBox>
 
       <CleaningFacts>
-        <span>{CLEANING_TEXT.checklistDone(cleaning.checklist.length)}</span>
+        {cleaning.bookingReference ? (
+          <span>{CLEANING_TEXT.readyFor(cleaning.guestName, cleaning.bookingReference)}</span>
+        ) : null}
+        {requests.length > 0 ? <span>{CLEANING_TEXT.requestsDone(requests)}</span> : null}
         <span>{CLEANING_TEXT.reportedLength(formatVideoClock(cleaning.durationSeconds))}</span>
-        {status === "submitted" ? null : (
-          <span>
-            {CLEANING_TEXT.reviewedBy(
-              CLEANING_TEXT.statuses[status],
-              cleaning.reviewedByName,
-              formatShortDateTime(cleaning.reviewedAt),
-            )}
-          </span>
-        )}
+        <details>
+          <ChecklistSummary>{CLEANING_TEXT.checklistDone(checklist.length)}</ChecklistSummary>
+          <ChecklistNames>
+            {CLEANING_CHECKLIST.filter(({ id }) => checklist.includes(id)).map(({ id, label }) => (
+              <li key={id}>{label}</li>
+            ))}
+          </ChecklistNames>
+        </details>
       </CleaningFacts>
 
       <CleaningBody>
-        {status === "sent_back" ? <CleaningNote>{cleaning.reviewNote}</CleaningNote> : null}
         <CleaningVideo path={cleaning.videoPath} roomLabel={roomLabel} />
-
-        {status !== "submitted" ? null : sendingBack ? (
-          <SendBackForm onSubmit={handleSendBack}>
-            <TextareaField
-              label={CLEANING_TEXT.noteLabel}
-              value={note}
-              maxLength={CLEANING_LIMITS.maxNoteChars}
-              required
-              autoFocus
-              onChange={(event) => setNote(event.target.value)}
-            />
-            <CleaningActions>
-              <Button variant="outline" size="sm" disabled={busy} onClick={() => setSendingBack(false)}>
-                {CLEANING_TEXT.cancel}
-              </Button>
-              <Button type="submit" size="sm" disabled={busy || !note.trim()}>
-                {CLEANING_TEXT.confirmSendBack}
-              </Button>
-            </CleaningActions>
-          </SendBackForm>
-        ) : (
-          <CleaningActions>
-            <Button variant="dangerOutline" size="sm" disabled={busy} onClick={() => setSendingBack(true)}>
-              {CLEANING_TEXT.sendBackAction}
-            </Button>
-            <Button size="sm" disabled={busy} onClick={() => void review(true)}>
-              <Icon name="check" size={16} strokeWidth={2.4} />
-              {CLEANING_TEXT.approveAction}
-            </Button>
-          </CleaningActions>
-        )}
       </CleaningBody>
     </CleaningCardFrame>
   );

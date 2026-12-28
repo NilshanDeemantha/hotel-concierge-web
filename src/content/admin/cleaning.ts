@@ -1,15 +1,8 @@
-import type { CleaningStatus } from "@/types/admin";
-
 export const formatVideoClock = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
 export const CLEANING_TEXT = {
   room: (number: string) => `Room ${number}`,
-  statuses: {
-    submitted: "Waiting for check",
-    approved: "Approved",
-    sent_back: "Sent back",
-  } as Record<CleaningStatus, string>,
 
   // Staff: room list
   noRooms: "There are no active rooms.",
@@ -23,20 +16,24 @@ export const CLEANING_TEXT = {
   searchLabel: "Search rooms",
   noMatch: "No rooms match your search.",
   roomStates: {
-    redo: "Clean again",
     guest_left: "Guest left",
     occupied: "Guest staying",
     empty: "Empty",
   },
-  neverCleaned: "No cleaning sent yet",
-  lastCleaned: (when: string, status: string) => `Last cleaned ${when} · ${status}`,
-  adminNote: "Admin note",
+  neverCleaned: "No cleaning saved yet",
+  lastCleaned: (when: string) => `Cleaned ${when}`,
+  nextGuestToday: "Next guest: arriving today",
+  nextGuest: (day: string) => `Next guest: arriving ${day}`,
+  guestRequests: "What the guest asked for",
+  requestToDo: (request: string) => `Needs: ${request}`,
+  requestDone: (request: string) => `Done: ${request}`,
   cleanAction: "Clean this room",
 
   // Staff: checklist and video
   back: "All rooms",
-  leaveWarning: "Your video has not been sent. Leave and lose it?",
+  leaveWarning: "Your video has not been saved. Leave and lose it?",
   checklistTitle: "1. Checklist",
+  requestItem: (request: string) => `Guest asked for: ${request}`,
   checklistProgress: (done: number, total: number) => `${done} of ${total} done`,
   videoTitle: "2. Video of the room",
   videoHint:
@@ -56,15 +53,15 @@ export const CLEANING_TEXT = {
   uploaded: "Video uploaded",
   uploadFailed: "The upload failed. Your video is still here. Check the connection and try again.",
   retryUpload: "Try upload again",
-  submitAction: "Send to admin",
-  submitting: "Sending…",
+  submitAction: "Mark room as cleaned",
+  submitting: "Saving…",
   submitNeeds: {
-    both: "Tick every item and upload a video to send.",
-    checklist: "Tick every item to send.",
-    video: "Upload a video to send.",
+    both: "Tick every item and upload a video to finish.",
+    checklist: "Tick every item to finish.",
+    video: "Upload a video to finish.",
   },
-  submitted: (number: string) => `Room ${number} was sent to the admin.`,
-  submitFailed: "Could not send this room. Please try again.",
+  submitted: (number: string) => `Room ${number} is marked as cleaned.`,
+  submitFailed: "Could not save this room. Please try again.",
 
   // Recorder problems
   cameraDenied:
@@ -75,32 +72,28 @@ export const CLEANING_TEXT = {
   interrupted: "The recording was interrupted. Please record again and keep this page open.",
   tooLarge: "This video is too large to upload. Please record a shorter one.",
 
-  // Admin: review
-  emptyFilter: "No cleaned rooms here.",
+  // Admin: records
   filterLabel: "What to show",
-  all: "All",
-  sentBy: (name: string, when: string) => `${name} · ${when}`,
+  recordsView: "Cleaning records",
+  noRecords: "No rooms have been cleaned yet.",
+  noRecordMatch: "No cleaning records match your search.",
+  recordSearchPlaceholder: "Search room, guest, booking ref, staff, or date…",
+  recordSearchLabel: "Search cleaning records",
+  cleanedBy: (name: string, when: string) => `${name} · ${when}`,
+  readyFor: (guest: string, reference: string) => `Made ready for ${guest} · ${reference}`,
+  requestsDone: (requests: string[]) => `Guest requests done: ${requests.join(", ")}`,
   checklistDone: (count: number) => `${count} checklist items ticked`,
   reportedLength: (clock: string) => `Video length reported by the phone: ${clock}`,
   watchAction: "Watch video",
   openingVideo: "Opening video…",
   videoGone: "This video is no longer stored. Videos are deleted after 30 days.",
   videoFailed: "Could not open the video. Please try again.",
-  approveAction: "Approve",
-  sendBackAction: "Send back",
-  noteLabel: "What needs to be cleaned again?",
-  confirmSendBack: "Send back to staff",
-  cancel: "Cancel",
-  approvedToast: (number: string) => `Room ${number} approved.`,
-  sentBackToast: (number: string) => `Room ${number} sent back to staff.`,
   assignView: "Assign rooms",
-  assignHint: "Pick who cleans each room next. It ends when you approve the cleaning. Others can still help.",
+  assignHint: "Pick who cleans each room next. It ends when the room is marked as cleaned. Others can still help.",
   nobody: "Nobody",
   noStaff: "There are no room service staff yet. Invite them on the User Access page.",
   staffFailed: "Could not load the staff list.",
   assignedToast: (number: string, name: string) => `Room ${number} is now with ${name}.`,
   unassignedToast: (number: string) => `Room ${number} is no longer assigned.`,
   assignFailed: "Could not assign this room. Please try again.",
-  reviewFailed: "Could not save your decision. Please try again.",
-  reviewedBy: (status: string, name: string, when: string) => `${status} by ${name} · ${when}`,
 } as const;

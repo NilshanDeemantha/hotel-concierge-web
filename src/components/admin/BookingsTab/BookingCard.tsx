@@ -37,6 +37,7 @@ import {
   resolveBookingStatus,
 } from "./bookings.utils";
 import type { FolioModalMode } from "./FolioCheckoutModal";
+import { RoomRequests } from "./RoomRequests";
 
 export function BookingCard({
   booking,
@@ -124,6 +125,8 @@ export function BookingCard({
           ) : null}
         </BookingMetaChipsRow>
       </BookingStayBox>
+
+      {["payment_pending", "confirmed", "checked_in"].includes(effectiveStatus) ? <RoomRequests booking={booking} /> : null}
 
       <BookingFooter>
         <BookingTotalRow>

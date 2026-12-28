@@ -3,10 +3,9 @@ import { CLEANING_TEXT } from "@/content/admin/cleaning";
 import { ROOM_SERVICE_TEXT } from "@/content/admin/common";
 import type { BookingData } from "@/types/admin";
 import { formatCurrency, formatShortDateTime } from "@/utils/format";
+import { GuestRequests, NextGuest } from "./NextGuest";
 import { ROOM_STATE_BADGE, type StaffRoom } from "./rooms.utils";
 import {
-  AdminNoteBox,
-  AdminNoteLabel,
   AssignedText,
   LastCleanedText,
   RoomActionBtn,
@@ -26,15 +25,17 @@ import {
 const unpaidLKR = (stay: BookingData) =>
   stay.folioItems.filter((item) => !item.paid).reduce((sum, item) => sum + item.totalLKR, 0);
 
-/** One room: its state, whose list it is on, and the two jobs staff do there (cleaning, and the guest's charges). */
+/** One room: its state, whose list it is on, what its guests need there, and the two jobs staff do there (cleaning, and the guest's charges). */
 export function RoomCard({
   room,
   mine,
+  todayIso,
   onClean,
   onCharges,
 }: {
   room: StaffRoom;
   mine: boolean;
+  todayIso: string;
   onClean: () => void;
   onCharges: (stay: BookingData) => void;
 }) {
@@ -67,20 +68,14 @@ export function RoomCard({
           <StayCharges>
             {ROOM_SERVICE_TEXT.stayCharges(stay.folioItems.length, formatCurrency(unpaidLKR(stay)))}
           </StayCharges>
+          <GuestRequests booking={stay} last={last} />
         </StayBox>
       ))}
+      {room.next ? <NextGuest booking={room.next} last={last} todayIso={todayIso} /> : null}
 
       <LastCleanedText>
-        {last
-          ? CLEANING_TEXT.lastCleaned(formatShortDateTime(last.submittedAt), CLEANING_TEXT.statuses[last.status])
-          : CLEANING_TEXT.neverCleaned}
+        {last ? CLEANING_TEXT.lastCleaned(formatShortDateTime(last.submittedAt)) : CLEANING_TEXT.neverCleaned}
       </LastCleanedText>
-      {state === "redo" && last ? (
-        <AdminNoteBox>
-          <AdminNoteLabel>{CLEANING_TEXT.adminNote}: </AdminNoteLabel>
-          {last.reviewNote}
-        </AdminNoteBox>
-      ) : null}
 
       <RoomFooter>
         {room.active ? (

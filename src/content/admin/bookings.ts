@@ -182,4 +182,13 @@ export const BOOKINGS_TEXT = {
   checkOutSuccessToast: (ref: string) => `${ref} checked out and folio settled.`,
   printReceiptButton: "Print folio receipt",
   closeButton: "Close",
+
+  // Things the guest wants ready in the room
+  roomRequests: "Room requests",
+  otherRequest: "Other",
+  requestLabel: "What the guest wants in the room",
+  requestPlaceholder: "Such as 2 extra pillows",
+  addRequest: "Add",
+  removeRequest: (request: string) => `Remove ${request}`,
+  requestFailed: "Could not save this request. Please try again.",
 } as const;
