@@ -211,3 +211,21 @@ export type MessageData = {
   review?: import("./chat").ChatReview;
   voice?: import("./chat").ChatVoice;
 };
+
+export type CleaningStatus = "submitted" | "approved" | "sent_back";
+
+export type RoomCleaningData = {
+  id: string;
+  roomId: string;
+  roomNumber: string;
+  roomName: string;
+  checklist: string[];
+  videoPath: string;
+  durationSeconds: number;
+  status: CleaningStatus;
+  submittedByName: string;
+  submittedAt: Date | null;
+  reviewNote: string;
+  reviewedByName: string;
+  reviewedAt: Date | null;
+};

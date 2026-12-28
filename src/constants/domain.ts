@@ -16,6 +16,7 @@ export const COLLECTION_LIMITS = {
   bookings: 200,
   payments: 200,
   diningRequests: 200,
+  roomCleanings: 200,
 } as const;
 
 /** Canonical room type enum (must match RoomType in server enums.py and firestore.rules). */
@@ -558,6 +559,31 @@ export const CHAT_LIMITS = {
   // Voice notes stop recording after this long; 32 kbps keeps two minutes well under the 5 MB upload limit.
   maxVoiceSeconds: 120,
   voiceBitsPerSecond: 32_000,
+} as const;
+
+/** Room cleaning checklist: every item must be ticked (ids must match CleaningTask in server enums.py). */
+export const CLEANING_CHECKLIST = [
+  { id: "bed", label: "Bed made with clean linen" },
+  { id: "bathroom", label: "Bathroom cleaned" },
+  { id: "towels", label: "Towels and toiletries replaced" },
+  { id: "floor", label: "Floor cleaned" },
+  { id: "surfaces", label: "Surfaces dusted" },
+  { id: "rubbish", label: "Rubbish emptied" },
+  { id: "minibar", label: "Minibar, tea and water refilled" },
+  { id: "appliances", label: "Lights, AC and TV checked" },
+] as const;
+
+/** Must match cleaning/constants.py and storage.rules (server repo); the server is the authoritative check. */
+export const CLEANING_LIMITS = {
+  minVideoSeconds: 30,
+  maxVideoSeconds: 120,
+  maxVideoBytes: 50 * 1024 * 1024,
+  // About 15 MB for two minutes, so a slow hotel Wi-Fi can still upload it.
+  videoBitsPerSecond: 1_000_000,
+  videoWidth: 960,
+  videoHeight: 540,
+  videoFrameRate: 24,
+  maxNoteChars: 300,
 } as const;
 
 /** Official Google Maps direct Write-a-Review URL for Thambili Bay Hotel (must match server config.py). */

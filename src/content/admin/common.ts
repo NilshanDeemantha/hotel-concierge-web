@@ -20,6 +20,7 @@ export const ADMIN_TEXT = {
     payments: "Payments",
     dining: "Dining",
     rooms: "Rooms",
+    cleaning: "Room Cleaning",
     access: "User Access",
   },
   sectionDescriptions: {
@@ -29,6 +30,7 @@ export const ADMIN_TEXT = {
     payments: "Review received revenue, completed & upcoming stay payments, pending links, and Stripe refunds.",
     dining: "Track prep start times, start kitchen preparation once the change window passes, and mark meals completed.",
     rooms: "Manage room rates, discounts, Half Board & Full Board add-ons, head counts, photos, and availability.",
+    cleaning: "Watch the video of each cleaned room, then approve it or send it back to be cleaned again.",
     access:
       "Send role-based sign-up links by email and manage user roles and granular permissions separately.",
   },
@@ -57,6 +59,8 @@ export const ROOM_SERVICE_TEXT = {
   adminConsole: "Admin console",
   openRoomServicePortal: "Open Room Service Portal",
   navLabel: "Room service navigation",
+  cleaningTitle: "Room Cleaning",
+  cleaningDescription: "Tick the checklist, film the room for 30 seconds to 2 minutes, and send both to the admin.",
   statInHouse: "In-house rooms",
   statWithCharges: "Rooms with charges",
   statUnbilledTotal: "Unbilled room charges",

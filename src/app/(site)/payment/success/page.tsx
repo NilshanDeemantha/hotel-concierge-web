@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleTag } from "@/components/layout/GoogleTag";
 import { PageStatusCard } from "@/components/ui/PageStatusCard";
 import { ROUTES } from "@/constants/routes";
 import { PAYMENT_TEXT } from "@/content/payment";
@@ -11,11 +12,14 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PageStatusCard
-      title={PAYMENT_TEXT.success.title}
-      body={PAYMENT_TEXT.success.body}
-      actionLabel={PAYMENT_TEXT.back}
-      actionHref={ROUTES.home}
-    />
+    <>
+      <GoogleTag />
+      <PageStatusCard
+        title={PAYMENT_TEXT.success.title}
+        body={PAYMENT_TEXT.success.body}
+        actionLabel={PAYMENT_TEXT.back}
+        actionHref={ROUTES.home}
+      />
+    </>
   );
 }

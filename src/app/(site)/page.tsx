@@ -6,11 +6,13 @@ import { GallerySection } from "@/components/home/GallerySection";
 import { Hero } from "@/components/home/Hero";
 import { RoomsSection } from "@/components/home/RoomsSection";
 import { SiteFooter } from "@/components/home/SiteFooter";
+import { GoogleTag } from "@/components/layout/GoogleTag";
 import { SiteMain } from "@/styles/elements";
 
 export default function Home() {
   return (
     <SiteMain>
+      <GoogleTag />
       <div className="coastal-ambient-bg" aria-hidden="true">
         <span className="coastal-orb coastal-orb-teal" />
         <span className="coastal-orb coastal-orb-gold" />
