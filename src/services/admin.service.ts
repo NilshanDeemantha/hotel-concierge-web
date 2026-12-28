@@ -58,3 +58,8 @@ export function submitCleaning(payload: {
 export function reviewCleaning(cleaningId: string, approved: boolean, note = ""): Promise<void> {
   return authenticatedPost("admin_review_cleaning", { cleaningId, approved, note });
 }
+
+/** Gives a room's next cleaning to one room service staff member, or to nobody when `uid` is null. */
+export function assignCleaning(roomId: string, uid: string | null): Promise<void> {
+  return authenticatedPost("admin_assign_cleaning", { roomId, uid });
+}

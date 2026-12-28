@@ -8,7 +8,6 @@ export const ROUTES = {
   restaurant: "/rst",
   // Dedicated room service & minibar portal for room service staff.
   roomService: "/rms",
-  roomServiceCleaning: "/rms/cleaning",
 } as const;
 
 /** One page per admin menu item. A new section is its page, an entry here, and its label in ADMIN_TEXT.sections. */

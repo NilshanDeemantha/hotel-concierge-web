@@ -13,7 +13,13 @@ export const CLEANING_TEXT = {
 
   // Staff: room list
   noRooms: "There are no active rooms.",
-  searchPlaceholder: "Search room # or name…",
+  viewLabel: "Which rooms to show",
+  myRooms: "My rooms",
+  allRooms: "All rooms",
+  noneMine: "No rooms are assigned to you right now.",
+  assignedToYou: "Assigned to you",
+  assignedTo: (name: string) => `Assigned to ${name}`,
+  searchPlaceholder: "Search room #, guest, or booking ref…",
   searchLabel: "Search rooms",
   noMatch: "No rooms match your search.",
   roomStates: {
@@ -70,9 +76,8 @@ export const CLEANING_TEXT = {
   tooLarge: "This video is too large to upload. Please record a shorter one.",
 
   // Admin: review
-  empty: "No cleaned rooms have been sent yet.",
-  emptyFilter: "No cleaned rooms match this filter.",
-  filterLabel: "Filter by status",
+  emptyFilter: "No cleaned rooms here.",
+  filterLabel: "What to show",
   all: "All",
   sentBy: (name: string, when: string) => `${name} · ${when}`,
   checklistDone: (count: number) => `${count} checklist items ticked`,
@@ -88,6 +93,14 @@ export const CLEANING_TEXT = {
   cancel: "Cancel",
   approvedToast: (number: string) => `Room ${number} approved.`,
   sentBackToast: (number: string) => `Room ${number} sent back to staff.`,
+  assignView: "Assign rooms",
+  assignHint: "Pick who cleans each room next. It ends when you approve the cleaning. Others can still help.",
+  nobody: "Nobody",
+  noStaff: "There are no room service staff yet. Invite them on the User Access page.",
+  staffFailed: "Could not load the staff list.",
+  assignedToast: (number: string, name: string) => `Room ${number} is now with ${name}.`,
+  unassignedToast: (number: string) => `Room ${number} is no longer assigned.`,
+  assignFailed: "Could not assign this room. Please try again.",
   reviewFailed: "Could not save your decision. Please try again.",
   reviewedBy: (status: string, name: string, when: string) => `${status} by ${name} · ${when}`,
 } as const;
