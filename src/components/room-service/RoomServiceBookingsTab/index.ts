@@ -1,1 +1,0 @@
-export { RoomServiceBookingsTab } from "./RoomServiceBookingsTab";

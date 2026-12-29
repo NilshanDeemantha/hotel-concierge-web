@@ -34,6 +34,31 @@ export const BookingStayLine = tw(
 export const BookingMetaChipsRow = tw("div", "flex flex-wrap items-center gap-1.5 pt-0.5");
 export const BookingBrandIcon = tw(Icon, "shrink-0 text-brand");
 
+export const RequestsBox = tw(
+  "div",
+  "relative z-10 flex flex-col gap-2 rounded-2xl border border-brand/10 bg-white/65 p-3.5 backdrop-blur-xs",
+);
+export const RequestsLabel = tw("p", "text-xs font-semibold tracking-wider text-muted uppercase");
+export const RequestRow = tw("div", "flex flex-wrap items-center gap-1.5");
+export const RequestTags = tw("ul", "flex flex-wrap items-center gap-1.5");
+export const RequestTag = tw(
+  "li",
+  "inline-flex items-center gap-1 rounded-full bg-accent/14 py-0.5 pr-0.5 pl-3 text-xs font-bold text-accent wrap-anywhere",
+);
+export const RequestRemoveButton = tw(
+  "button",
+  "grid size-8 shrink-0 place-items-center rounded-full hover:bg-accent/20 disabled:pointer-events-none disabled:opacity-55",
+);
+export const RequestAddButton = tw(
+  "button",
+  "inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-brand/25 bg-white/85 px-3 text-xs font-semibold text-brand hover:border-brand hover:bg-brand-soft/60 disabled:pointer-events-none disabled:opacity-55",
+);
+export const RequestForm = tw("form", "flex items-center gap-1.5");
+export const RequestInput = tw(
+  "input",
+  "min-h-9 min-w-0 flex-1 rounded-full border border-line bg-white px-3.5 text-base text-ink placeholder:text-muted",
+);
+
 export const BookingFooter = tw(
   "div",
   "relative z-10 mt-auto flex flex-col gap-2.5 border-t border-brand/10 pt-3",

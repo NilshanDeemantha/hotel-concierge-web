@@ -17,6 +17,7 @@ export const COLLECTION_LIMITS = {
   payments: 200,
   diningRequests: 200,
   roomCleanings: 200,
+  cleaningAssignments: 200,
 } as const;
 
 /** Canonical room type enum (must match RoomType in server enums.py and firestore.rules). */
@@ -573,6 +574,11 @@ export const CLEANING_CHECKLIST = [
   { id: "appliances", label: "Lights, AC and TV checked" },
 ] as const;
 
+/** Must match MAX_REQUEST_CHARS in bookings/constants.py (server repo). */
+export const MAX_ROOM_REQUEST_CHARS = 80;
+/** One-tap choices for an admin; anything else is typed. */
+export const COMMON_ROOM_REQUESTS = ["Extra bed", "Baby cot"] as const;
+
 /** Must match cleaning/constants.py and storage.rules (server repo); the server is the authoritative check. */
 export const CLEANING_LIMITS = {
   minVideoSeconds: 30,
@@ -583,7 +589,6 @@ export const CLEANING_LIMITS = {
   videoWidth: 960,
   videoHeight: 540,
   videoFrameRate: 24,
-  maxNoteChars: 300,
 } as const;
 
 /** Official Google Maps direct Write-a-Review URL for Thambili Bay Hotel (must match server config.py). */

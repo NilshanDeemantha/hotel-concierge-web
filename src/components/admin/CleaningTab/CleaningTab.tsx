@@ -1,52 +1,73 @@
 "use client";
 
 import { useState } from "react";
-import { AdminStatePanel, AdminToolbar } from "@/components/admin/AdminPrimitives";
+import { AdminSearchInput, AdminStatePanel, AdminToolbar } from "@/components/admin/AdminPrimitives";
 import { LoadError } from "@/components/admin/LoadError";
 import { FilterPills } from "@/components/ui/FilterPills";
 import { CLEANING_TEXT } from "@/content/admin/cleaning";
 import { ADMIN_TEXT } from "@/content/admin/common";
 import { useRoomCleanings } from "@/hooks/admin/useAdminData";
+import type { RoomCleaningData } from "@/types/admin";
+import { formatShortDateTime } from "@/utils/format";
+import { AssignRooms } from "./AssignRooms";
 import { CleaningCard } from "./CleaningCard";
 import { CleaningGrid, CleaningStack } from "./CleaningTab.styles";
 
-const FILTERS = ["submitted", "sent_back", "approved"] as const;
+type CleaningView = "assign" | "records";
 
-/** Admin review of cleaned rooms: watch the video, then approve it or send it back. */
+const matches = (cleaning: RoomCleaningData, query: string) =>
+  [
+    CLEANING_TEXT.room(cleaning.roomNumber),
+    cleaning.roomName,
+    cleaning.guestName,
+    cleaning.bookingReference,
+    cleaning.submittedByName,
+    formatShortDateTime(cleaning.submittedAt),
+  ].some((text) => text.toLowerCase().includes(query));
+
+/** Admin side of room cleaning: give rooms to staff, and look up the proof of any cleaned room. */
 export function CleaningTab() {
   const list = useRoomCleanings();
-  const [filter, setFilter] = useState<string>("submitted");
+  const [view, setView] = useState<CleaningView>("assign");
+  const [search, setSearch] = useState("");
 
   if (list.error) return <LoadError message={list.error} onRetry={list.retry} />;
   if (!list.data) return <AdminStatePanel icon="video" role="status" message={ADMIN_TEXT.loading} />;
-  if (list.data.length === 0) return <AdminStatePanel icon="video" message={CLEANING_TEXT.empty} />;
 
-  const cleanings = list.data;
-  const visible = cleanings.filter(({ data }) => filter === "all" || data.status === filter);
+  const cleanings = list.data.map(({ data }) => data);
+  const query = search.trim().toLowerCase();
+  const visible = cleanings.filter((cleaning) => matches(cleaning, query));
 
   return (
     <CleaningStack>
-      <AdminToolbar>
+      <AdminToolbar $stacked>
         <FilterPills
           label={CLEANING_TEXT.filterLabel}
           options={[
-            ...FILTERS.map((value) => ({
-              value: value as string,
-              label: CLEANING_TEXT.statuses[value],
-              count: cleanings.filter(({ data }) => data.status === value).length,
-            })),
-            { value: "all", label: CLEANING_TEXT.all, count: cleanings.length },
+            { value: "assign", label: CLEANING_TEXT.assignView },
+            { value: "records", label: CLEANING_TEXT.recordsView, count: cleanings.length },
           ]}
-          value={filter}
-          onChange={setFilter}
+          value={view}
+          onChange={setView}
         />
+        {view === "records" ? (
+          <AdminSearchInput
+            value={search}
+            placeholder={CLEANING_TEXT.recordSearchPlaceholder}
+            ariaLabel={CLEANING_TEXT.recordSearchLabel}
+            onChange={setSearch}
+            fullWidth
+          />
+        ) : null}
       </AdminToolbar>
-      {visible.length === 0 ? (
-        <AdminStatePanel icon="video" message={CLEANING_TEXT.emptyFilter} />
+      {view === "assign" ? (
+        <AssignRooms cleanings={cleanings} />
+      ) : visible.length === 0 ? (
+        <AdminStatePanel icon="video" message={query ? CLEANING_TEXT.noRecordMatch : CLEANING_TEXT.noRecords} />
       ) : (
         <CleaningGrid>
-          {visible.map(({ data }) => (
-            <CleaningCard key={data.id} cleaning={data} />
+          {visible.map((cleaning) => (
+            <CleaningCard key={cleaning.id} cleaning={cleaning} />
           ))}
         </CleaningGrid>
       )}

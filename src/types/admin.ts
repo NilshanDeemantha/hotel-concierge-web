@@ -110,6 +110,8 @@ export type BookingData = {
   nights: number;
   adults: number;
   children: number;
+  /** What the guest wants ready in the room, such as "Extra bed". */
+  roomRequests: string[];
   totalLKR: number;
   paymentDeadline: Date | null;
   paidAt: Date | null;
@@ -212,8 +214,6 @@ export type MessageData = {
   voice?: import("./chat").ChatVoice;
 };
 
-export type CleaningStatus = "submitted" | "approved" | "sent_back";
-
 export type RoomCleaningData = {
   id: string;
   roomId: string;
@@ -222,10 +222,13 @@ export type RoomCleaningData = {
   checklist: string[];
   videoPath: string;
   durationSeconds: number;
-  status: CleaningStatus;
+  /** The booking the room was made ready for ("" if none), and what that guest had asked for. */
+  bookingReference: string;
+  guestName: string;
+  requests: string[];
   submittedByName: string;
   submittedAt: Date | null;
-  reviewNote: string;
-  reviewedByName: string;
-  reviewedAt: Date | null;
 };
+
+/** Who cleans a room next; `id` is the room id. */
+export type CleaningAssignmentData = { id: string; uid: string; name: string };
