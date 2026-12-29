@@ -28,7 +28,7 @@ export function formatTime(value: number | Date): string {
 
 /** Formats a UTC ISO date key ("YYYY-MM-DD") as a short day label (e.g. "2 Dec"). */
 export function formatUtcDayLabel(date: DateKey): string {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString(APP_LOCALE.locale, {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString([], {
     day: "numeric",
     month: "short",
     timeZone: "UTC",

@@ -10,10 +10,9 @@ import { submitCleaning } from "@/services/admin.service";
 import { uploadCleaningVideo } from "@/services/storage.service";
 import { getErrorMessage } from "@/utils/errors";
 import { CleaningVideoSection } from "./CleaningVideoSection";
-import type { StaffRoom } from "./rooms.utils";
+import { NextGuest } from "./NextGuest";
+import { cleanedFor, type StaffRoom } from "./rooms.utils";
 import {
-  AdminNoteBox,
-  AdminNoteLabel,
   BackButton,
   ChecklistItems,
   FormColumn,
@@ -30,8 +29,16 @@ import { useVideoRecorder, type RecordedVideo } from "./useVideoRecorder";
 
 const UPLOAD_STALL_MS = 30_000;
 
-/** Cleans one room: tick every item, film and upload the video, then send both to the admin. */
-export function CleaningForm({ room, onClose }: { room: StaffRoom; onClose: () => void }) {
+/** Cleans one room: tick every item and guest request, film and upload the video, then save both. `room` is live. */
+export function CleaningForm({
+  room,
+  todayIso,
+  onClose,
+}: {
+  room: StaffRoom;
+  todayIso: string;
+  onClose: () => void;
+}) {
   const { user } = useAuth();
   const recorder = useVideoRecorder();
   const [ticked, setTicked] = useState<string[]>([]);
@@ -41,7 +48,13 @@ export function CleaningForm({ room, onClose }: { room: StaffRoom; onClose: () =
 
   const { video } = recorder;
   const unsent = Boolean(recorder.stream || video);
-  const allTicked = ticked.length === CLEANING_CHECKLIST.length;
+  const booking = cleanedFor(room);
+  const items = [
+    ...(booking?.roomRequests ?? []).map((request) => ({ id: `request:${request}`, label: request, request })),
+    ...CLEANING_CHECKLIST.map((item) => ({ ...item, request: undefined })),
+  ];
+  const done = items.filter(({ id }) => ticked.includes(id));
+  const allTicked = done.length === items.length;
   const uploaded = upload?.state === "done";
 
   useEffect(() => () => cancelUploadRef.current?.(), []);
@@ -99,8 +112,10 @@ export function CleaningForm({ room, onClose }: { room: StaffRoom; onClose: () =
       await submitCleaning({
         roomId: room.id,
         videoId: upload.videoId,
-        checklist: ticked,
+        checklist: CLEANING_CHECKLIST.map(({ id }) => id),
         durationSeconds: video.seconds,
+        bookingId: booking?.id,
+        requests: booking?.roomRequests ?? [],
       });
       toast.success(CLEANING_TEXT.submitted(room.number));
       onClose();
@@ -120,23 +135,18 @@ export function CleaningForm({ room, onClose }: { room: StaffRoom; onClose: () =
         {CLEANING_TEXT.room(room.number)}
         {room.name ? ` · ${room.name}` : null}
       </FormTitle>
-      {room.state === "redo" && room.last ? (
-        <AdminNoteBox>
-          <AdminNoteLabel>{CLEANING_TEXT.adminNote}: </AdminNoteLabel>
-          {room.last.reviewNote}
-        </AdminNoteBox>
-      ) : null}
+      {room.next && booking === room.next ? <NextGuest booking={room.next} last={room.last} todayIso={todayIso} /> : null}
 
       <FormSection>
         <SectionHead>
           <SectionHeading>{CLEANING_TEXT.checklistTitle}</SectionHeading>
-          <SectionProgress>{CLEANING_TEXT.checklistProgress(ticked.length, CLEANING_CHECKLIST.length)}</SectionProgress>
+          <SectionProgress>{CLEANING_TEXT.checklistProgress(done.length, items.length)}</SectionProgress>
         </SectionHead>
         <ChecklistItems>
-          {CLEANING_CHECKLIST.map(({ id, label }) => (
+          {items.map(({ id, label, request }) => (
             <li key={id}>
               <CheckboxField
-                label={label}
+                label={request ? CLEANING_TEXT.requestItem(label) : label}
                 checked={ticked.includes(id)}
                 disabled={submitting}
                 onChange={(checked) =>

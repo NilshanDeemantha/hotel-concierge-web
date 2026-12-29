@@ -360,6 +360,7 @@ export class Booking extends Model<BookingData> {
     const rawSettledDining: unknown[] = Array.isArray(snapshot.get("settledDiningIds"))
       ? snapshot.get("settledDiningIds")
       : [];
+    const rawRequests: unknown[] = Array.isArray(snapshot.get("roomRequests")) ? snapshot.get("roomRequests") : [];
     return new Booking({
       id: snapshot.id,
       reference: stringField(snapshot, "reference"),
@@ -376,6 +377,7 @@ export class Booking extends Model<BookingData> {
       nights: numberField(snapshot, "nights"),
       adults: numberField(snapshot, "adults") || 1,
       children: numberField(snapshot, "children"),
+      roomRequests: rawRequests.map(asString).filter(Boolean),
       totalLKR: numberField(snapshot, "totalLKR"),
       paymentDeadline: Model.toDate(snapshot.get("paymentDeadline")),
       paidAt: Model.toDate(snapshot.get("paidAt")),

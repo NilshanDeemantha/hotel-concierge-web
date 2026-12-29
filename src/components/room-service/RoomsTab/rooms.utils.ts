@@ -3,7 +3,7 @@ import type { BadgeVariant } from "@/styles/primitives";
 import type { BookingData, CleaningAssignmentData, RoomCleaningData } from "@/types/admin";
 import type { RoomData } from "@/types/room";
 
-export type RoomState = "redo" | "guest_left" | "occupied" | "empty";
+export type RoomState = "guest_left" | "occupied" | "empty";
 
 export type StaffRoom = {
   id: string;
@@ -16,22 +16,35 @@ export type StaffRoom = {
   assignment: CleaningAssignmentData | undefined;
   /** Guests checked in now: only their charges can still be changed. */
   stays: BookingData[];
+  /** The next paid booking of this room. */
+  next: BookingData | undefined;
 };
 
 export const ROOM_STATE_BADGE: Record<RoomState, BadgeVariant> = {
-  redo: "danger",
   guest_left: "accent",
   occupied: "brand",
   empty: "muted",
 };
 
-const STATE_ORDER: RoomState[] = ["redo", "guest_left", "occupied", "empty"];
+/** The booking a cleaning makes the room ready for: the guest staying in it, or else the next one. */
+export const cleanedFor = ({ stays, next }: StaffRoom) => stays[0] ?? next;
+
+/** True once a cleaning for this booking has ticked the request. */
+export const requestDone = (request: string, booking: BookingData, last: RoomCleaningData | undefined) =>
+  last?.bookingReference === booking.reference && last.requests.includes(request);
+
+function urgency(room: StaffRoom): number {
+  if (room.state === "guest_left") return 0;
+  const booking = cleanedFor(room);
+  if (booking?.roomRequests.some((request) => !requestDone(request, booking, room.last))) return 1;
+  return room.state === "occupied" ? 2 : 3;
+}
 
 /** When the guest left: the front desk's check-out time, or the end of the planned stay if nobody recorded one. */
 const leftAt = (booking: BookingData) => (booking.checkedOutAt ?? new Date(booking.checkOut)).getTime();
 
 /**
- * Every room staff work in, most urgent first: sent back by the admin, guest left since the last cleaning, guest
+ * Every room staff work in, most urgent first: guest left since the last cleaning, guest requests still to do, guest
  * staying, empty. `rooms` are the active rooms in number order; `cleanings` must be newest first.
  */
 export function listStaffRooms(
@@ -59,11 +72,13 @@ export function listStaffRooms(
       );
 
       let state: RoomState = "empty";
-      if (last?.status === "sent_back") state = "redo";
-      else if (stays.length > 0) state = "occupied";
+      if (stays.length > 0) state = "occupied";
       else if (guestLeft) state = "guest_left";
+      const [next] = inRoom
+        .filter((booking) => booking.status === "confirmed" && booking.checkOut > todayIso)
+        .sort((a, b) => a.checkIn.localeCompare(b.checkIn));
       const assignment = assignments.find((item) => item.id === id);
-      return { id, number, name, active: activeIds.has(id), state, last, assignment, stays };
+      return { id, number, name, active: activeIds.has(id), state, last, assignment, stays, next };
     })
-    .sort((a, b) => STATE_ORDER.indexOf(a.state) - STATE_ORDER.indexOf(b.state));
+    .sort((a, b) => urgency(a) - urgency(b));
 }

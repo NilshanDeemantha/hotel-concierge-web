@@ -67,9 +67,7 @@ function AssignRow({ room, staff }: { room: StaffRoom; staff: SelectOption[] }) 
           {CLEANING_TEXT.roomStates[state]}
         </CleaningStatusBadge>
         <CleaningSubline>
-          {last
-            ? CLEANING_TEXT.lastCleaned(formatShortDateTime(last.submittedAt), CLEANING_TEXT.statuses[last.status])
-            : CLEANING_TEXT.neverCleaned}
+          {last ? CLEANING_TEXT.lastCleaned(formatShortDateTime(last.submittedAt)) : CLEANING_TEXT.neverCleaned}
         </CleaningSubline>
       </AssignMeta>
     </AssignCard>

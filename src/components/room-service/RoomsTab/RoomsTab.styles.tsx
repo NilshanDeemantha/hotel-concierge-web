@@ -26,6 +26,13 @@ export const StayBox = tw(
 );
 export const StayGuest = tw("p", "truncate text-sm font-semibold text-ink");
 export const StayCharges = tw("p", "mt-0.5 text-xs font-medium text-muted tabular-nums");
+export const RequestChips = tw("ul", "mt-2 flex flex-wrap gap-1.5");
+export const RequestChip = tw("li", ({ $done }: { $done: boolean }) =>
+  cn(
+    "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold wrap-anywhere *:shrink-0",
+    $done ? "bg-ok/14 text-ok" : "bg-accent/14 text-accent",
+  ),
+);
 export const RoomFooter = tw(
   "div",
   "relative z-10 mt-auto flex flex-wrap gap-2 border-t border-brand/10 pt-3 *:flex-1",
@@ -41,11 +48,6 @@ export const RoomActionBtn = tw("button", ({ $tone = "primary" }: { $tone?: "pri
 );
 
 export const LastCleanedText = tw("p", "relative z-10 text-xs font-medium text-muted tabular-nums");
-export const AdminNoteBox = tw(
-  "p",
-  "relative z-10 rounded-2xl border border-danger/25 bg-danger-soft/70 px-3.5 py-2.5 text-sm font-medium text-danger-ink",
-);
-export const AdminNoteLabel = tw("span", "font-bold");
 
 export const FormColumn = tw("div", "mx-auto flex w-full max-w-2xl flex-col gap-4");
 export const FormTitle = tw("h2", "font-serif text-2xl leading-tight font-semibold text-ink");
