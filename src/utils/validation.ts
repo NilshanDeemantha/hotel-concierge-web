@@ -20,12 +20,13 @@ export function validateRoomPhotos(files: File[], existingCount: number, uploadi
   return null;
 }
 
-/** Validates that discount percentage is a whole number within the allowed 10–50% range. */
+/** Validates that discount percentage is 0 (no discount) or a whole number within the allowed 10–50% range. */
 export function validateRoomDiscount(discountPercent: number): "badDiscount" | null {
   const valid =
-    Number.isInteger(discountPercent) &&
-    discountPercent >= ROOM_LIMITS.minDiscountPercent &&
-    discountPercent <= ROOM_LIMITS.maxDiscountPercent;
+    discountPercent === 0 ||
+    (Number.isInteger(discountPercent) &&
+      discountPercent >= ROOM_LIMITS.minDiscountPercent &&
+      discountPercent <= ROOM_LIMITS.maxDiscountPercent);
   return valid ? null : "badDiscount";
 }
 
