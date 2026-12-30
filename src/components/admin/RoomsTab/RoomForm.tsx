@@ -143,7 +143,7 @@ export function RoomForm({
                 min={ROOM_LIMITS.minDiscountPercent}
                 max={ROOM_LIMITS.maxDiscountPercent}
                 step={1}
-                required
+                placeholder={ROOMS_TEXT.noDiscount}
                 value={room.discountPercent || ""}
                 onChange={(event) => {
                   const raw = event.target.value;
@@ -164,7 +164,7 @@ export function RoomForm({
                   readOnly
                   aria-readonly="true"
                   tabIndex={-1}
-                  value={room.hasDiscount ? formatCurrency(room.discountedPrice) : "—"}
+                  value={room.effectivePrice > 0 && !room.discountProblem ? formatCurrency(room.effectivePrice) : "—"}
                 />
                 {room.hasDiscount ? (
                   <DiscountPreviewBadge variant="accent" size="xs">
