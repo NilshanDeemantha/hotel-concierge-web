@@ -238,7 +238,7 @@ export function RoomDetailsModal({ room, position, total, onPrev, onNext, onClos
                       <ModalBoardCardTitle>Half Board</ModalBoardCardTitle>
                       <ModalBoardCardPrice>{formatCurrency(room.effectiveHalfBoardPrice)}</ModalBoardCardPrice>
                       <ModalBoardCardMeta>
-                        Discounted BB + {formatCurrency(room.halfBoardMealPrice)} (1 extra meal)
+                        {room.hasDiscount ? "Discounted BB" : "BB"} + {formatCurrency(room.halfBoardMealPrice)} (1 extra meal)
                       </ModalBoardCardMeta>
                     </ModalBoardCard>
                   ) : null}
@@ -247,7 +247,7 @@ export function RoomDetailsModal({ room, position, total, onPrev, onNext, onClos
                       <ModalBoardCardTitle>Full Board</ModalBoardCardTitle>
                       <ModalBoardCardPrice>{formatCurrency(room.effectiveFullBoardPrice)}</ModalBoardCardPrice>
                       <ModalBoardCardMeta>
-                        Discounted BB + {formatCurrency(room.fullBoardMealPrice)} (2 extra meals)
+                        {room.hasDiscount ? "Discounted BB" : "BB"} + {formatCurrency(room.fullBoardMealPrice)} (2 extra meals)
                       </ModalBoardCardMeta>
                     </ModalBoardCard>
                   ) : null}
